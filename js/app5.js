@@ -7,6 +7,7 @@
 
   /* ---------- v4 strings (all 8 languages) ---------- */
   I.add('en', {
+    recMadeX: 'Recurring expenses recorded',
     portalLink: 'Client portal link', portalNote: 'A read-only page with this client\'s invoices and your payment details. The link itself carries the data - no server, nothing uploaded. Anyone with the link can open it.',
     copyLink: 'Copy link', portalTitle: 'Client portal', portalSharedBy: 'Shared by', portalInvoices: 'Invoices', portalPay: 'Payment details',
     portalNone: 'No invoices shared yet.', portalBad: 'This link is invalid or damaged.', portalMade: 'Made with',
@@ -18,6 +19,7 @@
     updateNote: 'The app checks for updates by itself. Your data stays on this device through every update.', deleted: 'Deleted'
   });
   I.add('ar', {
+    recMadeX: 'مصروفات متكررة سُجلت',
     portalLink: 'رابط صفحة العميل', portalNote: 'صفحة للقراءة فقط فيها فواتير هذا العميل وبيانات الدفع الخاصة بك. الرابط نفسه يحمل البيانات - بدون خادم ولا رفع لأي شيء. أي شخص معه الرابط يمكنه فتحها.',
     copyLink: 'نسخ الرابط', portalTitle: 'صفحة العميل', portalSharedBy: 'من طرف', portalInvoices: 'الفواتير', portalPay: 'بيانات الدفع',
     portalNone: 'لا توجد فواتير بعد.', portalBad: 'هذا الرابط غير صالح أو تالف.', portalMade: 'صُنع بواسطة',
@@ -29,6 +31,7 @@
     updateNote: 'التطبيق يتحقق من التحديثات بنفسه. بياناتك تبقى على هذا الجهاز مع كل تحديث.', deleted: 'تم الحذف'
   });
   I.add('fr', {
+    recMadeX: 'Dépenses récurrentes enregistrées',
     portalLink: 'Lien portail client', portalNote: 'Une page en lecture seule avec les factures de ce client et vos coordonnées de paiement. Le lien contient les données - sans serveur, rien n\'est téléversé. Toute personne ayant le lien peut l\'ouvrir.',
     copyLink: 'Copier le lien', portalTitle: 'Portail client', portalSharedBy: 'Partagé par', portalInvoices: 'Factures', portalPay: 'Coordonnées de paiement',
     portalNone: 'Aucune facture partagée.', portalBad: 'Ce lien est invalide ou endommagé.', portalMade: 'Créé avec',
@@ -40,6 +43,7 @@
     updateNote: 'L\'application vérifie elle-même les mises à jour. Vos données restent sur cet appareil à chaque mise à jour.', deleted: 'Supprimé'
   });
   I.add('es', {
+    recMadeX: 'Gastos recurrentes registrados',
     portalLink: 'Enlace del portal del cliente', portalNote: 'Una página de solo lectura con las facturas de este cliente y tus datos de pago. El enlace lleva los datos - sin servidor, nada se sube. Cualquiera con el enlace puede abrirla.',
     copyLink: 'Copiar enlace', portalTitle: 'Portal del cliente', portalSharedBy: 'Compartido por', portalInvoices: 'Facturas', portalPay: 'Datos de pago',
     portalNone: 'Aún no hay facturas.', portalBad: 'Este enlace no es válido o está dañado.', portalMade: 'Hecho con',
@@ -51,6 +55,7 @@
     updateNote: 'La app busca actualizaciones por sí misma. Tus datos permanecen en este dispositivo en cada actualización.', deleted: 'Eliminado'
   });
   I.add('de', {
+    recMadeX: 'Wiederkehrende Ausgaben erfasst',
     portalLink: 'Kundenportal-Link', portalNote: 'Eine schreibgeschützte Seite mit den Rechnungen dieses Kunden und Ihren Zahlungsdaten. Der Link trägt die Daten selbst - kein Server, nichts wird hochgeladen. Jeder mit dem Link kann sie öffnen.',
     copyLink: 'Link kopieren', portalTitle: 'Kundenportal', portalSharedBy: 'Geteilt von', portalInvoices: 'Rechnungen', portalPay: 'Zahlungsdaten',
     portalNone: 'Noch keine Rechnungen.', portalBad: 'Dieser Link ist ungültig oder beschädigt.', portalMade: 'Erstellt mit',
@@ -62,6 +67,7 @@
     updateNote: 'Die App sucht selbst nach Updates. Ihre Daten bleiben bei jedem Update auf diesem Gerät.', deleted: 'Gelöscht'
   });
   I.add('tr', {
+    recMadeX: 'Yinelenen giderler kaydedildi',
     portalLink: 'Müşteri portalı bağlantısı', portalNote: 'Bu müşterinin faturalarını ve ödeme bilgilerinizi içeren salt okunur bir sayfa. Bağlantı verileri kendisi taşır - sunucu yok, hiçbir şey yüklenmez. Bağlantıya sahip olan herkes açabilir.',
     copyLink: 'Bağlantıyı kopyala', portalTitle: 'Müşteri portalı', portalSharedBy: 'Paylaşan', portalInvoices: 'Faturalar', portalPay: 'Ödeme bilgileri',
     portalNone: 'Henüz fatura yok.', portalBad: 'Bu bağlantı geçersiz veya bozuk.', portalMade: 'İle yapıldı',
@@ -73,6 +79,7 @@
     updateNote: 'Uygulama güncellemeleri kendisi denetler. Verileriniz her güncellemede bu cihazda kalır.', deleted: 'Silindi'
   });
   I.add('hi', {
+    recMadeX: 'आवर्ती खर्च दर्ज',
     portalLink: 'क्लाइंट पोर्टल लिंक', portalNote: 'इस क्लाइंट के इनवॉइस और आपके भुगतान विवरण वाला रीड-ओनली पेज। लिंक में ही डेटा होता है - कोई सर्वर नहीं, कुछ अपलोड नहीं। जिसके पास लिंक है वह खोल सकता है।',
     copyLink: 'लिंक कॉपी करें', portalTitle: 'क्लाइंट पोर्टल', portalSharedBy: 'साझा किया', portalInvoices: 'इनवॉइस', portalPay: 'भुगतान विवरण',
     portalNone: 'अभी कोई इनवॉइस नहीं।', portalBad: 'यह लिंक अमान्य या क्षतिग्रस्त है।', portalMade: 'बनाया गया',
@@ -84,6 +91,7 @@
     updateNote: 'ऐप स्वयं अपडेट जाँचता है। हर अपडेट में आपका डेटा इसी डिवाइस पर रहता है।', deleted: 'हटाया गया'
   });
   I.add('ur', {
+    recMadeX: 'بار بار کے اخراجات درج',
     portalLink: 'کلائنٹ پورٹل لنک', portalNote: 'اس کلائنٹ کی انوائسز اور آپ کی ادائیگی کی تفصیلات پر مشتمل صرف پڑھنے کا صفحہ۔ لنک خود ڈیٹا لے کر چلتا ہے - کوئی سرور نہیں، کچھ اپلوڈ نہیں۔ جس کے پاس لنک ہے وہ کھول سکتا ہے۔',
     copyLink: 'لنک کاپی کریں', portalTitle: 'کلائنٹ پورٹل', portalSharedBy: 'شیئر کردہ', portalInvoices: 'انوائسز', portalPay: 'ادائیگی کی تفصیلات',
     portalNone: 'ابھی کوئی انوائس نہیں۔', portalBad: 'یہ لنک غلط یا خراب ہے۔', portalMade: 'بنایا گیا',

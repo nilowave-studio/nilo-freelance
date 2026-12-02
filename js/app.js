@@ -880,7 +880,7 @@
       if (q) { var sm = NiloSample.build(q[1]); if (/theme=light/.test(location.search)) sm.settings.theme = 'light'; S.replace(sm); }
       var made = C.generateRecurring(S.state, C.todayISO());
       var madeX = C.generateRecurringExpenses ? C.generateRecurringExpenses(S.state, C.todayISO()) : [];
-      if (made.length || madeX.length) { S.save(); setTimeout(function () { toast(t('recurringMade') + ': ' + nd(made.length + madeX.length)); }, 400); }
+      if (made.length || madeX.length) { S.save(); setTimeout(function () { toast((made.length ? t('recurringMade') + ': ' + nd(made.length) + ' ' : '') + (madeX.length ? t('recMadeX') + ': ' + nd(madeX.length) : '')); }, 400); }
       render();
       if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
     });

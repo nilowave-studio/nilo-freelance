@@ -56,7 +56,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await p.screenshot({ path: '/tmp/shots/live4-money-390.png' });
   await p.evaluate(() => { NiloStore.state.recurring[0].next = NiloCore.todayISO(); NiloStore.save(); });
   await wait(700);
-  await p.goto(BASE + '#/money', { waitUntil: 'networkidle0' }); await wait(900);
+  await p.reload({ waitUntil: 'networkidle0' }); await wait(900);
   const made = await p.evaluate(() => { const r = NiloStore.state.recurring[0]; return { n: NiloStore.state.transactions.filter(x => x.recurringId === r.id).length, next: r.next }; });
   assert(made.n === 1 && made.next > new Date().toISOString().slice(0, 10), JSON.stringify(made));
   ok('live recurring expense materialized on open and advanced its date');
