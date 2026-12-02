@@ -1,0 +1,96 @@
+/* Nilo Freelance v6 theme: Nilowave shared style spec (ink/navy + gold, serif display).
+   Dark theme only; light theme keeps the classic look. Self-hosted fonts, offline-safe.
+   All visual rules are screen-only: print output is identical to v5. */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/cormorant-garamond-latin-ext-500-italic.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+@media screen{
+[data-theme=dark]{--gold-v:#c9a24b;--gold-soft-v:#a8863c;--papyrus-v:#e8d5a3;--nile-v:#3f7d8c;--mist-v:#93a1b8;--white-v:#f4f1e8;--line-v:rgba(201,162,75,.26)}
+html[data-theme=dark]{background:#0b1220}
+[data-theme=dark] body{
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 140'><path d='M-20 40c30-18 60-18 90 0s60 18 90 0 60-18 90 0 60 18 90 0 60-18 90 0' fill='none' stroke='%233f7d8c' stroke-opacity='.35' stroke-width='2'/><path d='M-20 72c30-18 60-18 90 0s60 18 90 0 60-18 90 0 60 18 90 0 60-18 90 0' fill='none' stroke='%23c9a24b' stroke-opacity='.30' stroke-width='2'/><path d='M-20 104c30-18 60-18 90 0s60 18 90 0 60-18 90 0 60 18 90 0 60-18 90 0' fill='none' stroke='%23e8d5a3' stroke-opacity='.22' stroke-width='2'/></svg>") no-repeat center 130px / 100% 140px,
+    linear-gradient(180deg,#101a30 0%, #0b1220 100%);
+  background-attachment:fixed;
+  animation:waveDrift 26s ease-in-out infinite alternate;
+}
+@keyframes waveDrift{from{background-position:center 130px, 0 0}to{background-position:center 148px, 0 0}}
+/* soft sun glow with slow pulse/drift, under the app content */
+[data-theme=dark] body::after{
+  content:'';position:fixed;left:0;right:0;top:0;height:340px;pointer-events:none;z-index:0;
+  background:radial-gradient(circle 110px at 78% 70px, rgba(232,213,163,.18), rgba(201,162,75,.08) 55%, transparent 72%);
+  animation:sunPulse 9s ease-in-out infinite alternate;
+}
+@keyframes sunPulse{from{opacity:.7;transform:translateY(0)}to{opacity:1;transform:translateY(12px)}}
+[data-theme=dark] #app{position:relative;z-index:1}
+/* card + stat reveal */
+[data-theme=dark] .content .card,[data-theme=dark] .content .stat{animation:cardIn .5s ease both}
+[data-theme=dark] .stats .stat:nth-child(2){animation-delay:.06s}
+[data-theme=dark] .stats .stat:nth-child(3){animation-delay:.12s}
+[data-theme=dark] .stats .stat:nth-child(4){animation-delay:.18s}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* keep brand + badge on one line */
+[data-theme=dark] .top .brand-m b{white-space:nowrap}
+/* serif display headlines (Latin); Arabic keeps Cairo, heavier */
+[data-theme=dark] h1,[data-theme=dark] h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em;color:var(--white-v)}
+[data-theme=dark][lang=ar] h1,[data-theme=dark][lang=ar] h2{font-family:'Cairo',sans-serif;font-weight:800}
+[data-theme=dark] h1{font-size:30px;position:relative;padding-bottom:12px;margin-bottom:18px}
+/* small gold wave underline under section headers */
+[data-theme=dark] h1::after{
+  content:'';position:absolute;bottom:0;inset-inline-start:0;width:76px;height:8px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 8'><path d='M2 5c5-4 10-4 15 0s10 4 15 0 10-4 15 0 10 4 15 0 10-4 12-2' fill='none' stroke='%23c9a24b' stroke-width='2.4' stroke-linecap='round'/></svg>") no-repeat center / contain;
+}
+/* brand wordmark in gold serif */
+[data-theme=dark] .top .brand-m b,[data-theme=dark] .side .brand b,[data-theme=dark] .drawer .brand-m b{
+  font-family:'Cormorant Garamond',Georgia,serif;font-size:21px;letter-spacing:.05em;
+  background:linear-gradient(90deg,var(--papyrus-v),var(--gold-v));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+[data-theme=dark][lang=ar] .top .brand-m b,[data-theme=dark][lang=ar] .side .brand b,[data-theme=dark][lang=ar] .drawer .brand-m b{font-family:'Cairo',sans-serif}
+[data-theme=dark] .top{box-shadow:0 1px 0 rgba(201,162,75,.45), 0 12px 32px rgba(0,0,0,.3);background:linear-gradient(90deg,#101a30,#0e1830)}
+/* cards: 18px radius, 1px gold .26 border, ink-2 gradient, gold-tinted lift shadow */
+[data-theme=dark] .card,[data-theme=dark] .stat{
+  background:linear-gradient(180deg,#101a30,#0d1729);
+  border:1px solid var(--line-v);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(232,213,163,.14), 0 14px 34px rgba(3,7,18,.5), 0 4px 14px rgba(201,162,75,.06);
+}
+[data-theme=dark] .card-h h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;color:var(--papyrus-v);letter-spacing:.02em}
+[data-theme=dark][lang=ar] .card-h h3{font-family:'Cairo',sans-serif;font-weight:700}
+[data-theme=dark] .stat{border-inline-start:3px solid rgba(201,162,75,.5)}
+[data-theme=dark] .card-h b{color:var(--papyrus-v)}
+[data-theme=dark] .bar{height:8px;border-radius:6px}
+[data-theme=dark] .bar i{background:linear-gradient(90deg,var(--gold-soft-v),var(--gold-v),var(--papyrus-v));border-radius:6px}
+/* buttons: primary = 135deg papyrus-to-gold pill, ink text; secondary = ghost 55% gold */
+[data-theme=dark] .btn.primary{
+  background:linear-gradient(135deg,var(--papyrus-v),var(--gold-v));color:#0b1220;border:0;
+  border-radius:999px;box-shadow:0 8px 22px rgba(201,162,75,.3);font-weight:700;
+}
+[data-theme=dark] .btn.ghost{border-color:rgba(201,162,75,.55);border-radius:999px}
+[data-theme=dark] .btn.ghost:hover{border-color:var(--gold-v);color:var(--papyrus-v)}
+[data-theme=dark] a{color:var(--papyrus-v)}
+[data-theme=dark] .chip{border:1px solid var(--line-v);color:var(--papyrus-v)}
+/* tab bar + nav states */
+[data-theme=dark] .tabbar{background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line-v)}
+[data-theme=dark] .tab.active{color:var(--gold-v)}
+[data-theme=dark] .tab.active .ic{filter:drop-shadow(0 0 6px rgba(201,162,75,.6))}
+/* drawer + sidebar */
+[data-theme=dark] .drawer{background:linear-gradient(180deg,#101a30,#0b1220);border-inline-start:1px solid var(--line-v)}
+[data-theme=dark] .side{background:linear-gradient(180deg,#101a30,#0b1220);border-inline-end:1px solid var(--line-v)}
+[data-theme=dark] .side-foot{color:var(--gold-soft-v);font-style:italic}
+[data-theme=dark] .nav-grp{color:var(--gold-v);letter-spacing:.16em;font-size:11px}
+[data-theme=dark] .d-item.active,[data-theme=dark] .nav-item.active{background:rgba(201,162,75,.14);color:var(--papyrus-v);border-radius:12px}
+[data-theme=dark] .nav-item:hover,[data-theme=dark] .d-item:hover{color:var(--papyrus-v)}
+[data-theme=dark] .dsearch{border-color:var(--line-v);border-radius:14px;background:rgba(16,26,48,.8)}
+/* inputs + search */
+[data-theme=dark] .s-bar{border-radius:14px;background:#101a30}
+[data-theme=dark] .s-bar:focus-within{border-color:var(--gold-v);box-shadow:0 0 0 3px rgba(201,162,75,.15)}
+/* hairlines */
+[data-theme=dark] .list li,[data-theme=dark] .tbl td,[data-theme=dark] .tbl th{border-color:rgba(201,162,75,.12)}
+}
+@media screen and (prefers-reduced-motion: reduce){
+  [data-theme=dark] body{animation:none}
+  [data-theme=dark] body::after{animation:none}
+  [data-theme=dark] .content .card,[data-theme=dark] .content .stat{animation:none}
+  [data-theme=dark] .bar i{transition:none !important}
+}

@@ -122,7 +122,7 @@ textarea{resize:vertical}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff}
-  .print-bar,.toast,.modal{display:none!important}
+  .print-bar,.toast,.modal,.install-banner{display:none!important}
   .print-stage{padding:0;background:#fff;min-height:0}
   .paper{box-shadow:none;margin:0;width:auto;min-height:0;padding:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -273,3 +273,18 @@ body:has(.upd-banner) #app{padding-top:46px}
 .about-card .advisor{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
 .about-card .advisor b{display:block;font-size:16px}
 .about-card .advisor .a-role{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* v6: install banner + under-development badge */
+.install-banner{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto;background:var(--panel);border:1px solid rgba(201,162,75,.4);border-radius:16px;padding:12px 14px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.install-banner .ib-text{flex:1;min-width:0}
+.install-banner .ib-text b{display:block;font-size:14px}
+.install-banner .ib-text small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.install-banner .btn{flex:none}
+.install-banner .ib-x{flex:none;background:none;border:0;color:var(--mute);font-size:20px;line-height:1;padding:6px;cursor:pointer}
+.ib-steps{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+@media(min-width:900px){.install-banner{left:auto;right:20px;bottom:20px;width:400px}}
+.dev-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:1px 8px;border-radius:999px;border:1px solid rgba(201,162,75,.45);color:var(--gold2);vertical-align:middle;margin-inline-start:8px;white-space:nowrap}
+@media(max-width:480px){.top .dev-badge{font-size:9px;padding:0 6px;margin-inline-start:6px;letter-spacing:.03em}
+.top .brand-m{flex-wrap:nowrap;min-width:0}
+.top .brand-m b{font-size:17px !important;letter-spacing:.02em !important}}
+.dev-badge-lg{display:inline-block;font-size:11px;margin:0 0 10px;padding:3px 12px}
