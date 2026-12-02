@@ -59,16 +59,21 @@ const click = (p, sel) => p.evaluate(s => { const el = document.querySelector(s)
   const dis = await p.evaluate(() => !document.getElementById('install-banner') && localStorage.getItem('nilo-install-dismissed') === '1' && NiloInstall.show() === false);
   assert(dis, 'dismiss'); ok('live banner dismiss persists');
 
-  // 5. Fallback install instructions live
-  await p.evaluate(() => { localStorage.removeItem('nilo-install-dismissed'); NiloInstall.show(); });
-  await click(p, '[data-act="install-now"]'); await wait(300);
-  const gm = await p.evaluate(() => {
+  // 5. Native install prompt fires on live (installability criteria met); iOS gets guided steps
+  const native = await p.evaluate(() => NiloInstall.native());
+  assert(native === true, 'native prompt not seen'); ok('live fires native beforeinstallprompt (manifest + SW + icons OK)');
+  let pi = await open('?sample=ar#/dashboard', null);
+  await pi.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
+  await pi.reload({ waitUntil: 'networkidle0' }); await wait(600);
+  await pi.evaluate(() => { localStorage.clear(); NiloInstall.show(); });
+  await click(pi, '[data-act="install-now"]'); await wait(300);
+  const gm = await pi.evaluate(() => {
     const m = document.querySelector('.modal');
-    return m && m.querySelectorAll('.ib-steps li').length === 3;
+    return m && m.classList.contains('open') && m.querySelectorAll('.ib-steps li').length === 3;
   });
-  assert(gm, 'steps'); ok('live guided install steps (3) when no native prompt');
-  await p.screenshot({ path: '/tmp/shots/live6-steps-ar-390.png' });
-  await p.evaluate(() => { const b = document.querySelector('.modal .btn.primary'); if (b) b.click(); }); await wait(200);
+  assert(gm, 'steps'); ok('live iOS gets guided 3-step Add to Home Screen instructions');
+  await pi.screenshot({ path: '/tmp/shots/live6-steps-ar-390.png' });
+  await pi.close();
 
   // 6. About live: founder, advisor, contacts, socials, badge, v6.0.0
   await go(p, '#/about');

@@ -114,7 +114,7 @@
 
   /* ---------- Install prompt ---------- */
   var DISMISS_KEY = 'nilo-install-dismissed', INSTALLED_KEY = 'nilo-installed';
-  var deferred = null;
+  var deferred = null, nativeSeen = false;
 
   function isInstalled() {
     try {
@@ -165,7 +165,7 @@
     U.modal(t('installHow'), '<ol class="ib-steps">' + steps + '</ol>', function () {}, { submitLabel: t('gotIt'), noFocus: true });
   };
 
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; showBanner(); });
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; nativeSeen = true; showBanner(); });
   window.addEventListener('appinstalled', function () {
     deferred = null;
     try { localStorage.setItem(INSTALLED_KEY, '1'); } catch (e) {}
@@ -216,5 +216,5 @@
   };
   setTimeout(showBanner, 1800);
 
-  window.NiloInstall = { show: showBanner, hide: hideBanner, isInstalled: isInstalled, isIOS: isIOS, reducedMotion: reducedMotion };
+  window.NiloInstall = { show: showBanner, hide: hideBanner, isInstalled: isInstalled, isIOS: isIOS, reducedMotion: reducedMotion, native: function () { return nativeSeen; } };
 })();
