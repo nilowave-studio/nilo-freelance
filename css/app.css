@@ -236,3 +236,40 @@ body.is-print #toast{display:none}
 .upd-banner{position:fixed;top:0;inset-inline:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;background:#14213d;color:#f5f1e6;border-bottom:2px solid #C9A24B;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px}
 .upd-banner .btn{flex:none}
 body:has(.upd-banner) #app{padding-top:46px}
+
+/* v5 navigation bar + drawer + global search */
+.nav-grp{margin:14px 8px 4px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--mute)}
+.iconbtn{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:18px;flex:none}
+.iconbtn:hover{color:var(--gold)}
+.top{gap:8px}
+.drawer-wrap{position:fixed;inset:0;z-index:45;visibility:hidden;transition:visibility .25s}
+.drawer-wrap.open{visibility:visible}
+.drawer-bg{position:absolute;inset:0;background:rgba(4,8,18,.55);opacity:0;transition:opacity .25s}
+.drawer-wrap.open .drawer-bg{opacity:1}
+.drawer{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(310px,86vw);background:var(--panel);border-inline-start:1px solid var(--line);padding:14px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(105%);transition:transform .25s}
+[dir=rtl] .drawer{transform:translateX(-105%)}
+.drawer-wrap.open .drawer{transform:none}
+.drawer-h{display:flex;align-items:center;margin-bottom:10px}
+.d-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--text);font-weight:600}
+.d-item.active,.d-item:hover{background:var(--panel2);color:var(--gold)}
+.dsearch{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--mute);margin-bottom:6px}
+.dsearch:hover{color:var(--gold);border-color:var(--gold)}
+.s-bar{display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--mute);margin-bottom:14px}
+.s-bar:focus-within{border-color:var(--gold);color:var(--gold)}
+.s-bar input{flex:1;border:0;background:transparent;color:var(--text);font:inherit;padding:13px 0;outline:none}
+.s-row{display:flex;align-items:center;gap:12px;padding:10px 6px;border-radius:8px;color:var(--text)}
+.s-row:hover{background:var(--panel2)}
+.s-row .ic{color:var(--gold);flex:none}
+.s-row b{display:block;font-size:15px}
+.s-row small{display:block}
+.flash{animation:v5flash 2.2s}
+@keyframes v5flash{0%,55%{background:rgba(201,162,75,.28)}100%{background:transparent}}
+@media print{.drawer-wrap,.top .iconbtn{display:none}}
+
+/* v5 about / founder */
+.about-card .kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.about-card .quote{font-size:17px;font-style:italic;color:var(--text);margin-bottom:10px;line-height:1.6}
+.about-card .f-name{font-size:20px;margin-bottom:8px}
+.about-card .advisor{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.about-card .advisor b{display:block;font-size:16px}
+.about-card .advisor .a-role{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
