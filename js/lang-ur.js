@@ -111,4 +111,6 @@ NiloI18n.add('ur', {
   paymentMethod: 'ادائیگی کا طریقہ', receiptThanks: 'یہ دستاویز مذکورہ ادائیگی کی تصدیق کرتی ہے۔ شکریہ۔'
 ,
   agrJurisdiction: 'لاگو قانون / دائرہ اختیار', agrNoJurisdiction: 'کوئی مخصوص دائرہ اختیار نہیں'
+,
+  noProject: 'بغیر پراجیکٹ (عمومی)', noClientOpt: 'بغیر کلائنٹ'
 });

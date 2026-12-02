@@ -111,4 +111,6 @@ NiloI18n.add('de', {
   paymentMethod: 'Zahlungsart', receiptThanks: 'Dies bestätigt die obige Zahlung. Vielen Dank.'
 ,
   agrJurisdiction: 'Anwendbares Recht / Gerichtsstand', agrNoJurisdiction: 'Kein bestimmter Gerichtsstand'
+,
+  noProject: 'Kein Projekt (allgemein)', noClientOpt: 'Kein Kunde'
 });

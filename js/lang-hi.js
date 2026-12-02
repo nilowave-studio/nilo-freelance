@@ -111,4 +111,6 @@ NiloI18n.add('hi', {
   paymentMethod: 'भुगतान विधि', receiptThanks: 'यह दस्तावेज़ उपरोक्त भुगतान की पुष्टि करता है। धन्यवाद।'
 ,
   agrJurisdiction: 'लागू कानून / क्षेत्राधिकार', agrNoJurisdiction: 'कोई विशिष्ट क्षेत्राधिकार नहीं'
+,
+  noProject: 'बिना प्रोजेक्ट (सामान्य)', noClientOpt: 'बिना ग्राहक'
 });

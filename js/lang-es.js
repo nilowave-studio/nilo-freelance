@@ -111,4 +111,6 @@ NiloI18n.add('es', {
   paymentMethod: 'Método de pago', receiptThanks: 'Este documento confirma el pago indicado. Gracias.'
 ,
   agrJurisdiction: 'Ley aplicable / jurisdicción', agrNoJurisdiction: 'Sin jurisdicción específica'
+,
+  noProject: 'Sin proyecto (general)', noClientOpt: 'Sin cliente'
 });

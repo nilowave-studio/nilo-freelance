@@ -85,4 +85,6 @@ NiloI18n.add('en', {
   paymentMethod: 'Payment method', receiptThanks: 'This confirms the payment above. Thank you.'
 ,
   agrJurisdiction: 'Governing law / jurisdiction', agrNoJurisdiction: 'No specific jurisdiction'
+,
+  noProject: 'No project (general)', noClientOpt: 'No client'
 });

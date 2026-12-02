@@ -111,4 +111,6 @@ NiloI18n.add('tr', {
   paymentMethod: 'Ödeme yöntemi', receiptThanks: 'Bu belge yukarıdaki ödemeyi onaylar. Teşekkürler.'
 ,
   agrJurisdiction: 'Uygulanacak hukuk / yargı yeri', agrNoJurisdiction: 'Belirli bir yargı yeri yok'
+,
+  noProject: 'Proje yok (genel)', noClientOpt: 'Müşteri yok'
 });

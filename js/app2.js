@@ -107,7 +107,13 @@
   };
   acts['new-agr'] = function () {
     var s = st();
-    if (!s.clients.length) { U.toast(t('noClients')); return; }
+    if (!s.clients.length) {
+      U.modal(t('newClient'), U.clientForm(), function (d) {
+        var err = U.saveClient()(d); if (err) return err;
+        setTimeout(function () { acts['new-agr'](); }, 0);
+      });
+      return;
+    }
     U.modal(t('newAgreement'),
       f(t('agrType'), sel('kind', KINDS.map(function (k) { return [k, t('agr_' + k)]; }), 'proposal')) + f(t('client'), sel('clientId', clientOpts(), '')) + f(t('project'), sel('projectId', projOpts(true), '')) +
       '<div class="two">' + f(t('amount'), inp('amount', '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('currency'), sel('currency', U.curOpts(), s.settings.baseCurrency)) + '</div>' +

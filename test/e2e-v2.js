@@ -98,7 +98,7 @@ srv.listen(8125, async () => {
     // 15. v1 backup migration
     const v1 = { version: 1, settings: { lang: 'ar', theme: 'dark', digits: 'latin', businessName: 'Old Biz', usdRate: 48, baseCurrency: 'EGP', invoicePrefix: 'INV', quotePrefix: 'QT', defaultTax: 14, defaultDueDays: 14 }, clients: [{ id: 'x1', name: 'Old Client', currency: 'USD' }], projects: [], documents: [{ id: 'dx', type: 'invoice', number: 'INV-2025-001', clientId: 'x1', currency: 'USD', items: [{ id: 'i1', desc: 'Work', qty: 2, price: 50 }], discountType: 'percent', discountValue: 0, taxRate: 14, issueDate: '2025-01-01', dueDate: '2025-01-15', payments: [], status: 'sent', notes: '', lang: 'ar' }], timeEntries: [], transactions: [] };
     const m = await p.evaluate(v => { const r = NiloStore.migrate(JSON.parse(JSON.stringify(v))); return { ok: NiloCore.validateState(r), v: r.version, rate: r.settings.rates.EGP, tasks: Array.isArray(r.tasks), total: NiloCore.docTotals(r.documents[0]).total }; }, v1);
-    assert(m.ok && m.v === 2 && m.rate === 48 && m.tasks && Math.abs(m.total - 114) < 0.01, JSON.stringify(m)); ok('v1 backup migrates (USD rate kept as EGP rate, totals unchanged)');
+    assert(m.ok && m.v === 3 && m.rate === 48 && m.tasks && Math.abs(m.total - 114) < 0.01, JSON.stringify(m)); ok('v1 backup migrates (USD rate kept as EGP rate, totals unchanged)');
     // 16. mobile layout: no horizontal overflow on key pages
     const mp = await open('?sample=ar', { width: 390, height: 800, isMobile: true });
     for (const r of ['dashboard', 'tasks', 'calendar', 'documents', 'leads', 'tools', 'settings']) { await go(mp, '#/' + r); const ov = await mp.evaluate(() => document.documentElement.scrollWidth - innerWidth); assert(ov <= 4, 'overflow ' + r + ' ' + ov); }

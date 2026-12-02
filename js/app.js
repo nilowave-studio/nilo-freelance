@@ -259,16 +259,16 @@
   };
   function projectForm(p) {
     var s = st();
-    p = p || { status: 'active', currency: s.settings.baseCurrency };
+    p = p || { status: 'active', currency: s.settings.baseCurrency, clientId: s.clients.length ? s.clients[0].id : '' };
     return f(t('name'), inp('name', p.name)) +
-      f(t('client'), sel('clientId', s.clients.map(function (c) { return [c.id, c.name]; }), p.clientId)) +
+      f(t('client'), sel('clientId', [['', t('noClientOpt')]].concat(s.clients.map(function (c) { return [c.id, c.name]; })), p.clientId)) +
       '<div class="two">' + f(t('status'), sel('status', [['active', t('active')], ['paused', t('paused')], ['done', t('done')]], p.status)) + f(t('currency'), sel('currency', curOpts(), p.currency)) + '</div>' +
       '<div class="two">' + f(t('hourlyRate'), inp('rate', p.rate, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('budget'), inp('budget', p.budget, 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       f(t('deadline'), inp('deadline', p.deadline, 'date'));
   }
   function saveProject(existing) {
     return function (d) {
-      if (!d.name.trim() || !d.clientId) return t('projectRequired');
+      if (!d.name.trim()) return t('projectRequired');
       S.upsert('projects', Object.assign({}, existing || {}, { name: d.name.trim(), clientId: d.clientId, status: d.status, currency: d.currency, rate: Number(d.rate) || 0, budget: Number(d.budget) || 0, deadline: d.deadline }));
       render();
     };
@@ -317,7 +317,7 @@
     h += '<div class="card"><div class="card-h"><h3>' + typeLabel(d.type) + ' ' + nd(esc(d.number)) + '</h3><span class="chip s-' + es + '">' + statusLabel(es) + '</span></div>' +
       '<div class="form">' +
       '<div class="two">' + f(t('number'), '<input data-d="number" value="' + esc(d.number) + '">') + f(t('docLanguage'), '<select data-d="lang">' + langOpts(d.lang) + '</select>') + '</div>' +
-      '<div class="two">' + f(t('client'), '<select data-d="clientId" data-rerender><option value="">—</option>' + s.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === d.clientId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>') +
+      '<div class="two">' + f(t('client'), '<select data-d="clientId" data-rerender><option value="">—</option>' + s.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === d.clientId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select><button type="button" class="btn ghost small" data-act="doc-new-client">' + icon('plus') + t('newClient') + '</button>') +
       f(t('project'), '<select data-d="projectId" data-rerender><option value="">—</option>' + projects.map(function (p) { return '<option value="' + p.id + '"' + (p.id === d.projectId ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>') + '</div>' +
       '<div class="three">' + f(t('currency'), '<select data-d="currency" data-rerender>' + curOpts().map(function (c) { return '<option' + (c[0] === d.currency ? ' selected' : '') + '>' + c[0] + '</option>'; }).join('') + '</select>') +
       f(t('issueDate'), '<input type="date" data-d="issueDate" value="' + esc(d.issueDate) + '">') +
@@ -469,12 +469,13 @@
   function timerCard(run) {
     var s = st();
     if (run) {
-      return '<div class="timer run"><div class="t-clock" id="tclock">' + elapsed(run) + '</div><p>' + esc(projectName(run.projectId)) + (run.desc ? ' · ' + esc(run.desc) : '') + '</p><button class="btn danger big" data-act="stop-timer">' + icon('stop') + t('stop') + '</button></div>';
+      return '<div class="timer run"><div class="t-clock" id="tclock">' + elapsed(run) + '</div><p>' + esc(run.projectId ? projectName(run.projectId) : t('noProject')) + (run.desc ? ' · ' + esc(run.desc) : '') + '</p><button class="btn danger big" data-act="stop-timer">' + icon('stop') + t('stop') + '</button></div>';
     }
     var projs = s.projects.filter(function (p) { return p.status !== 'done'; });
     return '<div class="timer"><div class="t-clock">' + nd('0:00:00') + '</div>' +
-      '<select id="t-proj">' + (projs.length ? '' : '<option value="">' + t('pickProject') + '</option>') + projs.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' · ' + esc(clientName(p.clientId)) + '</option>'; }).join('') + '</select>' +
-      '<input id="t-desc" placeholder="' + esc(t('whatWorking')) + '"><button class="btn primary big" data-act="start-timer">' + icon('play') + t('start') + '</button></div>';
+      '<select id="t-proj">' + projs.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + (p.clientId ? ' · ' + esc(clientName(p.clientId)) : '') + '</option>'; }).join('') + '<option value="">' + t('noProject') + '</option></select>' +
+      '<input id="t-desc" placeholder="' + esc(t('whatWorking')) + '"><button class="btn primary big" data-act="start-timer">' + icon('play') + t('start') + '</button>' +
+      '<button class="btn ghost" data-act="quick-project">' + icon('plus') + t('newProject') + '</button></div>';
   }
   views.time = function () {
     var s = st(), run = runningEntry();
@@ -493,13 +494,13 @@
     var hh = Math.floor(hrs), mm = Math.round((hrs - hh) * 60);
     var d = new Date(e ? e.start : Date.now());
     e = e || { billable: true };
-    return f(t('project'), sel('projectId', s.projects.map(function (p) { return [p.id, p.name + ' · ' + clientName(p.clientId)]; }), e.projectId)) +
+    if (e.projectId === undefined && s.projects.length) e.projectId = s.projects[0].id;
+    return f(t('project'), sel('projectId', [['', t('noProject')]].concat(s.projects.map(function (p) { return [p.id, p.name + (p.clientId ? ' · ' + clientName(p.clientId) : '')]; })), e.projectId)) +
       f(t('description'), inp('desc', e.desc)) + '<div class="three">' + f(t('date'), inp('date', C.todayISO(d), 'date')) + f(t('hours'), inp('hh', hh, 'number', 'min="0" step="1" inputmode="numeric"')) + f(t('minutes'), inp('mm', mm, 'number', 'min="0" max="59" step="1" inputmode="numeric"')) + '</div>' +
       '<label class="chk"><input type="checkbox" name="billable"' + (e.billable ? ' checked' : '') + '> ' + t('billable') + '</label>';
   }
   function saveTime(existing) {
     return function (d) {
-      if (!d.projectId) return t('pickProject');
       var ms = ((Number(d.hh) || 0) * 60 + (Number(d.mm) || 0)) * 60000;
       if (ms <= 0) return t('amountRequired');
       var p = d.date.split('-').map(Number);
@@ -786,9 +787,17 @@
     switch (act) {
       case 'new-client': modal(t('newClient'), clientForm(), saveClient()); break;
       case 'edit-client': var c = S.find('clients', id); modal(t('editClient'), clientForm(c), saveClient(c), { onDelete: function () { S.remove('clients', id); render(); } }); break;
-      case 'new-project': if (!s.clients.length) { toast(t('noClients')); break; } modal(t('newProject'), projectForm(), saveProject()); break;
+      case 'new-project': modal(t('newProject'), projectForm(), saveProject()); break;
       case 'edit-project': var p = S.find('projects', id); modal(t('editProject'), projectForm(p), saveProject(p), { onDelete: function () { S.remove('projects', id); render(); } }); break;
       case 'new-doc': location.hash = '#/doc/new-' + el.dataset.type; break;
+      case 'quick-project': modal(t('newProject'), projectForm(), saveProject()); break;
+      case 'doc-new-client':
+        modal(t('newClient'), clientForm(), function (d) {
+          if (!d.name.trim()) return t('clientRequired');
+          var savedC = S.upsert('clients', { id: '', name: d.name.trim(), company: d.company, email: d.email, phone: d.phone, address: d.address, currency: d.currency, taxId: d.taxId, notes: d.notes });
+          if (draftDoc) { draftDoc.clientId = savedC.id; if (draftDoc.isNew) draftDoc.currency = savedC.currency; }
+          render();
+        }); break;
       case 'doc-filter': views._docFilter = el.dataset.v; render(); break;
       case 'tx-filter': views._txFilter = el.dataset.v; render(); break;
       case 'add-item': draftDoc.items.push({ id: C.uid(), desc: '', qty: 1, price: 0 }); render(); break;
@@ -827,11 +836,11 @@
       case 'del-doc':
         if (confirm(t('confirmDelete'))) { var did = draftDoc.id; S.remove('documents', did); s.transactions = s.transactions.filter(function (x) { return x.docId !== did; }); S.save(); draftDoc = null; location.hash = '#/documents'; } break;
       case 'start-timer':
-        var pid = document.getElementById('t-proj').value; if (!pid) { toast(t('pickProject')); break; }
+        var pid = document.getElementById('t-proj').value;
         if (runningEntry()) { toast(t('timerAlready')); break; }
         S.upsert('timeEntries', { id: '', projectId: pid, desc: document.getElementById('t-desc').value, start: Date.now(), end: 0, billable: true, billed: false }); S.flush(); render(); break;
       case 'stop-timer': var r = runningEntry(); if (r) { r.end = Date.now(); S.save(); S.flush(); render(); } break;
-      case 'manual-time': if (!s.projects.length) { toast(t('pickProject')); break; } modal(t('manualEntry'), timeForm(), saveTime()); break;
+      case 'manual-time': modal(t('manualEntry'), timeForm(), saveTime()); break;
       case 'edit-time': var te = S.find('timeEntries', id); modal(t('edit'), timeForm(te), saveTime(te), { onDelete: function () { S.remove('timeEntries', id); render(); } }); break;
       case 'new-tx': modal(el.dataset.kind === 'income' ? t('income') : t('expense'), txForm({ kind: el.dataset.kind }), saveTx()); break;
       case 'edit-tx': var x = S.find('transactions', id); modal(t('edit'), txForm(x), saveTx(x), { onDelete: function () { S.remove('transactions', id); render(); } }); break;
@@ -863,7 +872,7 @@
   function NiloUI_ref() {
     return { views: views, acts: {}, shell: shell, modal: modal, f: f, inp: inp, sel: sel, esc: esc, bi: bi, t: t, L: L, isRtl: isRtl, dl: dl, money: money, nd: nd, fmtDate: fmtDate, monthName: monthName,
       toast: toast, icon: icon, render: render, st: st, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell,
-      langOpts: langOpts, typeLabel: typeLabel, catLabel: catLabel, CATS: function () { return CATS; }, yearChart: yearChart, reportBody: reportBody, getDraft: function () { return draftDoc; }, setDraft: function (d) { draftDoc = d; } };
+      langOpts: langOpts, typeLabel: typeLabel, catLabel: catLabel, CATS: function () { return CATS; }, yearChart: yearChart, reportBody: reportBody, clientForm: clientForm, saveClient: saveClient, getDraft: function () { return draftDoc; }, setDraft: function (d) { draftDoc = d; } };
   }
   NiloUI.start = function () {
     S.load().then(function () {

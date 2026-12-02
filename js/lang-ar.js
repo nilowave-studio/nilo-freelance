@@ -85,4 +85,6 @@ NiloI18n.add('ar', {
   paymentMethod: 'طريقة الدفع', receiptThanks: 'يشهد هذا بتأكيد الدفعة أعلاه. شكراً لكم.'
 ,
   agrJurisdiction: 'القانون الواجب التطبيق / الاختصاص القضائي', agrNoJurisdiction: 'بدون اختصاص قضائي محدد'
+,
+  noProject: 'بدون مشروع (عام)', noClientOpt: 'بدون عميل'
 });
