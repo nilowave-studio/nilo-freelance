@@ -80,7 +80,7 @@
     S.settings.baseCurrency = 'EGP'; S.settings.goalMonthly = 20000; S.settings.taxEstRate = 15; S.settings.mileageRate = 4;
     S.settings.bio = en ? 'Brand and web designer from Cairo. I help small studios look sharp and sell more.' : 'مصمم هوية وويب من القاهرة. أساعد الاستوديوهات الصغيرة على الظهور باحتراف وزيادة المبيعات.';
     S.settings.services = en ? 'Logo and brand identity\nLanding pages\nSocial media templates' : 'شعارات وهوية بصرية\nصفحات هبوط\nقوالب سوشيال ميديا';
-    S.settings.payMethods = [{ type: 'bank', value: 'Example Bank, IBAN EG00 0000 0000 0000 0000 0000 000' }, { type: 'paypal', value: 'omar@example.com' }, { type: 'instapay', value: 'omar@instapay' }];
+    S.settings.payMethods = [{ type: 'bank', value: 'Example Bank, IBAN EG00 0000 0000 0000 0000 0000 000', link: '' }, { type: 'paypal', value: 'omar@example.com', link: 'https://paypal.me/omarexample' }, { type: 'instapay', value: 'omar@instapay', link: 'omar@instapay' }];
     var c4 = { id: 'c4', name: 'Marie Laurent', company: 'Atelier Laurent', email: 'marie@example.com', phone: '', address: 'Lyon, France', currency: 'EUR', notes: '' };
     S.clients.push(c4);
     S.projects.push({ id: 'p4', clientId: 'c4', name: 'Website refresh', status: 'active', rate: 45, currency: 'EUR', budget: 2400, deadline: shiftMonth(now, 0, 28) });
@@ -102,7 +102,7 @@
       { id: 'l3', name: 'Nadia Khan', company: '', stage: 'new', value: 500, currency: 'USD', followUp: '', source: 'Referral', notes: '' }
     ];
     var tpl = NiloTemplates.get('service', S.settings.docLang === 'ar' ? 'ar' : 'en');
-    S.agreements = [{ id: 'a1', kind: 'service', title: tpl[0] + ' · ' + c1.name, clientId: 'c1', projectId: 'p1', lang: S.settings.docLang === 'ar' ? 'ar' : 'en', body: root.NiloCore.fillTemplate(tpl[1], { freelancer: S.settings.businessName, client: c1.name, project: p1.name, amount: '', date: today0(), days: 14 }), date: today0(), status: 'draft', sigMine: '', sigClient: '', signedMine: '', signedClient: '' }];
+    S.agreements = [{ id: 'a1', kind: 'service', title: tpl[0] + ' · ' + c1.name, clientId: 'c1', projectId: 'p1', lang: S.settings.docLang === 'ar' ? 'ar' : 'en', body: root.NiloCore.fillTemplate(tpl[1], { freelancer: S.settings.businessName, client: c1.name, project: p1.name, amount: '', date: today0(), days: 14, lawClause: NiloTemplates.lawClause(S.settings.docLang === 'ar' ? 'ar' : 'en', en ? 'Egypt' : 'مصر') }), date: today0(), status: 'draft', sigMine: '', sigClient: '', signedMine: '', signedClient: '' }];
     S.testimonials = [{ id: 'w1', name: 'Layla Mansour', role: 'Nour Studio', text: en ? 'Fast, clear and a pleasure to work with.' : 'سريع وواضح والتعامل معه ممتع.', rating: 5 }];
     S.portfolio = [{ id: 'f1', title: en ? 'Nour Studio brand identity' : 'هوية استوديو نور', desc: en ? 'Logo, colours and social templates.' : 'شعار وألوان وقوالب سوشيال.', url: '', image: '' }];
     S.transactions.push({ id: root.NiloCore.uid(), kind: 'expense', amount: 120, currency: 'EGP', date: shiftMonth(now, 0, 6), category: 'transport', clientId: 'c1', note: en ? 'Client meeting taxi' : 'مواصلات اجتماع عميل', docId: '' });
@@ -115,6 +115,25 @@
       if (d.issueDate > today) d.issueDate = today;
       d.payments.forEach(function (p) { if (p.date > today) p.date = today; });
     });
+    /* v3 sample extras: fees, ratings, budget, yearly goal, streak */
+    var inc = S.transactions.filter(function (x) { return x.kind === 'income'; });
+    if (inc[0]) { inc[0].feePct = 4.4; inc[0].feeFixed = 0.3; }
+    if (inc[1]) { inc[1].feePct = 2; }
+    var c1r = S.clients.filter(function (c) { return c.id === 'c1'; })[0];
+    if (c1r) { c1r.rating = 5; c1r.revisions = 2; }
+    var c2r = S.clients.filter(function (c) { return c.id === 'c2'; })[0];
+    if (c2r) { c2r.rating = 3; c2r.revisions = 6; }
+    S.settings.profession = 'designer';
+    S.settings.savingsMonthly = 3000;
+    S.settings.goalYearly = 300000;
+    S.settings.budgetItems = [
+      { name: en ? 'Software subscriptions' : 'اشتراكات البرامج', amount: 900 },
+      { name: en ? 'Internet and phone' : 'إنترنت وموبايل', amount: 600 },
+      { name: en ? 'Coworking desk' : 'مكتب عمل مشترك', amount: 1500 }
+    ];
+    var y1 = new Date(nowMs - 864e5), y2 = new Date(nowMs - 2 * 864e5);
+    function teDay(d, h1, h2, desc) { return { id: C.uid(), projectId: 'p1', desc: desc, start: new Date(d.getFullYear(), d.getMonth(), d.getDate(), h1, 0).getTime(), end: new Date(d.getFullYear(), d.getMonth(), d.getDate(), h2, 0).getTime(), billable: true, billed: false }; }
+    S.timeEntries.push(teDay(y1, 10, 13, en ? 'Revisions round' : 'جولة تعديلات'), teDay(y2, 9, 12, en ? 'Client call notes' : 'ملاحظات مكالمة العميل'));
     return S;
   }
   root.NiloSample = { build: build };

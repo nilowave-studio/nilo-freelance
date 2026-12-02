@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.0.0 (unreleased, local build)
+- PIN lock with AES-GCM encrypted backups (PBKDF2, 120k iterations). Your PIN encrypts the backup file; only it can open it.
+- Local notifications for overdue invoices, deadlines this week and follow-ups (fire while the app is open or installed; no server sends them).
+- Payment QR code on printed invoices, from an optional payment link per payment method (PayPal.me, Wise, InstaPay handle). The app never processes payments.
+- Three new agreement kinds: IP rights, milestone delivery and cancellation terms, each with a jurisdiction picker that fills the governing-law clause. All 7 kinds in all 8 languages.
+- ICS calendar export of every deadline (tasks, projects, invoices, recurring, follow-ups).
+- Client hours report with per-project value, printable.
+- Fees on income (per-platform presets for PayPal, Payoneer, Wise, Stripe, bank) and real profit after fees, linked expenses and your tax set-aside, per client and per project.
+- Monthly budget mode: fixed costs, savings target, and how many work days are still needed to hit the month.
+- Yearly goal progress and a work-day streak on the dashboard.
+- Full client profile page: automatic pays-on-time score from invoice history, your own star rating, revision count, projects, documents and money activity.
+- Canned client-message library (price negotiation, late payment, decline, change request) in all 8 languages.
+- Profession packs (designer, developer, writer, translator, marketer) in all 8 languages that prefill your services list.
+- Printable forms library: quotation form, weekly report, follow-up message, delivery certificate, filled with your data.
+- Accountant annual report: quarters, per-client income, fees, expenses, tax reserve, profit, hours. Print/PDF plus the existing Excel export.
+- Optional live exchange rates (existing feature) with the rate frozen on each invoice at issue and printed on the PDF.
+- Import presets for Wave and FreshBooks CSV exports (clients, invoices, expenses, time entries), alongside the generic Excel/CSV import.
+- Six colour themes (dark, light, sand, ocean, emerald, rose) and a logo size setting for documents.
+- 3-tier pricing comparison tool, shown in any client currency, printable.
+- Printable payment receipts from any income entry.
+- Empty-state fixes: the timer and manual time entries work with no project, projects no longer require a client, and clients can be created inline from the invoice editor and the agreement flow.
+
 ## 2.0.0 (unreleased, local build)
 - 8 languages: Arabic, English, French, Spanish, German, Turkish, Hindi, Urdu (RTL for Arabic and Urdu).
 - 46 currencies with editable exchange rates and an optional online update. Per-client, per-project and per-invoice currency.

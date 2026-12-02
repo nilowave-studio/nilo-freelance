@@ -49,6 +49,18 @@ Most invoice tools are English-only, need an account, and keep your clients on s
 - **Private by design**: data lives in your browser's IndexedDB. Nothing is uploaded. Backup and restore as JSON, and optionally **sync to a file in your own folder** (Drive, Dropbox, iCloud, Syncthing) in Chrome and Edge.
 - **Installable**: works as an app on Android, iPhone, Windows, Mac and Linux, and offline after the first visit.
 
+Everyday work:
+- PIN lock and encrypted backups
+- Local reminders for overdue invoices and deadlines
+- Payment QR codes on invoices (your PayPal.me, Wise or InstaPay link)
+- Client hours reports and a calendar (.ics) export of every deadline
+- Fees per payment platform and real profit after fees, expenses and tax set-aside
+- Monthly budget mode, yearly goal and a work-day streak
+- Client profiles with a pays-on-time score, your rating and revision count
+- Ready client messages, business forms and 7 agreement kinds with a jurisdiction picker, all in 8 languages
+- An annual accountant report (PDF + Excel) and imports from Wave, FreshBooks and Excel
+- Six themes, your logo on documents, a 3-tier pricing sheet in the client's currency, and printable payment receipts
+
 ## Use it
 
 **Option 1, online link (easiest).** Open <https://nilowave-studio.github.io/nilo-freelance/> and install it: in Chrome or Edge choose *Install app*, on iPhone Safari choose *Share, Add to Home Screen*. After the first load it works with no internet.
