@@ -214,6 +214,7 @@
     h += '<div class="card about-card"><div class="kicker">' + esc(t('followNilowave')) + '</div><div class="row wrap">' +
       '<a class="btn ghost" href="https://www.youtube.com/@Nilowave" target="_blank" rel="noopener">YouTube</a>' +
       '<a class="btn ghost" href="https://www.tiktok.com/@nilowave.studio" target="_blank" rel="noopener">TikTok</a>' +
+      '<a class="btn ghost" href="https://www.instagram.com/nilowave.studio/" target="_blank" rel="noopener">Instagram</a>' +
       '<a class="btn ghost" href="https://www.linkedin.com/company/nilowave" target="_blank" rel="noopener">LinkedIn</a>' +
       '<a class="btn ghost" href="https://www.pinterest.com/nilowave/" target="_blank" rel="noopener">Pinterest</a></div></div>';
     h += '<div class="card"><div class="card-h"><h3>Nilo Freelance</h3></div><p class="muted">v' + esc(NiloData.VERSION) + ' · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';

@@ -169,10 +169,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       tt: !!document.querySelector('a[href="https://www.tiktok.com/@nilowave.studio"]'),
       ln: !!document.querySelector('a[href="https://www.linkedin.com/company/nilowave"]'),
       pin: !!document.querySelector('a[href="https://www.pinterest.com/nilowave/"]'),
+      igStudio: !!document.querySelector('a[href="https://www.instagram.com/nilowave.studio/"]'),
       studio: b.includes('الستوديو')
     };
   });
-  assert(Object.keys(ab).every(k => ab[k]), JSON.stringify(ab)); ok('about page has studio, founder, WhatsApp/Instagram/LinkedIn contacts, advisor and 4 studio socials');
+  assert(Object.keys(ab).every(k => ab[k]), JSON.stringify(ab)); ok('about page has studio, founder, WhatsApp/Instagram/LinkedIn contacts, advisor and 5 studio socials');
   const abLangs = await p.evaluate(() => ['ar', 'en', 'fr', 'es', 'de', 'tr', 'hi', 'ur'].map(l => ({
     l, miss: ['theStudio', 'theFounder', 'contact', 'studioQuote', 'studioAbout', 'founderBio', 'advisorName', 'advisorRole', 'advisorDesc', 'followNilowave'].filter(k => NiloI18n.t(k, l) === k)
   })).filter(x => x.miss.length));
