@@ -2,8 +2,8 @@
 
 # Nilo Freelance
 
-**Free, offline-first app for Arabic-speaking freelancers. Arabic (RTL) and English.**
-Clients, projects, quotes and invoices as PDF, time tracking, income and expenses in EGP and USD, monthly report.
+**Free, offline-first app for freelancers everywhere. 8 languages, 40+ currencies.**
+Clients, projects, tasks, quotes and invoices as PDF, time tracking, income and expenses, taxes, contracts and a portfolio site. Arabic, English, French, Spanish, German, Turkish, Hindi and Urdu.
 No server. No account. Your data stays on your device.
 
 *From the land of the Nile to the world.* · by [Nilowave Studio](https://nilowave-studio.github.io/)
@@ -24,15 +24,42 @@ Most invoice tools are English-only, need an account, and keep your clients on s
 
 ## Features
 
-- **Clients and projects** with currency, hourly rate and budget per project.
-- **Quotes and invoices** with line items, discount, tax, partial payments and automatic numbering (INV-2026-001). Turn a quote into an invoice in one tap.
-- **PDF export in Arabic or English** (A4). Each document has its own language, so an Arabic-speaking freelancer can send an English invoice to a foreign client.
+**Work**
+- **Clients and projects** with currency, hourly rate and budget. Import clients from a CSV file.
+- **Task board** (to do, in progress, done) with priorities and due dates, plus a **calendar** that shows tasks, deadlines, invoices due and follow-ups.
+- **Leads pipeline** from new to won, with follow-up dates and one-tap convert to client.
 - **Time tracking**: start/stop timer (survives closing the app) and manual entries. Add unbilled hours to an invoice in one tap.
-- **Income and expenses** in EGP and USD, with categories. Recording an invoice payment creates the income entry for you.
-- **Monthly report** with income by client, expenses by category, hours by project, a 12 month chart, print to PDF and CSV export. Totals use the USD rate you set in Settings.
-- **Arabic and English interface**, dark and light themes, Latin or Arabic-Indic digits.
-- **Private by design**: data lives in your browser's IndexedDB. Nothing is uploaded. Backup and restore as a JSON file.
-- **Installable**: works as an app on Android, iPhone, Windows, Mac and Linux, and works offline after the first visit.
+- **Agreements**: proposal, service agreement, NDA and change request templates (Arabic and English), with drawn signatures and PDF export. Templates are a starting point, not legal advice.
+
+**Money**
+- **Quotes and invoices** with line items, discount, tax, withholding tax, late fees, partial payments and automatic numbering. Turn a quote into an invoice, split it into milestone invoices, issue credit notes, or set an invoice to repeat.
+- **Multi-currency**: 46 currencies with editable exchange rates (optional online update). Each client, project and invoice has its own currency, reports convert to yours.
+- **Tax presets** for 20 countries, a tax set-aside estimate and a quarterly summary. These are planning estimates, not tax advice.
+- **PDF export in any of the 8 languages** (A4), 3 invoice designs and your accent colour, with several payment methods (bank, PayPal, Wise, Payoneer, InstaPay, Vodafone Cash, UPI and more).
+- **Share and remind**: ready-made messages for WhatsApp or email, with a firmer wording for late invoices.
+- **Income and expenses** with categories, receipt photos, mileage, and recorded payments that create income for you.
+- **Reports**: monthly report, year summary, client profitability, effective hourly rate, a 6 month cash forecast, CSV and **Excel** export.
+- **Tools**: hourly rate calculator and project price estimator.
+
+**Presence**
+- **Portfolio site generator**: a one-file HTML page from your profile, work samples and testimonials. Host it anywhere for free.
+
+**Yours**
+- **8 languages**: Arabic and Urdu are right-to-left. Latin or Arabic-Indic digits, dark and light themes.
+- **Private by design**: data lives in your browser's IndexedDB. Nothing is uploaded. Backup and restore as JSON, and optionally **sync to a file in your own folder** (Drive, Dropbox, iCloud, Syncthing) in Chrome and Edge.
+- **Installable**: works as an app on Android, iPhone, Windows, Mac and Linux, and offline after the first visit.
+
+Everyday work:
+- PIN lock and encrypted backups
+- Local reminders for overdue invoices and deadlines
+- Payment QR codes on invoices (your PayPal.me, Wise or InstaPay link)
+- Client hours reports and a calendar (.ics) export of every deadline
+- Fees per payment platform and real profit after fees, expenses and tax set-aside
+- Monthly budget mode, yearly goal and a work-day streak
+- Client profiles with a pays-on-time score, your rating and revision count
+- Ready client messages, business forms and 7 agreement kinds with a jurisdiction picker, all in 8 languages
+- An annual accountant report (PDF + Excel) and imports from Wave, FreshBooks and Excel
+- Six themes, your logo on documents, a 3-tier pricing sheet in the client's currency, and printable payment receipts
 
 ## Use it
 
@@ -64,13 +91,9 @@ The exchange rate is manual on purpose, so the app never needs a network. Set it
 ## Tests
 
 ```bash
-node test/core.test.js            # unit tests for totals, tax, currency, reports
-npm i puppeteer-core && node test/e2e.js   # drives the real UI in headless Chrome
+node test/core.test.js            # unit tests: totals, tax, currency, recurring, CSV, Excel
+npm i puppeteer-core && node test/e2e.js && node test/e2e-v2.js   # drive the real UI in headless Chrome
 ```
-
-## Pro pack (coming later)
-
-The free core stays free. A low-price Pro pack for [Gumroad](https://nilowave.gumroad.com/) is planned later (extra invoice templates and more). It is not available yet.
 
 ## Contributing
 

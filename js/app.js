@@ -1,18 +1,20 @@
 /* Nilo Freelance UI. Vanilla JS, no build step, works offline. */
 (function () {
   'use strict';
-  var C = NiloCore, S = NiloStore, I = NiloI18n;
+  var C = NiloCore, S = NiloStore, I = NiloI18n, DT = NiloData;
   var $app = document.getElementById('app');
   var timerTick = null;
 
   function st() { return S.state; }
-  function L() { return st().settings.lang === 'en' ? 'en' : 'ar'; }
+  function L() { var l = st().settings.lang; return DT.LOCALES[l] ? l : 'ar'; }
+  function isRtl(l) { return I.isRTL(l || L()); }
+  function dl(l, s) { return isRtl(l) ? C.localizeDigits(s, st().settings.digits) : s; }
   function t(k) { return I.t(k, L()); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   /* Wrap Latin/number runs in an LTR isolate so phones, emails and IBANs keep their order inside Arabic text. */
   function bi(s) {
     s = String(s == null ? '' : s);
-    var re = /[A-Za-z0-9+@._\-\/]+(?: [A-Za-z0-9+@._\-\/]+)*/g, out = '', last = 0, m;
+    var re = /[A-Za-z0-9+@._\-\/&'#%]+(?:[ ,;:]+[A-Za-z0-9+@._\-\/&'#%]+)*/g, out = '', last = 0, m;
     while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + '<bdi dir="ltr">' + esc(m[0]) + '</bdi>'; last = m.index + m[0].length; }
     return out + esc(s.slice(last));
   }
@@ -22,13 +24,13 @@
     if (!iso) return '';
     var p = iso.split('-');
     var s = p[2] + '/' + p[1] + '/' + p[0];
-    return (lang || L()) === 'ar' ? C.localizeDigits(s, st().settings.digits) : s;
+    return dl(lang || L(), s);
   }
   function monthName(key, lang) {
     var p = key.split('-');
     var d = new Date(Number(p[0]), Number(p[1]) - 1, 1);
-    var s = d.toLocaleDateString((lang || L()) === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', { month: 'long', year: 'numeric' });
-    return (lang || L()) === 'ar' ? C.localizeDigits(s, st().settings.digits) : s;
+    var s = d.toLocaleDateString((DT.LOCALES[lang || L()] || 'en-US') + '-u-nu-latn', { month: 'long', year: 'numeric' });
+    return dl(lang || L(), s);
   }
   function clientName(id) { var c = S.find('clients', id); return c ? c.name : '—'; }
   function projectName(id) { var p = S.find('projects', id); return p ? p.name : '—'; }
@@ -50,7 +52,14 @@
       gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
       more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
       plus: '<path d="M12 5v14M5 12h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-      play: '<path d="M7 4l13 8-13 8z"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>'
+      play: '<path d="M7 4l13 8-13 8z"/>',
+      sign: '<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 17c1.5-3 2.5-3 3-1s1.5 1 3-1"/>',
+      board: '<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
+      cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+      calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
+      globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+      share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>'
     }[name] || '';
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
@@ -58,15 +67,17 @@
 
   /* ---------- Layout ---------- */
   var NAV = [
-    ['dashboard', 'home'], ['documents', 'doc'], ['time', 'clock'], ['money', 'coins'],
-    ['clients', 'users'], ['projects', 'folder'], ['reports', 'chart'], ['settings', 'gear']
+    ['dashboard', 'home'], ['documents', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
+    ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'],
+    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear']
   ];
   var MOBILE_NAV = ['dashboard', 'documents', 'time', 'money'];
 
   function applyLang() {
     var s = st().settings;
     document.documentElement.lang = s.lang;
-    document.documentElement.dir = s.lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = isRtl(s.lang) ? 'rtl' : 'ltr';
+    document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
     document.title = 'Nilo Freelance';
   }
@@ -78,7 +89,7 @@
     var bottom = MOBILE_NAV.map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="tab' + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
-    }).join('') + '<a class="tab' + (['clients', 'projects', 'reports', 'settings', 'more'].indexOf(route) >= 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
+    }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
       '<div class="side-foot">' + esc(t('tagline')) + '</div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div></header>' +
@@ -120,7 +131,7 @@
   function sel(name, opts, val) {
     return '<select name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
   }
-  function curOpts() { return C.CURRENCIES.map(function (c) { return [c, c]; }); }
+  function curOpts() { var b = st().settings.baseCurrency; return [b].concat(C.CURRENCIES.filter(function (c) { return c !== b; })).map(function (c) { return [c, c]; }); }
 
   /* ---------- Views ---------- */
   var views = {};
@@ -151,6 +162,7 @@
       stat(t('totalOut'), money(rep.expenseBase, base), 'out', t('thisMonth')) +
       stat(t('net'), money(rep.net, base), rep.net >= 0 ? 'in' : 'out', t('thisMonth')) +
       stat(t('unpaidInvoices'), unpaidTxt, overdue ? 'warn' : '', unpaidCount ? nd(unpaidCount) + (overdue ? ' · ' + t('overdue') + ' ' + nd(overdue) : '') : '') + '</div>';
+    h += dashExtras(rep);
     h += '<div class="grid2"><div class="card"><div class="card-h"><h3>' + t('timer') + '</h3></div>' + timerCard(run) + '<p class="muted">' + t('hoursThisMonth') + ': <b>' + nd(C.formatHours(rep.totalHours)) + '</b></p></div>' +
       '<div class="card"><div class="card-h"><h3>' + t('recent') + '</h3></div>' +
       (recent.length ? '<ul class="list">' + recent.slice(0, 6).map(function (x) {
@@ -159,6 +171,25 @@
     h += '<div class="card"><div class="card-h"><h3>' + t('yearOverview') + '</h3></div>' + yearChart(new Date().getFullYear()) + '</div>';
     return shell('dashboard', h);
   };
+
+  function dashExtras(rep) {
+    var s = st(), today = C.todayISO(), h = '', goal = Number(s.settings.goalMonthly) || 0;
+    if (goal > 0) {
+      var pct = Math.min(100, Math.round(rep.incomeBase / goal * 100));
+      h += '<div class="card"><div class="card-h"><h3>' + t('goal') + '</h3><b>' + nd(pct) + '%</b></div><div class="bar"><i style="width:' + pct + '%"></i></div><p class="muted">' + money(rep.incomeBase, s.settings.baseCurrency) + ' / ' + money(goal, s.settings.baseCurrency) + '</p></div>';
+    }
+    var late = s.documents.filter(function (d) { return d.type === 'invoice' && C.effectiveStatus(d) === 'overdue'; }).sort(function (a, b) { return a.dueDate < b.dueDate ? -1 : 1; });
+    var fu = (s.leads || []).filter(function (l) { return l.stage !== 'won' && l.stage !== 'lost' && l.followUp && l.followUp <= today; });
+    var soon = C.addDays(today, 7);
+    var tasks = (s.tasks || []).filter(function (x) { return x.status !== 'done' && x.due && x.due <= soon; }).sort(function (a, b) { return a.due < b.due ? -1 : 1; });
+    var cards = '';
+    if (late.length) cards += '<div class="card"><div class="card-h"><h3>' + t('needsReminder') + '</h3><span class="chip s-overdue">' + nd(late.length) + '</span></div><ul class="list">' + late.slice(0, 5).map(function (d) {
+      return '<li><span class="grow"><b>' + nd(esc(d.number)) + '</b> · ' + esc(clientName(d.clientId)) + '<small>' + nd(C.daysBetween(d.dueDate, today)) + ' ' + t('daysLate') + '</small></span><b>' + money(C.docTotals(d).due, d.currency) + '</b><button class="btn small ghost" data-act="share-doc" data-id="' + d.id + '" data-mode="reminder">' + t('remind') + '</button></li>';
+    }).join('') + '</ul></div>';
+    if (fu.length) cards += '<div class="card"><div class="card-h"><h3>' + t('followUpsDue') + '</h3><a href="#/leads">' + t('view') + '</a></div><ul class="list">' + fu.slice(0, 5).map(function (l) { return '<li><span class="grow">' + esc(l.name) + '</span><small>' + fmtDate(l.followUp) + '</small></li>'; }).join('') + '</ul></div>';
+    if (tasks.length) cards += '<div class="card"><div class="card-h"><h3>' + t('tasksSoon') + '</h3><a href="#/tasks">' + t('view') + '</a></div><ul class="list">' + tasks.slice(0, 5).map(function (x) { return '<li><span class="grow">' + esc(x.title) + '<small>' + esc(projectName(x.projectId)) + '</small></span><small class="' + (x.due < today ? 'late' : '') + '">' + fmtDate(x.due) + '</small></li>'; }).join('') + '</ul></div>';
+    return h + (cards ? '<div class="grid2">' + cards + '</div>' : '');
+  }
 
   function yearChart(year) {
     var ser = C.yearSeries(st(), year);
@@ -228,34 +259,35 @@
   };
   function projectForm(p) {
     var s = st();
-    p = p || { status: 'active', currency: s.settings.baseCurrency };
+    p = p || { status: 'active', currency: s.settings.baseCurrency, clientId: s.clients.length ? s.clients[0].id : '' };
     return f(t('name'), inp('name', p.name)) +
-      f(t('client'), sel('clientId', s.clients.map(function (c) { return [c.id, c.name]; }), p.clientId)) +
+      f(t('client'), sel('clientId', [['', t('noClientOpt')]].concat(s.clients.map(function (c) { return [c.id, c.name]; })), p.clientId)) +
       '<div class="two">' + f(t('status'), sel('status', [['active', t('active')], ['paused', t('paused')], ['done', t('done')]], p.status)) + f(t('currency'), sel('currency', curOpts(), p.currency)) + '</div>' +
       '<div class="two">' + f(t('hourlyRate'), inp('rate', p.rate, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('budget'), inp('budget', p.budget, 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       f(t('deadline'), inp('deadline', p.deadline, 'date'));
   }
   function saveProject(existing) {
     return function (d) {
-      if (!d.name.trim() || !d.clientId) return t('projectRequired');
+      if (!d.name.trim()) return t('projectRequired');
       S.upsert('projects', Object.assign({}, existing || {}, { name: d.name.trim(), clientId: d.clientId, status: d.status, currency: d.currency, rate: Number(d.rate) || 0, budget: Number(d.budget) || 0, deadline: d.deadline }));
       render();
     };
   }
 
   /* Documents list */
+  function typeLabel(type, lang) { return I.t(type === 'quote' ? 'quote' : type === 'credit' ? 'creditNote' : 'invoice', lang || L()); }
   function statusLabel(es) { return es === 'paid' ? t('paidStatus') : t(es); }
   views.documents = function () {
     var s = st(), flt = views._docFilter || 'all';
     var list = s.documents.slice().sort(function (a, b) { return a.issueDate < b.issueDate ? 1 : -1; })
       .filter(function (d) { return flt === 'all' || d.type === flt; });
     var h = '<div class="page-h"><h1>' + t('documents') + '</h1><div class="row"><button class="btn ghost" data-act="new-doc" data-type="quote">' + icon('plus') + t('quote') + '</button><button class="btn primary" data-act="new-doc" data-type="invoice">' + icon('plus') + t('invoice') + '</button></div></div>';
-    h += '<div class="seg">' + [['all', t('all')], ['invoice', t('invoice')], ['quote', t('quote')]].map(function (x) { return '<button class="' + (flt === x[0] ? 'on' : '') + '" data-act="doc-filter" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+    h += '<div class="seg">' + [['all', t('all')], ['invoice', t('invoice')], ['quote', t('quote')], ['credit', t('creditNote')]].map(function (x) { return '<button class="' + (flt === x[0] ? 'on' : '') + '" data-act="doc-filter" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     if (!list.length) h += emptyBox(t('noDocs'));
     else h += '<div class="table-wrap"><table class="tbl"><thead><tr><th>' + t('number') + '</th><th>' + t('client') + '</th><th class="hide-m">' + t('issueDate') + '</th><th>' + t('status') + '</th><th class="num">' + t('total') + '</th></tr></thead><tbody>' +
       list.map(function (d) {
         var es = C.effectiveStatus(d), tt = C.docTotals(d);
-        return '<tr class="click" data-go="#/doc/' + d.id + '"><td><b>' + nd(esc(d.number)) + '</b><small>' + (d.type === 'quote' ? t('quote') : t('invoice')) + '</small></td><td>' + esc(clientName(d.clientId)) + '</td><td class="hide-m">' + fmtDate(d.issueDate) + '</td><td><span class="chip s-' + es + '">' + statusLabel(es) + '</span></td><td class="num">' + money(tt.total, d.currency) + '</td></tr>';
+        return '<tr class="click" data-go="#/doc/' + d.id + '"><td><b>' + nd(esc(d.number)) + '</b><small>' + typeLabel(d.type) + '</small></td><td>' + esc(clientName(d.clientId)) + '</td><td class="hide-m">' + fmtDate(d.issueDate) + '</td><td><span class="chip s-' + es + '">' + statusLabel(es) + '</span></td><td class="num">' + money(tt.total, d.currency) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return shell('documents', h);
   };
@@ -267,7 +299,8 @@
     var prefix = type === 'invoice' ? s.invoicePrefix : s.quotePrefix;
     return { id: '', type: type, number: C.nextNumber(st().documents, type, prefix, y), clientId: '', projectId: '', currency: s.baseCurrency,
       items: [{ id: C.uid(), desc: '', qty: 1, price: 0 }], discountType: 'percent', discountValue: 0, taxRate: s.defaultTax,
-      issueDate: today, dueDate: C.addDays(today, type === 'invoice' ? s.defaultDueDays : 30), payments: [], status: 'draft', notes: s.defaultNotes, lang: s.docLang, isNew: true };
+      issueDate: today, dueDate: C.addDays(today, type === 'invoice' ? s.defaultDueDays : 30), payments: [], status: 'draft', notes: s.defaultNotes, lang: s.docLang, isNew: true,
+      taxName: s.defaultTaxName || '', withholdingRate: s.defaultWithholding || 0, lateFeeType: s.lateFeeType, lateFeeValue: type === 'invoice' ? s.lateFeeValue : 0, schedule: [], recurring: null };
   }
   views.doc = function (id) {
     var d;
@@ -281,12 +314,12 @@
     var unb = d.type === 'invoice' ? unbilledFor(d) : [];
     var h = '<div class="page-h"><a class="btn ghost" href="#/documents">' + (L() === 'ar' ? '→' : '←') + ' ' + t('back') + '</a><div class="row">' +
       (!d.isNew ? '<button class="btn ghost" data-act="doc-print">' + t('exportPdf') + '</button>' : '') + '<button class="btn primary" data-act="doc-save">' + t('save') + '</button></div></div>';
-    h += '<div class="card"><div class="card-h"><h3>' + (d.type === 'quote' ? t('quote') : t('invoice')) + ' ' + nd(esc(d.number)) + '</h3><span class="chip s-' + es + '">' + statusLabel(es) + '</span></div>' +
+    h += '<div class="card"><div class="card-h"><h3>' + typeLabel(d.type) + ' ' + nd(esc(d.number)) + '</h3><span class="chip s-' + es + '">' + statusLabel(es) + '</span></div>' +
       '<div class="form">' +
-      '<div class="two">' + f(t('number'), '<input data-d="number" value="' + esc(d.number) + '">') + f(t('docLanguage'), '<select data-d="lang"><option value="ar"' + (d.lang === 'ar' ? ' selected' : '') + '>' + t('arabic') + '</option><option value="en"' + (d.lang === 'en' ? ' selected' : '') + '>' + t('english') + '</option></select>') + '</div>' +
-      '<div class="two">' + f(t('client'), '<select data-d="clientId" data-rerender><option value="">—</option>' + s.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === d.clientId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>') +
+      '<div class="two">' + f(t('number'), '<input data-d="number" value="' + esc(d.number) + '">') + f(t('docLanguage'), '<select data-d="lang">' + langOpts(d.lang) + '</select>') + '</div>' +
+      '<div class="two">' + f(t('client'), '<select data-d="clientId" data-rerender><option value="">—</option>' + s.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === d.clientId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select><button type="button" class="btn ghost small" data-act="doc-new-client">' + icon('plus') + t('newClient') + '</button>') +
       f(t('project'), '<select data-d="projectId" data-rerender><option value="">—</option>' + projects.map(function (p) { return '<option value="' + p.id + '"' + (p.id === d.projectId ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>') + '</div>' +
-      '<div class="three">' + f(t('currency'), '<select data-d="currency" data-rerender>' + C.CURRENCIES.map(function (c) { return '<option' + (c === d.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>') +
+      '<div class="three">' + f(t('currency'), '<select data-d="currency" data-rerender>' + curOpts().map(function (c) { return '<option' + (c[0] === d.currency ? ' selected' : '') + '>' + c[0] + '</option>'; }).join('') + '</select>') +
       f(t('issueDate'), '<input type="date" data-d="issueDate" value="' + esc(d.issueDate) + '">') +
       f(d.type === 'quote' ? t('validUntil') : t('dueDate'), '<input type="date" data-d="dueDate" value="' + esc(d.dueDate) + '">') + '</div></div></div>';
     h += '<div class="card"><div class="card-h"><h3>' + t('items') + '</h3>' + (unb.length ? '<button class="btn small ghost" data-act="add-unbilled">' + t('addUnbilled') + ' (' + nd(C.formatHours(unb.reduce(function (a, e) { return a + C.entryHours(e); }, 0))) + ')</button>' : '') + '</div>' +
@@ -300,27 +333,54 @@
     h += '<div class="grid2"><div class="card"><div class="form">' +
       '<div class="two">' + f(t('discount'), '<input data-d="discountValue" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.discountValue) + '">') +
       f('&nbsp;', '<select data-d="discountType"><option value="percent"' + (d.discountType === 'percent' ? ' selected' : '') + '>' + t('percent') + '</option><option value="fixed"' + (d.discountType === 'fixed' ? ' selected' : '') + '>' + t('fixed') + '</option></select>') + '</div>' +
-      f(t('taxRate'), '<input data-d="taxRate" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.taxRate) + '">') +
-      f(t('terms'), '<textarea data-d="notes" rows="3">' + esc(d.notes) + '</textarea>') + '</div></div>' +
+      '<div class="three">' + f(t('taxName'), '<input data-d="taxName" value="' + esc(d.taxName || '') + '" placeholder="VAT">') + f(t('taxRate'), '<input data-d="taxRate" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.taxRate) + '">') +
+      f(t('withholding'), '<input data-d="withholdingRate" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.withholdingRate || 0) + '">') + '</div>' +
+      f(t('terms'), '<textarea data-d="notes" rows="3">' + esc(d.notes) + '</textarea>') + docExtras(d) + '</div></div>' +
       '<div class="card totals" id="totals">' + totalsHtml(d, tt) + '</div></div>';
     if (!d.isNew) {
       h += '<div class="card"><div class="row wrap">';
       if (d.type === 'invoice') {
         if (d.status === 'draft') h += '<button class="btn ghost" data-act="mark-sent">' + t('markSent') + '</button>';
-        if (tt.due > 0) h += '<button class="btn primary" data-act="add-payment">' + t('recordPayment') + '</button>';
-      } else h += '<button class="btn primary" data-act="to-invoice">' + t('convertToInvoice') + '</button>' +
+        if (tt.due > 0) h += '<button class="btn primary" data-act="add-payment">' + t('recordPayment') + '</button><button class="btn ghost" data-act="credit-note">' + t('creditNote') + '</button>';
+        if (d.status !== 'draft' && tt.due > 0 && es === 'overdue') h += '<button class="btn ghost" data-act="share-doc" data-id="' + d.id + '" data-mode="reminder">' + t('remind') + '</button>';
+      } else if (d.type === 'quote') h += '<button class="btn primary" data-act="to-invoice">' + t('convertToInvoice') + '</button>' +
         '<select class="inline-sel" data-qstatus>' + ['draft', 'sent', 'accepted', 'rejected'].map(function (x) { return '<option value="' + x + '"' + (d.status === x ? ' selected' : '') + '>' + t(x) + '</option>'; }).join('') + '</select>';
+      h += '<button class="btn ghost" data-act="share-doc" data-id="' + d.id + '" data-mode="doc">' + icon('share') + t('share') + '</button>';
       h += '<button class="btn ghost" data-act="dup-doc">' + t('duplicate') + '</button><span class="grow"></span><button class="btn danger" data-act="del-doc">' + t('delete') + '</button></div>';
-      if (d.payments.length) h += '<ul class="list pays">' + d.payments.map(function (p) { return '<li><span class="grow">' + t('paymentDate') + ' ' + fmtDate(p.date) + '</span><b>' + money(p.amount, d.currency) + '</b></li>'; }).join('') + '</ul>';
+      if (d.refId) { var ref = S.find('documents', d.refId); h += '<p class="muted">' + t('forInvoice') + ': ' + (ref ? '<a href="#/doc/' + ref.id + '">' + nd(esc(ref.number)) + '</a>' : esc(d.refNumber || '')) + '</p>'; }
+      if (d.payments.length) h += '<ul class="list pays">' + d.payments.map(function (p) { return '<li><span class="grow">' + (p.kind === 'credit' ? t('creditNote') : t('paymentDate')) + ' ' + fmtDate(p.date) + '</span><b>' + money(p.amount, d.currency) + '</b></li>'; }).join('') + '</ul>';
       h += '</div>';
     }
     return shell('documents', h);
   };
+  function langOpts(cur) { return DT.LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (l[0] === cur ? ' selected' : '') + '>' + esc(l[1]) + '</option>'; }).join(''); }
+  function docExtras(d) {
+    var h = '';
+    if (d.type === 'invoice') {
+      h += '<div class="two">' + f(t('lateFee'), '<select data-d="lateFeeType"><option value="percent"' + (d.lateFeeType !== 'fixed' ? ' selected' : '') + '>' + t('percent') + '</option><option value="fixed"' + (d.lateFeeType === 'fixed' ? ' selected' : '') + '>' + t('fixed') + '</option></select>') +
+        f(t('lateFeeValue'), '<input data-d="lateFeeValue" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.lateFeeValue || 0) + '">') + '</div>';
+      var r = d.recurring || { active: false, every: 'month', next: '' };
+      h += '<label class="chk"><input type="checkbox" data-rec="active"' + (r.active ? ' checked' : '') + '> ' + t('recurring') + '</label>';
+      if (r.active) h += '<div class="two">' + f(t('repeatEvery'), '<select data-rec="every">' + ['week', 'biweekly', 'month', 'quarter', 'year'].map(function (x) { return '<option value="' + x + '"' + (r.every === x ? ' selected' : '') + '>' + t('every_' + x) + '</option>'; }).join('') + '</select>') +
+        f(t('nextIssue'), '<input type="date" data-rec="next" value="' + esc(r.next || '') + '">') + '</div><p class="muted">' + t('recurringNote') + '</p>';
+    }
+    if (d.type === 'invoice' || d.type === 'quote') {
+      h += '<div class="fld"><span>' + t('paySchedule') + '</span>' + (d.schedule || []).map(function (m, i) {
+        return '<div class="sch-row"><input data-sch="' + i + '" data-k="label" placeholder="' + esc(t('milestoneName')) + '" value="' + esc(m.label || '') + '"><input data-sch="' + i + '" data-k="percent" type="number" min="0" max="100" step="any" inputmode="decimal" value="' + esc(m.percent || '') + '"><span>%</span>' +
+          (d.type === 'quote' && !d.isNew && !m.invoiceId ? '<button type="button" class="btn small ghost" data-act="milestone-invoice" data-i="' + i + '">' + t('invoiceThis') + '</button>' : m.invoiceId ? '<span class="chip">' + t('invoiced') + '</span>' : '') +
+          '<button type="button" class="icon-btn" data-act="del-milestone" data-i="' + i + '" aria-label="' + esc(t('delete')) + '">' + icon('trash') + '</button></div>';
+      }).join('') + '<button type="button" class="btn ghost small" data-act="add-milestone">' + icon('plus') + t('addMilestone') + '</button></div>';
+    }
+    return h;
+  }
   function totalsHtml(d, tt) {
+    var tn = d.taxName || t('tax');
     return '<div class="kv"><span>' + t('subtotal') + '</span><b>' + money(tt.subtotal, d.currency) + '</b></div>' +
       (tt.discount ? '<div class="kv"><span>' + t('discount') + '</span><b>−' + money(tt.discount, d.currency) + '</b></div>' : '') +
-      (tt.tax ? '<div class="kv"><span>' + t('tax') + ' ' + nd(d.taxRate) + '%</span><b>' + money(tt.tax, d.currency) + '</b></div>' : '') +
+      (tt.tax ? '<div class="kv"><span>' + esc(tn) + ' ' + nd(d.taxRate) + '%</span><b>' + money(tt.tax, d.currency) + '</b></div>' : '') +
       '<div class="kv big"><span>' + t('total') + '</span><b>' + money(tt.total, d.currency) + '</b></div>' +
+      (tt.withholding ? '<div class="kv"><span>' + t('withholding') + ' ' + nd(d.withholdingRate) + '%</span><b>−' + money(tt.withholding, d.currency) + '</b></div><div class="kv"><span>' + t('amountPayable') + '</span><b>' + money(tt.payable, d.currency) + '</b></div>' : '') +
+      (tt.lateFee ? '<div class="kv"><span>' + t('lateFee') + '</span><b>+' + money(tt.lateFee, d.currency) + '</b></div>' : '') +
       (tt.paid ? '<div class="kv"><span>' + t('paid') + '</span><b>' + money(tt.paid, d.currency) + '</b></div><div class="kv big"><span>' + t('balanceDue') + '</span><b>' + money(tt.due, d.currency) + '</b></div>' : '');
   }
   function unbilledFor(d) {
@@ -336,7 +396,9 @@
     if (!d.clientId || !d.items.some(function (i) { return Number(i.price) > 0 || (i.desc || '').trim(); })) { toast(t('docRequired')); return false; }
     d.items = d.items.filter(function (i) { return (i.desc || '').trim() || Number(i.price); });
     d.items.forEach(function (i) { i.qty = Number(i.qty) || 0; i.price = Number(i.price) || 0; });
-    d.discountValue = Number(d.discountValue) || 0; d.taxRate = Number(d.taxRate) || 0;
+    d.discountValue = Number(d.discountValue) || 0; d.taxRate = Number(d.taxRate) || 0; d.withholdingRate = Number(d.withholdingRate) || 0; d.lateFeeValue = Number(d.lateFeeValue) || 0;
+    d.schedule = (d.schedule || []).filter(function (m) { return (m.label || '').trim() || Number(m.percent); }).map(function (m) { m.percent = Number(m.percent) || 0; return m; });
+    if (d.recurring && d.recurring.active && !d.recurring.next) d.recurring.next = C.advanceDate(d.issueDate, d.recurring.every || 'month');
     var wasNew = d.isNew; delete d.isNew;
     var bill = d._billIds; delete d._billIds;
     var saved = S.upsert('documents', JSON.parse(JSON.stringify(d)));
@@ -352,31 +414,46 @@
   function printShell(inner, back) {
     return '<div class="print-bar"><a class="btn ghost" href="' + back + '">' + t('back') + '</a><span class="muted">' + t('pdfHint') + '</span><button class="btn primary" data-act="do-print">' + t('print') + ' / PDF</button></div><div class="print-stage">' + inner + '</div>';
   }
+  function payBlock(lang) {
+    var set = st().settings, T = function (k) { return I.t(k, lang); }, out = '';
+    (set.payMethods || []).forEach(function (m) {
+      if (!(m.value || '').trim()) return;
+      out += '<div><b>' + (m.type === 'bank' ? esc(T('pm_bank')) : (DT.PAY_NAMES[m.type] ? '<bdi dir="ltr">' + esc(DT.PAY_NAMES[m.type]) + '</bdi>' : esc(T('pm_other')))) + ':</b> ' + bi(m.value) + '</div>';
+    });
+    if ((set.paymentDetails || '').trim()) out += '<div>' + (isRtl(lang) ? bi : esc)(set.paymentDetails).replace(/\n/g, '<br>') + '</div>';
+    return out;
+  }
   views.printdoc = function (id) {
     var d = S.find('documents', id);
     if (!d) return '<p>—</p>';
-    var lang = d.lang === 'en' ? 'en' : 'ar', T = function (k) { return I.t(k, lang); };
+    var lang = DT.LOCALES[d.lang] ? d.lang : 'ar', T = function (k) { return I.t(k, lang); };
     var s = st().settings, c = S.find('clients', d.clientId) || {}, p = S.find('projects', d.projectId);
-    var tt = C.docTotals(d), E = lang === 'ar' ? bi : esc;
+    var tt = C.docTotals(d), E = isRtl(lang) ? bi : esc;
     var M = function (a) { return money(a, d.currency, lang); }, D = function (x) { return fmtDate(x, lang); };
-    var num = function (x) { return lang === 'ar' ? C.localizeDigits(String(x), s.digits) : String(x); };
+    var num = function (x) { return dl(lang, String(x)); };
     var logo = s.logo ? '<img class="p-logo" src="' + esc(s.logo) + '" alt="">' : '';
-    var from = '<b>' + E(s.businessName) + '</b>' + [s.address, s.email, s.phone, s.taxId ? T('taxId') + ': ' + s.taxId : ''].filter(Boolean).map(function (x) { return '<br>' + E(x); }).join('');
+    var from = '<b>' + E(s.businessName) + '</b>' + [s.address, s.email, s.phone, s.website, s.taxId ? T('taxId') + ': ' + s.taxId : ''].filter(Boolean).map(function (x) { return '<br>' + E(x); }).join('');
     var to = '<b>' + E(c.name) + '</b>' + [c.company, c.address, c.email, c.taxId ? T('taxId') + ': ' + c.taxId : ''].filter(Boolean).map(function (x) { return '<br>' + E(x); }).join('');
     var rows = d.items.map(function (it, i) {
       return '<tr><td class="c">' + num(i + 1) + '</td><td>' + E(it.desc) + '</td><td class="c">' + num(it.qty) + '</td><td class="n">' + M(it.price) + '</td><td class="n">' + M((Number(it.qty) || 0) * (Number(it.price) || 0)) + '</td></tr>';
     }).join('');
-    var es = C.effectiveStatus(d);
-    var html = '<div class="paper" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + lang + '"><div class="p-head"><div class="p-id">' + logo + '<div class="p-from">' + from + '</div></div>' +
-      '<div class="p-title"><h1>' + (d.type === 'quote' ? T('quoteTitle') : T('invoiceTitle')) + '</h1><div class="p-num">' + bi(d.number) + '</div>' + (es === 'paid' && d.type === 'invoice' ? '<span class="p-stamp">' + T('paidStatus') + '</span>' : '') + '</div></div>' +
-      '<div class="p-meta"><div><small>' + T('billTo') + '</small><div>' + to + '</div></div><div class="p-dates"><div><small>' + T('issueDate') + '</small> ' + D(d.issueDate) + '</div><div><small>' + (d.type === 'quote' ? T('validUntil') : T('dueDate')) + '</small> ' + D(d.dueDate) + '</div>' + (p ? '<div><small>' + T('project') + '</small> ' + E(p.name) + '</div>' : '') + '</div></div>' +
+    var es = C.effectiveStatus(d), tn = d.taxName || T('tax');
+    var title = d.type === 'quote' ? T('quoteTitle') : d.type === 'credit' ? T('creditTitle') : T('invoiceTitle');
+    var sched = (d.schedule || []).length ? '<div class="p-note"><small>' + T('paySchedule') + '</small>' + d.schedule.map(function (m) { return '<div class="p-sch"><span>' + E(m.label) + ' (' + num(m.percent) + '%)</span><b>' + M(C.round2(tt.total * (Number(m.percent) || 0) / 100)) + '</b></div>'; }).join('') + '</div>' : '';
+    var pay = d.type === 'invoice' ? payBlock(lang) : '';
+    var html = '<div class="paper tpl-' + esc(s.template || 'modern') + '" style="--acc:' + esc(s.accent || '#C9A24B') + '" dir="' + (isRtl(lang) ? 'rtl' : 'ltr') + '" lang="' + lang + '" data-lang="' + lang + '"><div class="p-head"><div class="p-id">' + logo + '<div class="p-from">' + from + '</div></div>' +
+      '<div class="p-title"><h1>' + title + '</h1><div class="p-num">' + bi(d.number) + '</div>' + (es === 'paid' && d.type === 'invoice' ? '<span class="p-stamp">' + T('paidStatus') + '</span>' : '') + '</div></div>' +
+      '<div class="p-meta"><div><small>' + T('billTo') + '</small><div>' + to + '</div></div><div class="p-dates"><div><small>' + T('issueDate') + '</small> ' + D(d.issueDate) + '</div>' + (d.type === 'credit' ? '' : '<div><small>' + (d.type === 'quote' ? T('validUntil') : T('dueDate')) + '</small> ' + D(d.dueDate) + '</div>') + (d.refNumber ? '<div><small>' + T('forInvoice') + '</small> ' + bi(d.refNumber) + '</div>' : '') + (p ? '<div><small>' + T('project') + '</small> ' + E(p.name) + '</div>' : '') + '</div></div>' +
       '<table class="p-tbl"><thead><tr><th class="c">#</th><th>' + T('description') + '</th><th class="c">' + T('qty') + '</th><th class="n">' + T('price') + '</th><th class="n">' + T('amount') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<div class="p-tot"><div><span>' + T('subtotal') + '</span><b>' + M(tt.subtotal) + '</b></div>' +
       (tt.discount ? '<div><span>' + T('discount') + '</span><b>−' + M(tt.discount) + '</b></div>' : '') +
-      (tt.tax ? '<div><span>' + T('tax') + ' ' + num(d.taxRate) + '%</span><b>' + M(tt.tax) + '</b></div>' : '') +
-      '<div class="g"><span>' + T('total') + '</span><b>' + M(tt.total) + '</b></div>' +
-      (tt.paid ? '<div><span>' + T('paid') + '</span><b>' + M(tt.paid) + '</b></div><div class="g"><span>' + T('balanceDue') + '</span><b>' + M(tt.due) + '</b></div>' : '') + '</div>' +
-      (d.type === 'invoice' && s.paymentDetails ? '<div class="p-note"><small>' + T('paymentDetails') + '</small><div>' + E(s.paymentDetails).replace(/\n/g, '<br>') + '</div></div>' : '') +
+      (tt.tax ? '<div><span>' + E(tn) + ' ' + num(d.taxRate) + '%</span><b>' + M(tt.tax) + '</b></div>' : '') +
+      '<div class="' + (tt.withholding || tt.paid || tt.lateFee ? '' : 'g') + '"><span>' + T('total') + '</span><b>' + M(tt.total) + '</b></div>' +
+      (tt.withholding ? '<div><span>' + T('withholding') + ' ' + num(d.withholdingRate) + '%</span><b>−' + M(tt.withholding) + '</b></div><div class="' + (tt.paid || tt.lateFee ? '' : 'g') + '"><span>' + T('amountPayable') + '</span><b>' + M(tt.payable) + '</b></div>' : '') +
+      (tt.lateFee ? '<div><span>' + T('lateFee') + '</span><b>+' + M(tt.lateFee) + '</b></div>' : '') +
+      (tt.paid ? '<div><span>' + T('paid') + '</span><b>' + M(tt.paid) + '</b></div><div class="g"><span>' + T('balanceDue') + '</span><b>' + M(tt.due) + '</b></div>' : (tt.lateFee ? '<div class="g"><span>' + T('balanceDue') + '</span><b>' + M(tt.due) + '</b></div>' : '')) + '</div>' +
+      sched +
+      (pay ? '<div class="p-note"><small>' + T('paymentDetails') + '</small>' + pay + '</div>' : '') +
       (d.notes ? '<div class="p-note"><small>' + T('terms') + '</small><div>' + E(d.notes).replace(/\n/g, '<br>') + '</div></div>' : '') +
       '<div class="p-foot">' + T('thankYou') + '</div></div>';
     return printShell(html, '#/doc/' + d.id);
@@ -392,12 +469,13 @@
   function timerCard(run) {
     var s = st();
     if (run) {
-      return '<div class="timer run"><div class="t-clock" id="tclock">' + elapsed(run) + '</div><p>' + esc(projectName(run.projectId)) + (run.desc ? ' · ' + esc(run.desc) : '') + '</p><button class="btn danger big" data-act="stop-timer">' + icon('stop') + t('stop') + '</button></div>';
+      return '<div class="timer run"><div class="t-clock" id="tclock">' + elapsed(run) + '</div><p>' + esc(run.projectId ? projectName(run.projectId) : t('noProject')) + (run.desc ? ' · ' + esc(run.desc) : '') + '</p><button class="btn danger big" data-act="stop-timer">' + icon('stop') + t('stop') + '</button></div>';
     }
     var projs = s.projects.filter(function (p) { return p.status !== 'done'; });
     return '<div class="timer"><div class="t-clock">' + nd('0:00:00') + '</div>' +
-      '<select id="t-proj">' + (projs.length ? '' : '<option value="">' + t('pickProject') + '</option>') + projs.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' · ' + esc(clientName(p.clientId)) + '</option>'; }).join('') + '</select>' +
-      '<input id="t-desc" placeholder="' + esc(t('whatWorking')) + '"><button class="btn primary big" data-act="start-timer">' + icon('play') + t('start') + '</button></div>';
+      '<select id="t-proj">' + projs.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + (p.clientId ? ' · ' + esc(clientName(p.clientId)) : '') + '</option>'; }).join('') + '<option value="">' + t('noProject') + '</option></select>' +
+      '<input id="t-desc" placeholder="' + esc(t('whatWorking')) + '"><button class="btn primary big" data-act="start-timer">' + icon('play') + t('start') + '</button>' +
+      '<button class="btn ghost" data-act="quick-project">' + icon('plus') + t('newProject') + '</button></div>';
   }
   views.time = function () {
     var s = st(), run = runningEntry();
@@ -416,13 +494,13 @@
     var hh = Math.floor(hrs), mm = Math.round((hrs - hh) * 60);
     var d = new Date(e ? e.start : Date.now());
     e = e || { billable: true };
-    return f(t('project'), sel('projectId', s.projects.map(function (p) { return [p.id, p.name + ' · ' + clientName(p.clientId)]; }), e.projectId)) +
+    if (e.projectId === undefined && s.projects.length) e.projectId = s.projects[0].id;
+    return f(t('project'), sel('projectId', [['', t('noProject')]].concat(s.projects.map(function (p) { return [p.id, p.name + (p.clientId ? ' · ' + clientName(p.clientId) : '')]; })), e.projectId)) +
       f(t('description'), inp('desc', e.desc)) + '<div class="three">' + f(t('date'), inp('date', C.todayISO(d), 'date')) + f(t('hours'), inp('hh', hh, 'number', 'min="0" step="1" inputmode="numeric"')) + f(t('minutes'), inp('mm', mm, 'number', 'min="0" max="59" step="1" inputmode="numeric"')) + '</div>' +
       '<label class="chk"><input type="checkbox" name="billable"' + (e.billable ? ' checked' : '') + '> ' + t('billable') + '</label>';
   }
   function saveTime(existing) {
     return function (d) {
-      if (!d.projectId) return t('pickProject');
       var ms = ((Number(d.hh) || 0) * 60 + (Number(d.mm) || 0)) * 60000;
       if (ms <= 0) return t('amountRequired');
       var p = d.date.split('-').map(Number);
@@ -442,7 +520,7 @@
     if (!list.length) h += emptyBox(t('noTx'));
     else h += '<div class="table-wrap"><table class="tbl"><thead><tr><th>' + t('date') + '</th><th class="hide-m">' + t('description') + '</th><th>' + t('category') + '</th><th class="num">' + t('amount') + '</th></tr></thead><tbody>' +
       list.map(function (x) {
-        return '<tr class="click" data-act="edit-tx" data-id="' + x.id + '"><td>' + fmtDate(x.date) + '</td><td class="hide-m">' + esc(x.note || '') + '</td><td>' + (x.kind === 'income' ? esc(x.clientId ? clientName(x.clientId) : t('income')) : esc(catLabel(x.category || 'other'))) + '</td><td class="num"><b class="' + x.kind + '">' + (x.kind === 'income' ? '+' : '−') + money(x.amount, x.currency) + '</b></td></tr>';
+        return '<tr class="click" data-act="edit-tx" data-id="' + x.id + '"><td>' + fmtDate(x.date) + '</td><td class="hide-m">' + esc(x.note || '') + '</td><td>' + (x.kind === 'income' ? esc(x.clientId ? clientName(x.clientId) : t('income')) : esc(catLabel(x.category || 'other'))) + '</td><td class="num"><b class="' + x.kind + '">' + (x.kind === 'income' ? '+' : '−') + money(x.amount, x.currency) + '</b>' + (x.receipt ? ' <button class="btn sm ghost" data-act="view-receipt" data-id="' + x.id + '">📎</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return shell('money', h);
   };
@@ -451,15 +529,24 @@
     return '<input type="hidden" name="kind" value="' + x.kind + '">' +
       '<div class="two">' + f(t('amount'), inp('amount', x.amount, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('currency'), sel('currency', curOpts(), x.currency || s.settings.baseCurrency)) + '</div>' +
       f(t('date'), inp('date', x.date || C.todayISO(), 'date')) +
-      (x.kind === 'income' ? f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) :
-        f(t('category'), sel('category', CATS.map(function (c) { return [c, catLabel(c)]; }), x.category || 'other'))) +
-      f(t('description'), inp('note', x.note));
+      (x.kind === 'income' ? f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) +
+        f(t('project'), sel('projectId', [['', '—']].concat(s.projects.map(function (p) { return [p.id, p.name]; })), x.projectId)) +
+        f(t('feePreset'), '<select data-feepreset>' + DT.FEE_PRESETS.map(function (p) { return '<option value="' + p.id + '">' + esc(p.id === 'none' ? t('noTax') : p.id) + '</option>'; }).join('') + '</select>') +
+        '<div class="two">' + f(t('feePct'), inp('feePct', x.feePct || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('feeFixed'), inp('feeFixed', x.feeFixed || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
+        '<p class="muted">' + t('feeNote') + (Number(x.feePct) || Number(x.feeFixed) ? ' · ' + t('netAfterFees') + ': ' + money(C.txNet(x), x.currency || s.settings.baseCurrency) : '') + '</p>' :
+        f(t('category'), sel('category', CATS.map(function (c) { return [c, catLabel(c)]; }), x.category || 'other')) +
+        f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId))) +
+      f(t('description'), inp('note', x.note)) +
+      (x.kind === 'income' ? '' : f(t('receipt'), '<input type="file" id="receipt-file" accept="image/*">' + (x.receipt ? '<small class="muted">✓</small>' : '')));
   }
   function saveTx(existing) {
     return function (d) {
       var amt = Number(d.amount);
       if (!(amt > 0)) return t('amountRequired');
-      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', note: d.note }));
+      var rec = (existing && existing.receipt) || '';
+      if (NiloUI.pendingReceipt) rec = NiloUI.pendingReceipt;
+      NiloUI.pendingReceipt = undefined;
+      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', projectId: d.projectId || '', note: d.note, receipt: rec, feePct: Number(d.feePct) || 0, feeFixed: Number(d.feeFixed) || 0 }));
       render();
     };
   }
@@ -467,8 +554,8 @@
   /* Reports */
   function reportBody(r, lang) {
     var s = st(), base = r.base, T = function (k) { return I.t(k, lang); }, M = function (a, c) { return money(a, c || base, lang); };
-    var H = function (v) { var x = C.formatHours(v); return lang === 'ar' ? C.localizeDigits(x, s.settings.digits) : x; };
-    var split = function (o) { var ks = C.CURRENCIES.filter(function (c) { return o[c]; }); return ks.length > 1 || (ks.length === 1 && ks[0] !== base) ? ks.map(function (c) { return M(o[c], c); }).join(' + ') : ''; };
+    var H = function (v) { return dl(lang, C.formatHours(v)); };
+    var split = function (o) { var ks = Object.keys(o).filter(function (c) { return o[c]; }); return ks.length > 1 || (ks.length === 1 && ks[0] !== base) ? ks.map(function (c) { return M(o[c], c); }).join(' + ') : ''; };
     var h = '<div class="stats">' + stat(T('totalIn'), M(r.incomeBase), 'in', split(r.income)) +
       stat(T('totalOut'), M(r.expenseBase), 'out', split(r.expense)) +
       stat(T('net'), M(r.net), r.net >= 0 ? 'in' : 'out', '') + stat(T('hours'), H(r.totalHours), '', T('billableHours') + ': ' + H(r.billableHours)) + '</div>';
@@ -484,51 +571,91 @@
     h += block(T('incomeBy'), r.byClient, function (v) { return M(v); }, function (k) { return k ? clientName(k) : '—'; });
     h += block(T('expenseBy'), r.byCategory, function (v) { return M(v); }, function (k) { return I.S['cat_' + k] ? I.t('cat_' + k, lang) : k; });
     h += block(T('hoursBy'), r.hoursByProject, H, function (k) { return k ? projectName(k) : '—'; });
-    h += '<p class="muted note">' + T('rateNote') + ' <bdi dir="ltr">1 USD = ' + (lang === 'ar' ? C.localizeDigits(String(s.settings.usdRate), s.settings.digits) : s.settings.usdRate) + ' EGP</bdi></p>';
+    h += '<p class="muted note">' + T('rateNote') + ' <bdi dir="ltr">1 USD = ' + dl(lang, String(C.ratesOf(s.settings)[base] || 1)) + ' ' + base + '</bdi></p>';
     return h;
   }
   views.reports = function () {
     var month = views._month || C.todayISO().slice(0, 7);
     var r = C.monthlyReport(st(), month);
-    var h = '<div class="page-h"><h1>' + t('reports') + '</h1><div class="row"><button class="btn ghost" data-act="csv">' + t('exportCsv') + '</button><button class="btn primary" data-act="print-report">' + t('printReport') + '</button></div></div>';
+    var h = '<div class="page-h"><h1>' + t('reports') + '</h1><div class="row wrap"><button class="btn ghost" data-act="csv">' + t('exportCsv') + '</button><button class="btn ghost" data-act="xlsx">' + t('exportExcel') + '</button><button class="btn ghost" data-act="print-year">' + t('yearSummary') + '</button><button class="btn primary" data-act="print-report">' + t('printReport') + '</button></div></div>';
     h += '<div class="card"><div class="row"><label class="fld grow"><span>' + t('month') + '</span><input type="month" id="rep-month" value="' + month + '"></label></div></div>';
     h += reportBody(r, L());
     h += '<div class="card"><div class="card-h"><h3>' + t('yearOverview') + '</h3></div>' + yearChart(Number(month.slice(0, 4))) + '</div>';
+    if (NiloUI.reportExtras) h += NiloUI.reportExtras(month);
     return shell('reports', h);
   };
   views.printreport = function (month) {
-    var r = C.monthlyReport(st(), month), s = st().settings, lang = s.docLang === 'en' ? 'en' : 'ar';
-    var html = '<div class="paper report" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + lang + '"><div class="p-head"><div class="p-id">' + (s.logo ? '<img class="p-logo" src="' + esc(s.logo) + '" alt="">' : '') + '<div class="p-from"><b>' + esc(s.businessName) + '</b></div></div><div class="p-title"><h1>' + I.t('reportTitle', lang) + '</h1><div class="p-num">' + monthName(month, lang) + '</div></div></div>' + reportBody(r, lang) + '<div class="p-foot">Nilo Freelance · Nilowave</div></div>';
+    var r = C.monthlyReport(st(), month), s = st().settings, lang = DT.LOCALES[s.docLang] ? s.docLang : 'ar';
+    var html = '<div class="paper report tpl-modern" style="--acc:' + esc(s.accent || '#C9A24B') + '" dir="' + (isRtl(lang) ? 'rtl' : 'ltr') + '" lang="' + lang + '" data-lang="' + lang + '"><div class="p-head"><div class="p-id">' + (s.logo ? '<img class="p-logo" src="' + esc(s.logo) + '" alt="">' : '') + '<div class="p-from"><b>' + esc(s.businessName) + '</b></div></div><div class="p-title"><h1>' + I.t('reportTitle', lang) + '</h1><div class="p-num">' + monthName(month, lang) + '</div></div></div>' + reportBody(r, lang) + '<div class="p-foot">Nilo Freelance · Nilowave</div></div>';
     return printShell(html, '#/reports');
   };
 
   /* More + Settings */
   views.more = function () {
-    var h = '<h1>' + t('more') + '</h1><div class="cards">' + ['clients', 'projects', 'reports', 'settings'].map(function (k) {
+    var h = '<h1>' + t('more') + '</h1><div class="cards">' + NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="card click linkcard" href="#/' + k + '">' + icon(n[1]) + '<h3>' + t(k) + '</h3></a>';
     }).join('') + '</div>';
     return shell('more', h);
   };
+  var S_TEXT = ['businessName', 'email', 'phone', 'website', 'address', 'taxId', 'paymentDetails', 'invoicePrefix', 'quotePrefix', 'defaultNotes', 'lang', 'docLang', 'digits', 'theme', 'baseCurrency', 'defaultTaxName', 'taxPreset', 'lateFeeType', 'template', 'accent', 'bio', 'services'];
+  var S_NUM = ['defaultTax', 'defaultWithholding', 'defaultDueDays', 'lateFeeValue', 'goalMonthly', 'taxEstRate', 'mileageRate'];
+  function collectSettings(form) {
+    var s = st().settings, fd = new FormData(form);
+    S_TEXT.forEach(function (k) { if (fd.has(k)) s[k] = fd.get(k); });
+    S_NUM.forEach(function (k) { if (fd.has(k)) s[k] = Number(fd.get(k)) || 0; });
+    DT.CURRENCIES.forEach(function (c) { if (fd.has('rate_' + c)) { var v = Number(fd.get('rate_' + c)); if (v > 0) s.rates[c] = v; } });
+    s.rates.USD = 1; s.usdRate = s.rates.EGP || s.usdRate;
+    if (fd.has('pm_count')) { var pm = []; for (var i = 0; i < Number(fd.get('pm_count')); i++) if (fd.has('pm_type_' + i)) pm.push({ type: fd.get('pm_type_' + i), value: fd.get('pm_value_' + i) || '', link: fd.get('pm_link_' + i) || '' }); s.payMethods = pm; }
+    S.save();
+  }
+  function taxOpts(cur) {
+    var reg = typeof Intl !== 'undefined' && Intl.DisplayNames ? new Intl.DisplayNames([DT.LOCALES[L()] || 'en'], { type: 'region' }) : null;
+    return DT.TAX.map(function (x) {
+      var label = x.id === 'none' ? t('noTax') : ((reg ? reg.of(x.region) : x.region) + ' · ' + x.name + ' ' + x.rate + '%');
+      return '<option value="' + x.id + '"' + (x.id === cur ? ' selected' : '') + '>' + esc(label) + '</option>';
+    }).join('');
+  }
+  function curSel(name, val, withName) {
+    var dn = typeof Intl !== 'undefined' && Intl.DisplayNames ? new Intl.DisplayNames([DT.LOCALES[L()] || 'en'], { type: 'currency' }) : null;
+    return '<select name="' + name + '">' + DT.CURRENCIES.map(function (c) { var nm = ''; try { nm = dn ? dn.of(c) : ''; } catch (e) {} return '<option value="' + c + '"' + (c === val ? ' selected' : '') + '>' + c + (withName && nm ? ' — ' + esc(nm) : '') + '</option>'; }).join('') + '</select>';
+  }
   views.settings = function () {
-    var s = st().settings;
+    var s = st().settings, base = s.baseCurrency;
     var h = '<h1>' + t('settings') + '</h1>';
     h += '<form id="settings-form" class="card form"><div class="card-h"><h3>' + t('business') + '</h3></div>' +
       f(t('businessName'), inp('businessName', s.businessName)) +
       '<div class="two">' + f(t('email'), inp('email', s.email, 'email')) + f(t('phone'), inp('phone', s.phone, 'tel')) + '</div>' +
-      f(t('address'), inp('address', s.address)) + f(t('taxId'), inp('taxId', s.taxId)) +
+      '<div class="two">' + f(t('website'), inp('website', s.website)) + f(t('taxId'), inp('taxId', s.taxId)) + '</div>' + f(t('address'), inp('address', s.address)) +
       '<div class="fld"><span>' + t('logo') + '</span><div class="row">' + (s.logo ? '<img class="logo-prev" src="' + esc(s.logo) + '" alt="">' : '') + '<label class="btn ghost small">' + t('chooseLogo') + '<input type="file" id="logo-file" accept="image/*" hidden></label>' + (s.logo ? '<button type="button" class="btn ghost small" data-act="rm-logo">' + t('removeLogo') + '</button>' : '') + '</div></div>' +
-      f(t('paymentDetails'), '<textarea name="paymentDetails" rows="3">' + esc(s.paymentDetails) + '</textarea>') +
+      '<div class="card-h"><h3>' + t('paymentDetails') + '</h3></div>' +
+      (s.payMethods || []).map(function (m, i) {
+        return '<div class="pm-row"><select name="pm_type_' + i + '">' + DT.PAY_TYPES.map(function (x) { return '<option value="' + x + '"' + (m.type === x ? ' selected' : '') + '>' + esc(x === 'bank' ? t('pm_bank') : x === 'other' ? t('pm_other') : DT.PAY_NAMES[x]) + '</option>'; }).join('') + '</select><input name="pm_value_' + i + '" value="' + esc(m.value) + '" placeholder="' + esc(t('pmDetails')) + '"><input name="pm_link_' + i + '" value="' + esc(m.link || '') + '" placeholder="' + esc(t('payLink')) + '"><button type="button" class="icon-btn" data-act="pm-del" data-i="' + i + '" aria-label="' + esc(t('delete')) + '">' + icon('trash') + '</button></div>';
+      }).join('') + '<input type="hidden" name="pm_count" value="' + (s.payMethods || []).length + '"><div><button type="button" class="btn ghost small" data-act="pm-add">' + icon('plus') + t('addPayMethod') + '</button></div>' +
+      f(t('paymentDetails') + ' (' + t('freeText') + ')', '<textarea name="paymentDetails" rows="2">' + esc(s.paymentDetails) + '</textarea>') +
       '<div class="card-h"><h3>' + t('defaults') + '</h3></div>' +
-      '<div class="two">' + f(t('usdRate'), inp('usdRate', s.usdRate, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('baseCurrency'), sel('baseCurrency', curOpts(), s.baseCurrency)) + '</div>' +
-      '<div class="two">' + f(t('defaultTax'), inp('defaultTax', s.defaultTax, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('defaultDue'), inp('defaultDueDays', s.defaultDueDays, 'number', 'min="0" inputmode="numeric"')) + '</div>' +
+      '<div class="two">' + f(t('taxCountry'), '<select name="taxPreset">' + taxOpts(s.taxPreset) + '</select>') + f(t('taxName'), inp('defaultTaxName', s.defaultTaxName)) + '</div>' +
+      '<div class="three">' + f(t('defaultTax'), inp('defaultTax', s.defaultTax, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('withholding'), inp('defaultWithholding', s.defaultWithholding, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('defaultDue'), inp('defaultDueDays', s.defaultDueDays, 'number', 'min="0" inputmode="numeric"')) + '</div>' +
+      '<p class="muted">' + t('taxPresetNote') + '</p>' +
+      '<div class="two">' + f(t('lateFee'), sel('lateFeeType', [['percent', t('percent')], ['fixed', t('fixed')]], s.lateFeeType)) + f(t('lateFeeValue'), inp('lateFeeValue', s.lateFeeValue, 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       '<div class="two">' + f(t('invoicePrefix'), inp('invoicePrefix', s.invoicePrefix)) + f(t('quotePrefix'), inp('quotePrefix', s.quotePrefix)) + '</div>' +
       f(t('defaultNotes'), '<textarea name="defaultNotes" rows="2">' + esc(s.defaultNotes) + '</textarea>') +
-      '<div class="two">' + f(t('appLanguage'), sel('lang', [['ar', 'العربية'], ['en', 'English']], s.lang)) + f(t('docLanguage'), sel('docLang', [['ar', t('arabic')], ['en', t('english')]], s.docLang)) + '</div>' +
+      '<div class="two">' + f(t('template'), sel('template', [['modern', t('tpl_modern')], ['classic', t('tpl_classic')], ['minimal', t('tpl_minimal')]], s.template)) + f(t('accent'), '<input type="color" name="accent" value="' + esc(s.accent || '#C9A24B') + '">') + '</div>' +
+      '<div class="card-h"><h3>' + t('currencies') + '</h3></div>' +
+      f(t('baseCurrency'), curSel('baseCurrency', base, true)) +
+      '<details class="rates"><summary>' + t('exchangeRates') + '</summary><p class="muted">' + t('ratesNote') + (s.ratesDate ? ' ' + t('ratesUpdated') + ': ' + esc(s.ratesDate) : '') + '</p><div class="rate-grid">' + DT.CURRENCIES.filter(function (c) { return c !== 'USD'; }).map(function (c) {
+        return '<label class="rate"><span><bdi dir="ltr">1 USD =</bdi> ' + c + '</span><input name="rate_' + c + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(s.rates[c] || '') + '"></label>';
+      }).join('') + '</div><button type="button" class="btn ghost small" data-act="rates-live">' + t('updateRates') + '</button></details>' +
+      '<div class="card-h"><h3>' + t('goalsTax') + '</h3></div>' +
+      '<div class="three">' + f(t('goalMonthly') + ' (' + base + ')', inp('goalMonthly', s.goalMonthly || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('taxEstRate'), inp('taxEstRate', s.taxEstRate, 'number', 'min="0" max="90" step="any" inputmode="decimal"')) + f(t('mileageRate') + ' (' + base + '/km)', inp('mileageRate', s.mileageRate || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
+      '<div class="card-h"><h3>' + t('language') + '</h3></div>' +
+      '<div class="two">' + f(t('appLanguage'), '<select name="lang">' + langOpts(s.lang) + '</select>') + f(t('docLanguage'), '<select name="docLang">' + langOpts(s.docLang) + '</select>') + '</div>' +
       '<div class="two">' + f(t('digits'), sel('digits', [['latin', '1 2 3'], ['arabic', '١ ٢ ٣']], s.digits)) + f(t('theme'), sel('theme', [['dark', t('dark')], ['light', t('light')]], s.theme)) + '</div>' +
+      '<p class="muted">' + t('digitsNote') + '</p>' +
       '<div class="row"><button class="btn primary" type="submit">' + t('save') + '</button></div></form>';
-    h += '<div class="card"><div class="card-h"><h3>' + t('data') + '</h3></div><p class="muted">' + t('dataNote') + '</p><div class="row wrap"><button class="btn ghost" data-act="backup">' + t('backup') + '</button><label class="btn ghost">' + t('restore') + '<input type="file" id="restore-file" accept="application/json,.json" hidden></label><button class="btn ghost" data-act="sample">' + t('sampleData') + '</button><button class="btn danger" data-act="wipe">' + t('wipe') + '</button></div></div>';
-    h += '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div><p class="muted">' + t('aboutText') + '</p><p class="muted">' + t('installHint') + '</p><p class="muted">v1.0.0 · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('data') + '</h3></div><p class="muted">' + t('dataNote') + '</p><div class="row wrap"><button class="btn ghost" data-act="backup">' + t('backup') + '</button><label class="btn ghost">' + t('restore') + '<input type="file" id="restore-file" accept="application/json,.json" hidden></label><label class="btn ghost">' + t('importClients') + '<input type="file" id="import-clients" accept=".csv,text/csv" hidden></label><label class="btn ghost">' + t('importTx') + '<input type="file" id="import-tx" accept=".csv,text/csv" hidden></label><button class="btn ghost" data-act="sample">' + t('sampleData') + '</button><button class="btn danger" data-act="wipe">' + t('wipe') + '</button></div></div>';
+    if (NiloUI.syncCard) h += NiloUI.syncCard();
+    h += '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div><p class="muted">' + t('aboutText') + '</p><p class="muted">' + t('installHint') + '</p><p class="muted">v3.0.0 · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';
     return shell('settings', h);
   };
 
@@ -538,8 +665,8 @@
     var h = location.hash || '#/dashboard';
     var parts = h.replace(/^#\//, '').split('/'), name = parts[0] || 'dashboard', html;
     if (name === 'doc') html = views.doc(parts[1] || '');
-    else if (name === 'print') html = parts[1] === 'report' ? views.printreport(parts[2]) : views.printdoc(parts[2]);
-    else if (typeof views[name] === 'function') html = views[name]();
+    else if (name === 'print') { var pv = views['print' + (parts[1] === 'doc' ? 'doc' : parts[1])]; html = pv ? pv(parts[2]) : '<p>—</p>'; }
+    else if (typeof views[name] === 'function' && name.indexOf('print') !== 0) html = views[name]();
     else html = views.dashboard();
     document.body.classList.toggle('is-print', name === 'print');
     $app.innerHTML = html;
@@ -548,6 +675,7 @@
       timerTick = setInterval(function () { var r = runningEntry(), el = document.getElementById('tclock'); if (r && el) el.textContent = elapsed(r); }, 1000);
     }
     if (name !== 'doc' && name !== 'print') draftDoc = null;
+    if (NiloUI.afterRender) NiloUI.afterRender(name, parts);
   }
 
   function refreshDocTotals() {
@@ -561,10 +689,13 @@
   /* ---------- Events ---------- */
   document.addEventListener('input', function (e) {
     var el = e.target;
+    if (NiloUI.onInput) NiloUI.onInput(el);
     if (draftDoc && el.dataset) {
       if (el.dataset.i !== undefined) { draftDoc.items[Number(el.dataset.i)][el.dataset.k] = el.value; refreshDocTotals(); }
       else if (el.dataset.d && el.dataset.rerender === undefined && el.tagName !== 'SELECT') { draftDoc[el.dataset.d] = el.value; if (['discountValue', 'taxRate'].indexOf(el.dataset.d) >= 0) refreshDocTotals(); }
     }
+    if (draftDoc && el.dataset && el.dataset.sch !== undefined) { var row = draftDoc.schedule[Number(el.dataset.sch)]; if (row) row[el.dataset.k] = el.value; }
+    if (draftDoc && el.dataset && el.dataset.rec === 'next') { draftDoc.recurring = draftDoc.recurring || { active: true, every: 'month' }; draftDoc.recurring.next = el.value; }
     if (el.dataset && el.dataset.search !== undefined) { views._q = el.value; var pos = el.selectionStart; render(); var n = document.querySelector('[data-search]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } }
   });
   document.addEventListener('change', function (e) {
@@ -575,6 +706,18 @@
       if (el.dataset.d === 'projectId') { var p = S.find('projects', el.value); if (p && draftDoc.isNew) draftDoc.currency = p.currency; }
       if (el.dataset.rerender !== undefined) render(); else refreshDocTotals();
     }
+    if (draftDoc && el.dataset && el.dataset.rec) {
+      var rc = draftDoc.recurring = draftDoc.recurring || { active: false, every: 'month', next: '' };
+      if (el.dataset.rec === 'active') { rc.active = el.checked; if (rc.active && !rc.next) rc.next = C.advanceDate(draftDoc.issueDate || C.todayISO(), rc.every || 'month'); render(); }
+      else if (el.dataset.rec === 'every') { rc.every = el.value; rc.next = C.advanceDate(draftDoc.issueDate || C.todayISO(), rc.every); render(); }
+      else rc.next = el.value;
+    }
+    if (el.name === 'taxPreset' && el.form) {
+      var pr = DT.TAX.filter(function (x) { return x.id === el.value; })[0];
+      if (pr) { el.form.elements.defaultTax.value = pr.rate; el.form.elements.defaultTaxName.value = pr.name; }
+    }
+    if (el.id === 'import-clients' && el.files[0]) importFile(el.files[0], 'clients');
+    if (el.id === 'import-tx' && el.files[0]) importFile(el.files[0], 'tx');
     if (el.id === 'rep-month') { views._month = el.value || views._month; render(); }
     if (el.dataset && el.dataset.qstatus !== undefined && draftDoc) { draftDoc.status = el.value; S.upsert('documents', JSON.parse(JSON.stringify(draftDoc))); render(); }
     if (el.id === 'logo-file' && el.files[0]) readLogo(el.files[0]);
@@ -583,13 +726,24 @@
   document.addEventListener('submit', function (e) {
     if (e.target.id === 'settings-form') {
       e.preventDefault();
-      var fd = new FormData(e.target), s = st().settings;
-      ['businessName', 'email', 'phone', 'address', 'taxId', 'paymentDetails', 'invoicePrefix', 'quotePrefix', 'defaultNotes', 'lang', 'docLang', 'digits', 'theme', 'baseCurrency'].forEach(function (k) { s[k] = fd.get(k); });
-      s.usdRate = Number(fd.get('usdRate')) > 0 ? Number(fd.get('usdRate')) : 50;
-      s.defaultTax = Number(fd.get('defaultTax')) || 0; s.defaultDueDays = Number(fd.get('defaultDueDays')) || 0;
-      S.save(); render(); toast(t('saved'));
+      collectSettings(e.target);
+      render(); toast(t('saved'));
     }
   });
+
+  function importFile(file, kind) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      var rows = C.parseCSV(rd.result), n = 0;
+      if (kind === 'clients') {
+        C.importClients(rows).forEach(function (c) { if (!c.currency) c.currency = st().settings.baseCurrency; S.upsert('clients', c); n++; });
+      } else {
+        C.importTransactions(rows, st().settings.baseCurrency).forEach(function (x) { S.upsert('transactions', x); n++; });
+      }
+      S.flush(); render(); toast(n ? t('imported') + ': ' + nd(n) : t('importNone'));
+    };
+    rd.readAsText(file);
+  }
 
   function readLogo(file) {
     var img = new Image(), url = URL.createObjectURL(file);
@@ -613,7 +767,7 @@
         var v = JSON.parse(rd.result);
         if (!C.validateState(v)) throw new Error('bad');
         if (!confirm(t('restoreConfirm'))) return;
-        v.settings = Object.assign(S.emptyState().settings, v.settings); S.replace(v); render(); toast(t('restoreOk'));
+        v = S.migrate(v); S.replace(v); render(); toast(t('restoreOk'));
       } catch (e) { toast(t('restoreBad')); }
     };
     rd.readAsText(file);
@@ -633,9 +787,17 @@
     switch (act) {
       case 'new-client': modal(t('newClient'), clientForm(), saveClient()); break;
       case 'edit-client': var c = S.find('clients', id); modal(t('editClient'), clientForm(c), saveClient(c), { onDelete: function () { S.remove('clients', id); render(); } }); break;
-      case 'new-project': if (!s.clients.length) { toast(t('noClients')); break; } modal(t('newProject'), projectForm(), saveProject()); break;
+      case 'new-project': modal(t('newProject'), projectForm(), saveProject()); break;
       case 'edit-project': var p = S.find('projects', id); modal(t('editProject'), projectForm(p), saveProject(p), { onDelete: function () { S.remove('projects', id); render(); } }); break;
       case 'new-doc': location.hash = '#/doc/new-' + el.dataset.type; break;
+      case 'quick-project': modal(t('newProject'), projectForm(), saveProject()); break;
+      case 'doc-new-client':
+        modal(t('newClient'), clientForm(), function (d) {
+          if (!d.name.trim()) return t('clientRequired');
+          var savedC = S.upsert('clients', { id: '', name: d.name.trim(), company: d.company, email: d.email, phone: d.phone, address: d.address, currency: d.currency, taxId: d.taxId, notes: d.notes });
+          if (draftDoc) { draftDoc.clientId = savedC.id; if (draftDoc.isNew) draftDoc.currency = savedC.currency; }
+          render();
+        }); break;
       case 'doc-filter': views._docFilter = el.dataset.v; render(); break;
       case 'tx-filter': views._txFilter = el.dataset.v; render(); break;
       case 'add-item': draftDoc.items.push({ id: C.uid(), desc: '', qty: 1, price: 0 }); render(); break;
@@ -674,11 +836,11 @@
       case 'del-doc':
         if (confirm(t('confirmDelete'))) { var did = draftDoc.id; S.remove('documents', did); s.transactions = s.transactions.filter(function (x) { return x.docId !== did; }); S.save(); draftDoc = null; location.hash = '#/documents'; } break;
       case 'start-timer':
-        var pid = document.getElementById('t-proj').value; if (!pid) { toast(t('pickProject')); break; }
+        var pid = document.getElementById('t-proj').value;
         if (runningEntry()) { toast(t('timerAlready')); break; }
         S.upsert('timeEntries', { id: '', projectId: pid, desc: document.getElementById('t-desc').value, start: Date.now(), end: 0, billable: true, billed: false }); S.flush(); render(); break;
       case 'stop-timer': var r = runningEntry(); if (r) { r.end = Date.now(); S.save(); S.flush(); render(); } break;
-      case 'manual-time': if (!s.projects.length) { toast(t('pickProject')); break; } modal(t('manualEntry'), timeForm(), saveTime()); break;
+      case 'manual-time': modal(t('manualEntry'), timeForm(), saveTime()); break;
       case 'edit-time': var te = S.find('timeEntries', id); modal(t('edit'), timeForm(te), saveTime(te), { onDelete: function () { S.remove('timeEntries', id); render(); } }); break;
       case 'new-tx': modal(el.dataset.kind === 'income' ? t('income') : t('expense'), txForm({ kind: el.dataset.kind }), saveTx()); break;
       case 'edit-tx': var x = S.find('transactions', id); modal(t('edit'), txForm(x), saveTx(x), { onDelete: function () { S.remove('transactions', id); render(); } }); break;
@@ -687,17 +849,39 @@
       case 'rm-logo': s.settings.logo = ''; S.save(); render(); break;
       case 'backup': download('nilo-freelance-backup-' + C.todayISO() + '.json', JSON.stringify(s, null, 2), 'application/json'); break;
       case 'sample': if ((!s.clients.length && !s.documents.length) || confirm(t('sampleConfirm'))) { var smp = NiloSample.build(L()); smp.settings.theme = s.settings.theme; S.replace(smp); render(); } break;
+      case 'pm-add': var fm = document.getElementById('settings-form'); if (fm) collectSettings(fm); s.settings.payMethods.push({ type: 'bank', value: '' }); S.save(); render(); break;
+      case 'pm-del': var fm2 = document.getElementById('settings-form'); if (fm2) collectSettings(fm2); s.settings.payMethods.splice(Number(el.dataset.i), 1); S.save(); render(); break;
+      case 'rates-live':
+        var fm3 = document.getElementById('settings-form'); if (fm3) collectSettings(fm3);
+        fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
+          if (!j || !j.rates) throw new Error('bad');
+          DT.CURRENCIES.forEach(function (c) { if (j.rates[c] > 0) s.settings.rates[c] = Number(j.rates[c].toPrecision(6)); });
+          s.settings.ratesDate = C.todayISO(); s.settings.usdRate = s.settings.rates.EGP; S.save(); render(); toast(t('ratesOk'));
+        }).catch(function () { toast(t('ratesFail')); }); break;
+      case 'add-milestone': draftDoc.schedule = draftDoc.schedule || []; draftDoc.schedule.push({ label: '', percent: draftDoc.schedule.length ? 0 : 30 }); render(); break;
+      case 'del-milestone': draftDoc.schedule.splice(Number(el.dataset.i), 1); render(); break;
       case 'wipe': if (confirm(t('wipeConfirm'))) { var e0 = S.emptyState(); e0.settings.lang = s.settings.lang; S.replace(e0); render(); } break;
+      default: if (NiloUI.acts[act]) NiloUI.acts[act](el, id, s);
     }
   });
   window.addEventListener('hashchange', render);
   window.addEventListener('beforeunload', function () { S.flush(); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) S.flush(); });
 
-  S.load().then(function () {
-    var q = /[?&]sample=(ar|en)/.exec(location.search);
-    if (q) { var sm = NiloSample.build(q[1]); if (/theme=light/.test(location.search)) sm.settings.theme = 'light'; S.replace(sm); }
-    render();
-    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
-  });
+  window.NiloUI = NiloUI_ref();
+  function NiloUI_ref() {
+    return { views: views, acts: {}, shell: shell, modal: modal, f: f, inp: inp, sel: sel, esc: esc, bi: bi, t: t, L: L, isRtl: isRtl, dl: dl, money: money, nd: nd, fmtDate: fmtDate, monthName: monthName,
+      toast: toast, icon: icon, render: render, st: st, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell,
+      langOpts: langOpts, typeLabel: typeLabel, catLabel: catLabel, CATS: function () { return CATS; }, yearChart: yearChart, reportBody: reportBody, clientForm: clientForm, saveClient: saveClient, getDraft: function () { return draftDoc; }, setDraft: function (d) { draftDoc = d; } };
+  }
+  NiloUI.start = function () {
+    S.load().then(function () {
+      var q = /[?&]sample=(\w\w)/.exec(location.search);
+      if (q) { var sm = NiloSample.build(q[1]); if (/theme=light/.test(location.search)) sm.settings.theme = 'light'; S.replace(sm); }
+      var made = C.generateRecurring(S.state, C.todayISO());
+      if (made.length) { S.save(); setTimeout(function () { toast(t('recurringMade') + ': ' + nd(made.length)); }, 400); }
+      render();
+      if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  };
 })();

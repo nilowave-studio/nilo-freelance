@@ -80,11 +80,22 @@
     balance: ['الرصيد المستحق', 'Outstanding'], billedTotal: ['إجمالي الفواتير', 'Total invoiced'], hrs: ['س', 'h'],
     linkedInvoice: ['مرتبط بفاتورة', 'Linked invoice'], fromInvoice: ['من فاتورة', 'From invoice']
   };
+  /* Extra dictionaries (v2 keys for every language, plus fr/es/de/tr/hi/ur for the older keys). */
+  var X = {};
+  function add(lang, obj) { X[lang] = Object.assign(X[lang] || {}, obj); }
   function t(key, lang) {
+    lang = lang || 'ar';
+    if (X[lang] && X[lang][key] !== undefined) return X[lang][key];
     var v = S[key];
-    if (!v) return key;
-    return v[lang === 'en' ? 1 : 0];
+    if (v && (lang === 'ar' || lang === 'en')) return v[lang === 'en' ? 1 : 0];
+    if (X.en && X.en[key] !== undefined) return X.en[key];
+    if (v) return v[1];
+    return key;
   }
-  var api = { S: S, t: t };
+  function has(key, lang) { return !!((X[lang] && X[lang][key] !== undefined) || (S[key] && (lang === 'ar' || lang === 'en'))); }
+  function allKeys() { var o = {}; Object.keys(S).forEach(function (k) { o[k] = 1; }); Object.keys(X).forEach(function (l) { Object.keys(X[l]).forEach(function (k) { o[k] = 1; }); }); return Object.keys(o); }
+  var RTL = { ar: 1, ur: 1 };
+  function isRTL(lang) { return !!RTL[lang]; }
+  var api = { S: S, X: X, add: add, t: t, has: has, allKeys: allKeys, isRTL: isRTL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NiloI18n = api;
-})(typeof self !== 'undefined' ? self : this);
+})(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));
