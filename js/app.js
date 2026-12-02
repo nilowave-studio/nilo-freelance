@@ -51,6 +51,8 @@
       chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
       gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
       more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+      menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+      search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
       plus: '<path d="M12 5v14M5 12h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
       play: '<path d="M7 4l13 8-13 8z"/>',
       sign: '<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 17c1.5-3 2.5-3 3-1s1.5 1 3-1"/>',
@@ -72,6 +74,23 @@
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear']
   ];
   var MOBILE_NAV = ['dashboard', 'documents', 'time', 'money'];
+  /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
+  var NAV_GROUPS = [
+    ['', ['dashboard']],
+    ['grpWork', ['documents', 'agreements', 'time', 'tasks', 'calendar']],
+    ['grpMoney', ['money', 'reports']],
+    ['clients', ['clients', 'projects', 'leads']],
+    ['more', ['tools', 'portfolio']],
+    ['', ['settings']]
+  ];
+  function navGrouped(route, cls) {
+    return NAV_GROUPS.map(function (g) {
+      return (g[0] ? '<div class="nav-grp">' + esc(t(g[0])) + '</div>' : '') + g[1].map(function (k) {
+        var n = NAV.filter(function (x) { return x[0] === k; })[0];
+        return '<a class="' + cls + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(k) + '</span></a>';
+      }).join('');
+    }).join('');
+  }
 
   function applyLang() {
     var s = st().settings;
@@ -83,18 +102,25 @@
   }
 
   function shell(route, inner) {
-    var side = NAV.map(function (n) {
-      return '<a class="nav-item' + (route === n[0] ? ' active' : '') + '" href="#/' + n[0] + '">' + icon(n[1]) + '<span>' + t(n[0]) + '</span></a>';
-    }).join('');
+    var searchLink = '<a class="nav-item' + (route === 'search' ? ' active' : '') + '" href="#/search">' + icon('search') + '<span>' + t('search') + '</span></a>';
+    var side = searchLink + navGrouped(route, 'nav-item');
     var bottom = MOBILE_NAV.map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="tab' + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
       '<div class="side-foot">' + esc(t('tagline')) + '</div></aside>' +
-      '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div></header>' +
+      '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
+      '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
+      '<button type="button" class="iconbtn" data-act="v5-menu" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button></header>' +
       '<div class="content">' + inner + '</div></main>' +
-      '<nav class="tabbar">' + bottom + '</nav></div>';
+      '<nav class="tabbar">' + bottom + '</nav>' +
+      '<div class="drawer-wrap" id="v5-drawer"><div class="drawer-bg" data-act="v5-menu-close"></div><aside class="drawer">' +
+      '<div class="drawer-h"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
+      '<button type="button" class="iconbtn" data-act="v5-menu-close" aria-label="' + esc(t('close')) + '">×</button></div>' +
+      '<a class="dsearch" href="#/search">' + icon('search') + '<span>' + esc(t('searchAll')) + '</span></a>' +
+      '<nav>' + navGrouped(route, 'd-item') + '</nav>' +
+      '<div class="side-foot">' + esc(t('tagline')) + '</div></aside></div></div>';
   }
 
   /* ---------- Modal ---------- */
