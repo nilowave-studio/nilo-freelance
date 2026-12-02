@@ -10,7 +10,7 @@
 
 *من أرض النيل إلى العالم* · من [Nilowave Studio](https://nilowave-studio.github.io/)
 
-[**افتح التطبيق**](https://nilowave-studio.github.io/nilo-freelance/) · [English](README.md) · [دليل الاستخدام (PDF)](docs/Nilo-Freelance-Guide-AR.pdf)
+[**افتح التطبيق**](https://nilowave-studio.github.io/nilo-freelance/) · [English](README.md) · [فيديو شرح](docs/nilo-freelance-demo-ar.mp4) · [دليل الاستخدام (PDF)](docs/Nilo-Freelance-Guide-AR.pdf)
 
 </div>
 

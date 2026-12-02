@@ -8,7 +8,7 @@ No server. No account. Your data stays on your device.
 
 *From the land of the Nile to the world.* · by [Nilowave Studio](https://nilowave-studio.github.io/)
 
-[**Open the app**](https://nilowave-studio.github.io/nilo-freelance/) · [العربية](README.ar.md) · [Guide (PDF)](docs/Nilo-Freelance-Guide-EN.pdf) · [دليل الاستخدام](docs/Nilo-Freelance-Guide-AR.pdf)
+[**Open the app**](https://nilowave-studio.github.io/nilo-freelance/) · [العربية](README.ar.md) · [Demo video](docs/nilo-freelance-demo-en.mp4) · [Guide (PDF)](docs/Nilo-Freelance-Guide-EN.pdf) · [دليل الاستخدام](docs/Nilo-Freelance-Guide-AR.pdf)
 
 </div>
 
