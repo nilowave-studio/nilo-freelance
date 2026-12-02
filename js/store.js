@@ -3,16 +3,34 @@
   var C = root.NiloCore;
   var DB_NAME = 'nilo-freelance', STORE = 'kv', KEY = 'state', LS_KEY = 'nilo-freelance-state';
 
+  function defaultSettings() {
+    return {
+      lang: 'ar', theme: 'dark', digits: 'latin', businessName: '', email: '', phone: '', address: '', taxId: '', website: '',
+      logo: '', baseCurrency: 'EGP', usdRate: 50, rates: Object.assign({}, root.NiloData.RATES), ratesDate: '',
+      defaultTax: 0, defaultTaxName: '', taxPreset: 'none', defaultWithholding: 0, defaultDueDays: 14,
+      lateFeeType: 'percent', lateFeeValue: 0,
+      invoicePrefix: 'INV', quotePrefix: 'QT', defaultNotes: '', paymentDetails: '', payMethods: [], docLang: 'ar',
+      template: 'modern', accent: '#C9A24B',
+      goalMonthly: 0, taxEstRate: 20, mileageRate: 0, bio: '', services: '', portfolioLang: 'en'
+    };
+  }
   function emptyState() {
     return {
-      version: 1,
-      settings: {
-        lang: 'ar', theme: 'dark', digits: 'latin', businessName: '', email: '', phone: '', address: '', taxId: '',
-        logo: '', baseCurrency: 'EGP', usdRate: 50, defaultTax: 0, defaultDueDays: 14,
-        invoicePrefix: 'INV', quotePrefix: 'QT', defaultNotes: '', paymentDetails: '', docLang: 'ar'
-      },
-      clients: [], projects: [], documents: [], timeEntries: [], transactions: []
+      version: 2, settings: defaultSettings(),
+      clients: [], projects: [], documents: [], timeEntries: [], transactions: [],
+      tasks: [], leads: [], agreements: [], testimonials: [], portfolio: []
     };
+  }
+  /* Bring an older backup (v1.x) up to the current shape without losing anything. */
+  function migrate(v) {
+    var base = defaultSettings(), old = v.settings || {};
+    var hadRates = old.rates && typeof old.rates === 'object';
+    v.settings = Object.assign(base, old);
+    if (!hadRates) { v.settings.rates = Object.assign({}, root.NiloData.RATES); if (Number(old.usdRate) > 0) v.settings.rates.EGP = Number(old.usdRate); }
+    ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
+    v.documents.forEach(function (d) { if (!d.payments) d.payments = []; });
+    v.version = 2;
+    return v;
   }
 
   function idbOpen() {
@@ -45,6 +63,7 @@
   var Store = {
     state: emptyState(),
     emptyState: emptyState,
+    migrate: migrate,
     listeners: [],
     onChange: function (fn) { this.listeners.push(fn); },
     load: function () {
@@ -52,9 +71,7 @@
       return idbGet().catch(function () { return null; }).then(function (v) {
         if (!v) { try { var raw = root.localStorage.getItem(LS_KEY); if (raw) v = JSON.parse(raw); } catch (e) {} }
         if (v && C.validateState(v)) {
-          var base = emptyState();
-          v.settings = Object.assign(base.settings, v.settings);
-          self.state = v;
+          self.state = migrate(v);
         }
         if (root.navigator && root.navigator.storage && root.navigator.storage.persist) {
           try { root.navigator.storage.persist(); } catch (e) {}

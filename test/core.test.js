@@ -1,5 +1,5 @@
 const assert = require('assert');
-const C = require('../js/core.js');
+const C = (require('../js/data.js'), require('../js/core.js'));
 let n = 0; function t(name, fn) { fn(); n++; console.log('ok', name); }
 
 t('totals with percent discount and tax', () => {
