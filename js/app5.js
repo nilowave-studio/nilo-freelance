@@ -1,0 +1,317 @@
+/* Nilo Freelance v4: WhatsApp invoice send with portal link, InstaPay QR fallback, recurring expenses,
+   self-contained client portal link, in-app updates. No server: the portal link carries its own data. */
+(function () {
+  var U = NiloUI, C = NiloCore, S = NiloStore, I = NiloI18n, DT = NiloData;
+  var views = U.views, acts = U.acts, t = U.t, esc = U.esc;
+  var T = I.t;
+
+  /* ---------- v4 strings (all 8 languages) ---------- */
+  I.add('en', {
+    portalLink: 'Client portal link', portalNote: 'A read-only page with this client\'s invoices and your payment details. The link itself carries the data - no server, nothing uploaded. Anyone with the link can open it.',
+    copyLink: 'Copy link', portalTitle: 'Client portal', portalSharedBy: 'Shared by', portalInvoices: 'Invoices', portalPay: 'Payment details',
+    portalNone: 'No invoices shared yet.', portalBad: 'This link is invalid or damaged.', portalMade: 'Made with',
+    recTitle: 'Recurring expenses', recAdd: 'Recurring expense', recNone: 'No recurring expenses yet. Add fixed costs like internet or software and they will be recorded automatically.',
+    recName: 'Name (internet, software...)', recEvery: 'Repeats', recWeek: 'Weekly', recMonth: 'Monthly', recQuarter: 'Every 3 months', recYear: 'Yearly', recNext: 'Next date',
+    payDetailsCopy: 'Copy payment details', copiedLink: 'Link copied',
+    updates: 'Updates', currentVersion: 'Current version', checkUpdates: 'Check for updates', updateChecking: 'Checking for updates...',
+    updateLatest: 'You have the latest version', updateAvailable: 'Update available', updateNow: 'Update now',
+    updateNote: 'The app checks for updates by itself. Your data stays on this device through every update.', deleted: 'Deleted'
+  });
+  I.add('ar', {
+    portalLink: 'رابط صفحة العميل', portalNote: 'صفحة للقراءة فقط فيها فواتير هذا العميل وبيانات الدفع الخاصة بك. الرابط نفسه يحمل البيانات - بدون خادم ولا رفع لأي شيء. أي شخص معه الرابط يمكنه فتحها.',
+    copyLink: 'نسخ الرابط', portalTitle: 'صفحة العميل', portalSharedBy: 'من طرف', portalInvoices: 'الفواتير', portalPay: 'بيانات الدفع',
+    portalNone: 'لا توجد فواتير بعد.', portalBad: 'هذا الرابط غير صالح أو تالف.', portalMade: 'صُنع بواسطة',
+    recTitle: 'مصروفات متكررة', recAdd: 'مصروف متكرر', recNone: 'لا توجد مصروفات متكررة بعد. أضف التكاليف الثابتة مثل الإنترنت أو البرامج وستُسجَّل تلقائياً.',
+    recName: 'الاسم (إنترنت، برامج...)', recEvery: 'يتكرر', recWeek: 'أسبوعياً', recMonth: 'شهرياً', recQuarter: 'كل ٣ شهور', recYear: 'سنوياً', recNext: 'التاريخ القادم',
+    payDetailsCopy: 'نسخ بيانات الدفع', copiedLink: 'تم نسخ الرابط',
+    updates: 'التحديثات', currentVersion: 'الإصدار الحالي', checkUpdates: 'التحقق من التحديثات', updateChecking: 'جارٍ التحقق من التحديثات...',
+    updateLatest: 'لديك أحدث إصدار', updateAvailable: 'تحديث متاح', updateNow: 'حدّث الآن',
+    updateNote: 'التطبيق يتحقق من التحديثات بنفسه. بياناتك تبقى على هذا الجهاز مع كل تحديث.', deleted: 'تم الحذف'
+  });
+  I.add('fr', {
+    portalLink: 'Lien portail client', portalNote: 'Une page en lecture seule avec les factures de ce client et vos coordonnées de paiement. Le lien contient les données - sans serveur, rien n\'est téléversé. Toute personne ayant le lien peut l\'ouvrir.',
+    copyLink: 'Copier le lien', portalTitle: 'Portail client', portalSharedBy: 'Partagé par', portalInvoices: 'Factures', portalPay: 'Coordonnées de paiement',
+    portalNone: 'Aucune facture partagée.', portalBad: 'Ce lien est invalide ou endommagé.', portalMade: 'Créé avec',
+    recTitle: 'Dépenses récurrentes', recAdd: 'Dépense récurrente', recNone: 'Aucune dépense récurrente. Ajoutez des coûts fixes comme internet ou les logiciels, ils seront enregistrés automatiquement.',
+    recName: 'Nom (internet, logiciels...)', recEvery: 'Répétition', recWeek: 'Hebdomadaire', recMonth: 'Mensuel', recQuarter: 'Tous les 3 mois', recYear: 'Annuel', recNext: 'Prochaine date',
+    payDetailsCopy: 'Copier les coordonnées', copiedLink: 'Lien copié',
+    updates: 'Mises à jour', currentVersion: 'Version actuelle', checkUpdates: 'Vérifier les mises à jour', updateChecking: 'Vérification...',
+    updateLatest: 'Vous avez la dernière version', updateAvailable: 'Mise à jour disponible', updateNow: 'Mettre à jour',
+    updateNote: 'L\'application vérifie elle-même les mises à jour. Vos données restent sur cet appareil à chaque mise à jour.', deleted: 'Supprimé'
+  });
+  I.add('es', {
+    portalLink: 'Enlace del portal del cliente', portalNote: 'Una página de solo lectura con las facturas de este cliente y tus datos de pago. El enlace lleva los datos - sin servidor, nada se sube. Cualquiera con el enlace puede abrirla.',
+    copyLink: 'Copiar enlace', portalTitle: 'Portal del cliente', portalSharedBy: 'Compartido por', portalInvoices: 'Facturas', portalPay: 'Datos de pago',
+    portalNone: 'Aún no hay facturas.', portalBad: 'Este enlace no es válido o está dañado.', portalMade: 'Hecho con',
+    recTitle: 'Gastos recurrentes', recAdd: 'Gasto recurrente', recNone: 'Aún no hay gastos recurrentes. Añade costes fijos como internet o software y se registrarán automáticamente.',
+    recName: 'Nombre (internet, software...)', recEvery: 'Se repite', recWeek: 'Semanal', recMonth: 'Mensual', recQuarter: 'Cada 3 meses', recYear: 'Anual', recNext: 'Próxima fecha',
+    payDetailsCopy: 'Copiar datos de pago', copiedLink: 'Enlace copiado',
+    updates: 'Actualizaciones', currentVersion: 'Versión actual', checkUpdates: 'Buscar actualizaciones', updateChecking: 'Buscando actualizaciones...',
+    updateLatest: 'Tienes la última versión', updateAvailable: 'Actualización disponible', updateNow: 'Actualizar',
+    updateNote: 'La app busca actualizaciones por sí misma. Tus datos permanecen en este dispositivo en cada actualización.', deleted: 'Eliminado'
+  });
+  I.add('de', {
+    portalLink: 'Kundenportal-Link', portalNote: 'Eine schreibgeschützte Seite mit den Rechnungen dieses Kunden und Ihren Zahlungsdaten. Der Link trägt die Daten selbst - kein Server, nichts wird hochgeladen. Jeder mit dem Link kann sie öffnen.',
+    copyLink: 'Link kopieren', portalTitle: 'Kundenportal', portalSharedBy: 'Geteilt von', portalInvoices: 'Rechnungen', portalPay: 'Zahlungsdaten',
+    portalNone: 'Noch keine Rechnungen.', portalBad: 'Dieser Link ist ungültig oder beschädigt.', portalMade: 'Erstellt mit',
+    recTitle: 'Wiederkehrende Ausgaben', recAdd: 'Wiederkehrende Ausgabe', recNone: 'Noch keine wiederkehrenden Ausgaben. Fügen Sie Fixkosten wie Internet oder Software hinzu, sie werden automatisch erfasst.',
+    recName: 'Name (Internet, Software...)', recEvery: 'Wiederholung', recWeek: 'Wöchentlich', recMonth: 'Monatlich', recQuarter: 'Alle 3 Monate', recYear: 'Jährlich', recNext: 'Nächstes Datum',
+    payDetailsCopy: 'Zahlungsdaten kopieren', copiedLink: 'Link kopiert',
+    updates: 'Updates', currentVersion: 'Aktuelle Version', checkUpdates: 'Nach Updates suchen', updateChecking: 'Suche nach Updates...',
+    updateLatest: 'Sie haben die neueste Version', updateAvailable: 'Update verfügbar', updateNow: 'Jetzt aktualisieren',
+    updateNote: 'Die App sucht selbst nach Updates. Ihre Daten bleiben bei jedem Update auf diesem Gerät.', deleted: 'Gelöscht'
+  });
+  I.add('tr', {
+    portalLink: 'Müşteri portalı bağlantısı', portalNote: 'Bu müşterinin faturalarını ve ödeme bilgilerinizi içeren salt okunur bir sayfa. Bağlantı verileri kendisi taşır - sunucu yok, hiçbir şey yüklenmez. Bağlantıya sahip olan herkes açabilir.',
+    copyLink: 'Bağlantıyı kopyala', portalTitle: 'Müşteri portalı', portalSharedBy: 'Paylaşan', portalInvoices: 'Faturalar', portalPay: 'Ödeme bilgileri',
+    portalNone: 'Henüz fatura yok.', portalBad: 'Bu bağlantı geçersiz veya bozuk.', portalMade: 'İle yapıldı',
+    recTitle: 'Yinelenen giderler', recAdd: 'Yinelenen gider', recNone: 'Henüz yinelenen gider yok. İnternet veya yazılım gibi sabit giderleri ekleyin, otomatik kaydedilir.',
+    recName: 'Ad (internet, yazılım...)', recEvery: 'Tekrar', recWeek: 'Haftalık', recMonth: 'Aylık', recQuarter: '3 ayda bir', recYear: 'Yıllık', recNext: 'Sonraki tarih',
+    payDetailsCopy: 'Ödeme bilgilerini kopyala', copiedLink: 'Bağlantı kopyalandı',
+    updates: 'Güncellemeler', currentVersion: 'Mevcut sürüm', checkUpdates: 'Güncellemeleri denetle', updateChecking: 'Güncellemeler denetleniyor...',
+    updateLatest: 'En son sürüme sahipsiniz', updateAvailable: 'Güncelleme mevcut', updateNow: 'Şimdi güncelle',
+    updateNote: 'Uygulama güncellemeleri kendisi denetler. Verileriniz her güncellemede bu cihazda kalır.', deleted: 'Silindi'
+  });
+  I.add('hi', {
+    portalLink: 'क्लाइंट पोर्टल लिंक', portalNote: 'इस क्लाइंट के इनवॉइस और आपके भुगतान विवरण वाला रीड-ओनली पेज। लिंक में ही डेटा होता है - कोई सर्वर नहीं, कुछ अपलोड नहीं। जिसके पास लिंक है वह खोल सकता है।',
+    copyLink: 'लिंक कॉपी करें', portalTitle: 'क्लाइंट पोर्टल', portalSharedBy: 'साझा किया', portalInvoices: 'इनवॉइस', portalPay: 'भुगतान विवरण',
+    portalNone: 'अभी कोई इनवॉइस नहीं।', portalBad: 'यह लिंक अमान्य या क्षतिग्रस्त है।', portalMade: 'बनाया गया',
+    recTitle: 'आवर्ती खर्च', recAdd: 'आवर्ती खर्च', recNone: 'अभी कोई आवर्ती खर्च नहीं। इंटरनेट या सॉफ़्टवेयर जैसी स्थिर लागतें जोड़ें, वे अपने आप दर्ज होंगी।',
+    recName: 'नाम (इंटरनेट, सॉफ़्टवेयर...)', recEvery: 'दोहराव', recWeek: 'साप्ताहिक', recMonth: 'मासिक', recQuarter: 'हर 3 महीने', recYear: 'वार्षिक', recNext: 'अगली तारीख',
+    payDetailsCopy: 'भुगतान विवरण कॉपी करें', copiedLink: 'लिंक कॉपी हुआ',
+    updates: 'अपडेट', currentVersion: 'वर्तमान संस्करण', checkUpdates: 'अपडेट जाँचें', updateChecking: 'अपडेट जाँचे जा रहे हैं...',
+    updateLatest: 'आपके पास नवीनतम संस्करण है', updateAvailable: 'अपडेट उपलब्ध', updateNow: 'अभी अपडेट करें',
+    updateNote: 'ऐप स्वयं अपडेट जाँचता है। हर अपडेट में आपका डेटा इसी डिवाइस पर रहता है।', deleted: 'हटाया गया'
+  });
+  I.add('ur', {
+    portalLink: 'کلائنٹ پورٹل لنک', portalNote: 'اس کلائنٹ کی انوائسز اور آپ کی ادائیگی کی تفصیلات پر مشتمل صرف پڑھنے کا صفحہ۔ لنک خود ڈیٹا لے کر چلتا ہے - کوئی سرور نہیں، کچھ اپلوڈ نہیں۔ جس کے پاس لنک ہے وہ کھول سکتا ہے۔',
+    copyLink: 'لنک کاپی کریں', portalTitle: 'کلائنٹ پورٹل', portalSharedBy: 'شیئر کردہ', portalInvoices: 'انوائسز', portalPay: 'ادائیگی کی تفصیلات',
+    portalNone: 'ابھی کوئی انوائس نہیں۔', portalBad: 'یہ لنک غلط یا خراب ہے۔', portalMade: 'بنایا گیا',
+    recTitle: 'بار بار کے اخراجات', recAdd: 'بار بار کا خرچ', recNone: 'ابھی کوئی بار بار کا خرچ نہیں۔ انٹرنیٹ یا سافٹ ویئر جیسے مقررہ اخراجات شامل کریں، وہ خودکار طور پر درج ہوں گے۔',
+    recName: 'نام (انٹرنیٹ، سافٹ ویئر...)', recEvery: 'تکرار', recWeek: 'ہفتہ وار', recMonth: 'ماہانہ', recQuarter: 'ہر 3 ماہ', recYear: 'سالانہ', recNext: 'اگلی تاریخ',
+    payDetailsCopy: 'ادائیگی کی تفصیلات کاپی کریں', copiedLink: 'لنک کاپی ہو گیا',
+    updates: 'اپڈیٹس', currentVersion: 'موجودہ ورژن', checkUpdates: 'اپڈیٹس چیک کریں', updateChecking: 'اپڈیٹس چیک ہو رہی ہیں...',
+    updateLatest: 'آپ کے پاس تازہ ترین ورژن ہے', updateAvailable: 'اپڈیٹ دستیاب ہے', updateNow: 'ابھی اپڈیٹ کریں',
+    updateNote: 'ایپ خود اپڈیٹس چیک کرتی ہے۔ ہر اپڈیٹ میں آپ کا ڈیٹا اسی ڈیوائس پر رہتا ہے۔', deleted: 'حذف ہو گیا'
+  });
+
+  /* ---------- Client portal link (self-contained, no server) ---------- */
+  function portalUrl(clientId) {
+    var payload = C.portalBuild(S.state, clientId);
+    if (!payload) return '';
+    return location.origin + location.pathname + '#/portal/' + C.portalEncode(payload);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
+  }
+  function payDetailsText() {
+    var set = S.state.settings;
+    return (set.payMethods || []).filter(function (m) { return m.value && String(m.value).trim(); }).map(function (m) {
+      var name = DT.PAY_NAMES[m.type] || m.type;
+      return name + ': ' + m.value + (m.link ? ' (' + m.link + ')' : '');
+    }).join('\n');
+  }
+
+  /* Share modal v4: adds portal link + richer WhatsApp message on top of v2 share. */
+  var origShare = acts['share-doc'];
+  acts['share-doc'] = function (el) {
+    var d = S.find('documents', el.dataset.id) || U.getDraft(); if (!d) return;
+    var msg = U.docMessage(d, el.dataset.mode);
+    var link = d.clientId ? portalUrl(d.clientId) : '';
+    U.modal(el.dataset.mode === 'reminder' ? t('remind') : t('share'),
+      '<p class="muted">' + t('shareNote') + '</p><textarea name="msg" rows="7" dir="auto">' + esc(msg) + '</textarea>' +
+      '<div class="row wrap"><button type="button" class="btn ghost" data-act="msg-copy">' + t('copy') + '</button><button type="button" class="btn ghost" data-act="msg-wa" data-id="' + d.id + '">WhatsApp</button><button type="button" class="btn ghost" data-act="msg-mail" data-id="' + d.id + '">' + t('email') + '</button><button type="button" class="btn ghost" data-act="doc-print-from-share" data-id="' + d.id + '">' + t('exportPdf') + '</button></div>' +
+      (link ? '<div style="border-top:1px solid var(--line);margin:12px 0"></div><div class="kv"><span>' + t('portalLink') + '</span></div><p class="muted">' + t('portalNote') + '</p><div class="row wrap"><input readonly value="' + esc(link) + '" onclick="this.select()" style="flex:1;min-width:0"><button type="button" class="btn ghost" data-act="v4-copy-portal" data-link="' + esc(link) + '">' + t('copyLink') + '</button><button type="button" class="btn ghost" data-act="v4-copy-pay">' + t('payDetailsCopy') + '</button></div>' : ''),
+      function () {}, { submitLabel: t('close'), noFocus: true });
+  };
+  acts['v4-copy-portal'] = function (el) { copyText(el.dataset.link).then(function () { U.toast(t('copiedLink')); }); };
+  acts['v4-copy-pay'] = function () { copyText(payDetailsText()).then(function () { U.toast(t('copied')); }); };
+  /* WhatsApp: prepared message + payment details + portal link, to the client's saved number when present. */
+  acts['msg-wa'] = function (el) {
+    var d = S.find('documents', el.dataset.id), c = d && S.find('clients', d.clientId), ph = c && c.phone ? String(c.phone).replace(/[^0-9]/g, '') : '';
+    var msgEl = document.querySelector('.sheet [name=msg]');
+    var msg = msgEl ? msgEl.value : '';
+    var pay = payDetailsText();
+    if (pay) msg += '\n\n' + pay;
+    if (d && d.clientId) { var link = portalUrl(d.clientId); if (link) msg += '\n\n' + link; }
+    window.open('https://wa.me/' + ph + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  };
+
+  /* Portal button on the client profile. */
+  var origClient = views.client;
+  views.client = function () {
+    var h = origClient();
+    var id = (location.hash.split('/')[2] || '');
+    var btn = '<button class="btn ghost" data-act="v4-portal-client" data-id="' + esc(id) + '">' + esc(t('portalLink')) + '</button>';
+    return h.replace('<button class="btn ghost" data-act="edit-client"', btn + '<button class="btn ghost" data-act="edit-client"');
+  };
+  acts['v4-portal-client'] = function (el) {
+    var link = portalUrl(el.dataset.id);
+    U.modal(t('portalLink'), '<p class="muted">' + t('portalNote') + '</p><div class="row wrap"><input readonly value="' + esc(link) + '" onclick="this.select()" style="flex:1;min-width:0"><button type="button" class="btn ghost" data-act="v4-copy-portal" data-link="' + esc(link) + '">' + t('copyLink') + '</button></div>', function () {}, { submitLabel: t('close'), noFocus: true });
+  };
+
+  /* ---------- Portal read-only view (#/portal/<payload>) ---------- */
+  function portalView(payload) {
+    var data = C.portalDecode(payload);
+    if (!data) return '<div class="paper" style="margin:40px auto;padding:30px"><p>' + esc(t('portalBad')) + '</p></div>';
+    var lang = DT.LOCALES[data.lang] ? data.lang : 'en', rtl = I.isRTL(lang), M = function (a, cur) { return esc(C.formatMoney(a, cur, lang)); };
+    var statusLabel = function (s) { return esc(T(s, lang) || s); };
+    var rows = (data.docs || []).map(function (d) {
+      return '<tr><td>' + esc(d.number) + '</td><td>' + esc(d.issueDate || '') + '</td><td>' + esc(d.dueDate || '') + '</td><td class="n">' + M(d.total, d.currency) + '</td><td class="n">' + M(d.paid, d.currency) + '</td><td class="n"><b>' + M(d.due, d.currency) + '</b></td><td>' + statusLabel(d.status) + '</td></tr>';
+    }).join('');
+    var pay = (data.pay || []).map(function (m) {
+      var name = esc(DT.PAY_NAMES[m.type] || m.type);
+      return '<div class="kv"><span>' + name + '</span><b>' + esc(m.value) + '</b></div>' + (m.link ? '<div class="kv"><span></span><a href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(m.link) + '</a></div>' : '');
+    }).join('');
+    var html = '<div class="paper tpl-modern" dir="' + (rtl ? 'rtl' : 'ltr') + '" lang="' + lang + '">' +
+      '<div class="p-head"><div class="p-id"><div class="p-from"><b>' + esc(data.business) + '</b>' + (data.email ? '<br><small>' + esc(data.email) + '</small>' : '') + (data.phone ? '<br><small>' + esc(data.phone) + '</small>' : '') + '</div></div>' +
+      '<div class="p-title"><h1>' + esc(T('portalTitle', lang)) + '</h1><div class="p-num">' + esc(data.client.name) + (data.client.company ? ' · ' + esc(data.client.company) : '') + '</div></div></div>' +
+      '<div class="p-meta"><div><small>' + esc(T('portalSharedBy', lang)) + '</small><div><b>' + esc(data.business) + '</b></div></div><div class="p-dates"><div><small>' + esc(T('date', lang)) + '</small> ' + esc(data.gen) + '</div></div></div>' +
+      '<h3 style="margin:14px 0 6px">' + esc(T('portalInvoices', lang)) + '</h3>' +
+      (rows ? '<table class="p-tbl"><thead><tr><th>#</th><th>' + esc(T('issueDate', lang)) + '</th><th>' + esc(T('dueDate', lang)) + '</th><th class="n">' + esc(T('total', lang)) + '</th><th class="n">' + esc(T('paid', lang)) + '</th><th class="n">' + esc(T('balanceDue', lang)) + '</th><th>' + esc(T('status', lang)) + '</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="muted">' + esc(T('portalNone', lang)) + '</p>') +
+      (pay ? '<h3 style="margin:14px 0 6px">' + esc(T('portalPay', lang)) + '</h3><div class="p-pay">' + pay + '</div>' : '') +
+      '<div class="p-foot">' + esc(T('portalMade', lang)) + ' Nilo Freelance · Nilowave</div></div>';
+    return html;
+  }
+
+  /* Router hook: portal route renders read-only, without the app shell or local data. */
+  var origRender = U.render;
+  U.render = function () {
+    if (location.hash.indexOf('#/portal/') === 0) {
+      var payload = location.hash.slice('#/portal/'.length);
+      document.body.classList.add('is-print');
+      var root = document.getElementById('app');
+      root.innerHTML = '<div class="print-stage">' + portalView(payload) + '</div>';
+      document.title = 'Nilo Freelance - ' + t('portalTitle');
+      return;
+    }
+    document.body.classList.remove('is-print');
+    origRender();
+  };
+  window.addEventListener('hashchange', function () {
+    if (location.hash.indexOf('#/portal/') === 0) U.render();
+  });
+
+  /* ---------- Recurring expenses ---------- */
+  var FREQS = [['week', 'recWeek'], ['month', 'recMonth'], ['quarter', 'recQuarter'], ['year', 'recYear']];
+  function recCard() {
+    var s = S.state, list = s.recurring || [];
+    var h = '<div class="card"><div class="card-h"><h3>' + t('recTitle') + '</h3><button class="btn ghost sm" data-act="v4-rec-add">' + U.icon('plus') + t('recAdd') + '</button></div>';
+    if (!list.length) h += '<p class="muted">' + t('recNone') + '</p>';
+    else h += '<ul class="list">' + list.map(function (r) {
+      var fk = (FREQS.filter(function (f) { return f[0] === (r.every || 'month'); })[0] || FREQS[1])[1];
+      return '<li><span class="grow"><b>' + esc(r.name || '') + '</b><br><small class="muted">' + U.money(r.amount, r.currency) + ' · ' + t(fk) + ' · ' + t('recNext') + ': ' + esc(r.next || '') + (r.active ? '' : ' · ' + t('paused')) + '</small></span>' +
+        '<button class="btn sm ghost" data-act="v4-rec-edit" data-id="' + r.id + '">' + t('edit') + '</button><button class="btn sm ghost" data-act="v4-rec-del" data-id="' + r.id + '">' + t('delete') + '</button></li>';
+    }).join('') + '</ul>';
+    return h + '</div>';
+  }
+  var origMoney = views.money;
+  views.money = function () {
+    var h = origMoney();
+    var m = h.match(/<div class="seg">.*?<\/div>/);
+    if (m) h = h.replace(m[0], m[0] + recCard());
+    return h;
+  };
+  function recForm(r) {
+    var s = S.state;
+    var catOpts = U.CATS().map(function (c) { return [c, U.catLabel(c)]; });
+    return U.f(t('recName'), U.inp('name', r.name || '')) +
+      '<div class="two">' + U.f(t('amount'), U.inp('amount', r.amount || '', 'number', 'min="0" step="any" inputmode="decimal"')) + U.f(t('currency'), U.sel('currency', U.curOpts(), r.currency || s.settings.baseCurrency)) + '</div>' +
+      '<div class="two">' + U.f(t('category'), U.sel('category', catOpts, r.category || 'software')) + U.f(t('recEvery'), U.sel('every', FREQS.map(function (x) { return [x[0], t(x[1])]; }), r.every || 'month')) + '</div>' +
+      U.f(t('recNext'), U.inp('next', r.next || C.todayISO(), 'date')) +
+      '<label class="chk"><input type="checkbox" name="active"' + (r.active === false ? '' : ' checked') + '> ' + t('active') + '</label>';
+  }
+  acts['v4-rec-add'] = function () {
+    U.modal(t('recAdd'), recForm({}), function (v) {
+      if (!v.name || !String(v.name).trim()) return t('name');
+      if (!(Number(v.amount) > 0)) return t('amount');
+      if (!v.next) return t('recNext');
+      S.upsert('recurring', { id: '', name: String(v.name).trim(), amount: Number(v.amount), currency: v.currency, category: v.category, every: v.every, next: v.next, active: !!v.active });
+      U.render(); U.toast(t('saved'));
+    });
+  };
+  acts['v4-rec-edit'] = function (el) {
+    var r = S.find('recurring', el.dataset.id); if (!r) return;
+    U.modal(t('recAdd'), recForm(r), function (v) {
+      if (!v.name || !String(v.name).trim()) return t('name');
+      if (!(Number(v.amount) > 0)) return t('amount');
+      r.name = String(v.name).trim(); r.amount = Number(v.amount); r.currency = v.currency; r.category = v.category; r.every = v.every; r.next = v.next; r.active = !!v.active;
+      S.save(); U.render(); U.toast(t('saved'));
+    });
+  };
+  acts['v4-rec-del'] = function (el) {
+    U.modal(t('delete'), '<p>' + t('confirmDelete') + '</p>', function () {
+      var s = S.state, i = (s.recurring || []).findIndex(function (r) { return r.id === el.dataset.id; });
+      if (i >= 0) s.recurring.splice(i, 1); S.save(); U.render(); U.toast(t('deleted'));
+    }, { submitLabel: t('delete') });
+  };
+
+  /* ---------- In-app updates ---------- */
+  var refreshing = false;
+  function showBanner() {
+    if (document.getElementById('upd-banner')) return;
+    var b = document.createElement('div');
+    b.id = 'upd-banner'; b.className = 'upd-banner';
+    b.innerHTML = '<span>' + esc(t('updateAvailable')) + '</span><button class="btn primary sm" id="upd-go">' + esc(t('updateNow')) + '</button>';
+    document.body.appendChild(b);
+    document.getElementById('upd-go').addEventListener('click', function () {
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); }
+        else location.reload();
+      });
+    });
+  }
+  U.showUpdateBanner = showBanner;
+  function watchReg(reg) {
+    if (!reg) return;
+    if (reg.waiting) showBanner();
+    reg.addEventListener('updatefound', function () {
+      var w = reg.installing; if (!w) return;
+      w.addEventListener('statechange', function () {
+        if (w.state === 'installed' && navigator.serviceWorker.controller) showBanner();
+      });
+    });
+  }
+  function initUpdater() {
+    if (!('serviceWorker' in navigator) || location.protocol.indexOf('http') !== 0) return;
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      watchReg(reg);
+      if (reg) reg.update().catch(function () {});
+    }).catch(function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (refreshing) location.reload(); });
+    setInterval(function () {
+      navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
+    }, 30 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
+    });
+  }
+  var origStart = U.start;
+  U.start = function () { origStart(); setTimeout(initUpdater, 1200); };
+
+  /* Settings: updates card with current version + manual check. */
+  var origSettings = views.settings;
+  views.settings = function () {
+    var h = origSettings();
+    var card = '<div class="card"><div class="card-h"><h3>' + t('updates') + '</h3></div>' +
+      '<div class="kv"><span>' + t('currentVersion') + '</span><b>v' + esc(DT.VERSION || '4.0.0') + '</b></div>' +
+      '<p class="muted">' + t('updateNote') + '</p>' +
+      '<button class="btn ghost" data-act="v4-check-updates">' + t('checkUpdates') + '</button></div>';
+    var anchor = '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div>';
+    return h.indexOf(anchor) >= 0 ? h.replace(anchor, card + anchor) : h + card;
+  };
+  acts['v4-check-updates'] = function () {
+    U.toast(t('updateChecking'));
+    if (!('serviceWorker' in navigator)) { U.toast(t('updateLatest')); return; }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) { U.toast(t('updateLatest')); return; }
+      var had = !!reg.waiting;
+      reg.update().then(function () {
+        setTimeout(function () {
+          if (reg.waiting || had) showBanner(); else U.toast(t('updateLatest'));
+        }, 1500);
+      }).catch(function () { U.toast(t('updateLatest')); });
+    }).catch(function () { U.toast(t('updateLatest')); });
+  };
+})();

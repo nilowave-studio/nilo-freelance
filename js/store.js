@@ -17,9 +17,9 @@
   }
   function emptyState() {
     return {
-      version: 3, settings: defaultSettings(),
+      version: 4, settings: defaultSettings(),
       clients: [], projects: [], documents: [], timeEntries: [], transactions: [],
-      tasks: [], leads: [], agreements: [], testimonials: [], portfolio: []
+      tasks: [], leads: [], agreements: [], testimonials: [], portfolio: [], recurring: []
     };
   }
   /* Bring an older backup (v1.x / v2.x) up to the current shape without losing anything. */
@@ -28,10 +28,10 @@
     var hadRates = old.rates && typeof old.rates === 'object';
     v.settings = Object.assign(base, old);
     if (!hadRates) { v.settings.rates = Object.assign({}, root.NiloData.RATES); if (Number(old.usdRate) > 0) v.settings.rates.EGP = Number(old.usdRate); }
-    ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
+    ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio', 'recurring'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
     if (!Array.isArray(v.settings.budgetItems)) v.settings.budgetItems = [];
     v.documents.forEach(function (d) { if (!d.payments) d.payments = []; });
-    v.version = 3;
+    v.version = 4;
     return v;
   }
 

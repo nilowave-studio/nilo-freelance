@@ -106,6 +106,25 @@
     return created;
   }
 
+
+  /* Recurring expenses: materialize due occurrences as expense transactions. Mutates state.transactions. Returns created transactions. */
+  function generateRecurringExpenses(state, today, maxCreate) {
+    today = today || todayISO(); maxCreate = maxCreate || 24;
+    var created = [];
+    (state.recurring || []).forEach(function (r) {
+      if (!r || !r.active || !r.next) return;
+      var guard = 0;
+      while (r.active && r.next <= today && created.length < maxCreate && guard++ < 24) {
+        if (r.end && r.next > r.end) { r.active = false; break; }
+        var tx = { id: uid() + created.length, kind: 'expense', date: r.next, amount: Number(r.amount) || 0, currency: r.currency || state.settings.baseCurrency,
+          category: r.category || 'other', note: (r.name || '') , recurringId: r.id };
+        state.transactions.push(tx); created.push(tx);
+        r.next = advanceDate(r.next, r.every || 'month');
+      }
+    });
+    return created;
+  }
+
   /* Monthly report. state: {settings, transactions, timeEntries, projects, clients}. month: 'YYYY-MM' */
   function monthlyReport(state, month) {
     var base = state.settings.baseCurrency || 'EGP', rates = ratesOf(state.settings);
@@ -498,10 +517,42 @@
   /* Payment QR payload: first saved payment method that has a payment link. */
   function payQr(settings) {
     var ms = (settings.payMethods || []).filter(function (m) { return m.link && String(m.link).trim(); });
-    if (!ms.length) return null;
-    var m = ms[0];
-    return { type: m.type, data: String(m.link).trim() };
+    if (ms.length) { var m = ms[0]; return { type: m.type, data: String(m.link).trim() }; }
+    /* No payment link saved: encode the InstaPay address itself so a scanner can read it as text. */
+    var ip = (settings.payMethods || []).filter(function (m) { return m.type === 'instapay' && m.value && String(m.value).trim(); });
+    if (ip.length) return { type: 'instapay', data: String(ip[0].value).trim() };
+    return null;
   }
+
+  /* Client portal: encode a read-only snapshot into the share link itself. No server: the link carries the data. */
+  function portalBuild(state, clientId) {
+    var set = state.settings, c = null;
+    (state.clients || []).forEach(function (x) { if (x.id === clientId) c = x; });
+    if (!c) return null;
+    var docs = (state.documents || []).filter(function (d) { return d.clientId === clientId && d.status !== 'draft'; });
+    docs.sort(function (a, b) { return a.issueDate < b.issueDate ? 1 : -1; });
+    docs = docs.slice(0, 12).map(function (d) {
+      var tt = docTotals(d);
+      return { number: d.number, type: d.type, issueDate: d.issueDate, dueDate: d.dueDate, currency: d.currency,
+        total: tt.total, paid: tt.paid, due: tt.due, status: d.status };
+    });
+    var pay = (set.payMethods || []).filter(function (m) { return m.value && String(m.value).trim(); }).map(function (m) {
+      return { type: m.type, value: String(m.value).trim(), link: String(m.link || '').trim() };
+    });
+    return { v: 1, app: 'Nilo Freelance', business: set.businessName || '', email: set.email || '', phone: set.phone || '',
+      client: { name: c.name || '', company: c.company || '' }, docs: docs, pay: pay, gen: todayISO(), lang: set.docLang || 'en' };
+  }
+  function b64urlEncode(str) {
+    var b = btoa(unescape(encodeURIComponent(str)));
+    return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlDecode(s) {
+    s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '=';
+    return decodeURIComponent(escape(atob(s)));
+  }
+  function portalEncode(obj) { return b64urlEncode(JSON.stringify(obj)); }
+  function portalDecode(s) { try { var o = JSON.parse(b64urlDecode(String(s || ''))); return o && o.app === 'Nilo Freelance' ? o : null; } catch (e) { return null; } }
+
 
   /* External import presets: Wave, FreshBooks, generic spreadsheet. Header rows as exported by each tool. */
   var IMPORT_PRESETS = {
@@ -626,12 +677,12 @@
   var api = {
     CURRENCIES: CURRENCIES, round2: round2, uid: uid, todayISO: todayISO, addDays: addDays, addMonths: addMonths, advanceDate: advanceDate, daysBetween: daysBetween,
     ratesOf: ratesOf, convert: convert, docTotals: docTotals, effectiveStatus: effectiveStatus, nextNumber: nextNumber, entryHours: entryHours,
-    generateRecurring: generateRecurring, monthlyReport: monthlyReport, yearSeries: yearSeries, quarterSummary: quarterSummary, taxEstimate: taxEstimate,
+    generateRecurring: generateRecurring, generateRecurringExpenses: generateRecurringExpenses, monthlyReport: monthlyReport, yearSeries: yearSeries, quarterSummary: quarterSummary, taxEstimate: taxEstimate,
     clientProfit: clientProfit, forecast: forecast, rateCalc: rateCalc, projectPrice: projectPrice, mileageAmount: mileageAmount, calendarEvents: calendarEvents,
     toCSV: toCSV, parseCSV: parseCSV, importClients: importClients, importTransactions: importTransactions, buildXlsx: buildXlsx, crc32: crc32,
     fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, formatHours: formatHours, validateState: validateState,
     txFee: txFee, txNet: txNet, profitDetail: profitDetail, budgetStatus: budgetStatus, workStreak: workStreak, clientPunctuality: clientPunctuality,
-    hoursReport: hoursReport, buildICS: buildICS, fxSnapshot: fxSnapshot, fxAt: fxAt, payQr: payQr,
+    hoursReport: hoursReport, buildICS: buildICS, fxSnapshot: fxSnapshot, fxAt: fxAt, payQr: payQr, portalBuild: portalBuild, portalEncode: portalEncode, portalDecode: portalDecode,
     importWithPreset: importWithPreset, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NiloCore = api;
