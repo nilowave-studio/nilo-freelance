@@ -127,6 +127,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const bad = await p.evaluate(() => document.body.textContent.includes('invalid'));
   assert(bad, 'bad link'); ok('damaged portal link shows a clear error');
 
+  // 6b. Portal link as the FIRST page load (cold open)
+  const cold = await browser.newPage();
+  cold.on('pageerror', e => errors.push(e.message));
+  await cold.setViewport({ width: 390, height: 844, isMobile: true });
+  await cold.goto(base + '?sample=en#/dashboard', { waitUntil: 'networkidle0' }); await wait(500);
+  const coldLink = await cold.evaluate(() => location.origin + location.pathname + '#/portal/' + NiloCore.portalEncode(NiloCore.portalBuild(NiloStore.state, 'c1')));
+  await cold.goto(coldLink, { waitUntil: 'networkidle0' }); await wait(900);
+  const coldOk = await cold.evaluate(() => !!document.querySelector('.paper') && document.body.textContent.includes('Layla Mansour') && !document.querySelector('.tabbar'));
+  assert(coldOk, 'cold open portal'); ok('portal link opened cold (first load) renders the portal');
+  await cold.close();
+
   // 7. Mobile 390px: money recurring card + portal + share modal fit
   p = await open('?sample=ar#/money', { width: 390, height: 844, isMobile: true });
   let ov2 = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

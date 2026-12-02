@@ -288,7 +288,17 @@
     });
   }
   var origStart = U.start;
-  U.start = function () { origStart(); setTimeout(initUpdater, 1200); };
+  U.start = function () {
+    origStart(); setTimeout(initUpdater, 1200);
+    /* A portal link opened as the first page load: the boot render bypasses the hash hook, so re-render once the store is up. */
+    var iv = setInterval(function () {
+      if (NiloStore.state && NiloStore.state.version) {
+        clearInterval(iv);
+        if (location.hash.indexOf('#/portal/') === 0) U.render();
+      }
+    }, 100);
+    setTimeout(function () { clearInterval(iv); }, 10000);
+  };
 
   /* Settings: updates card with current version + manual check. */
   var origSettings = views.settings;
