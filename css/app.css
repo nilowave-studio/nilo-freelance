@@ -199,3 +199,35 @@ html[data-lang=ur] body{line-height:1.9}
 .bar.big{height:10px;border-radius:6px}
 .profile-h h2{margin-bottom:4px}
 .pm-row input{min-width:0}
+
+/* Small screens: the print paper fits the viewport instead of scrolling sideways. Print output is unchanged. */
+@media (max-width:840px){
+  .print-stage{overflow-x:visible;padding:12px 6px 30px}
+  .paper{width:100%;min-height:0;padding:10mm 6mm;font-size:9pt;box-shadow:0 2px 14px rgba(0,0,0,.2)}
+  .paper small{font-size:7.5pt}
+  .p-head{gap:10px;padding-bottom:10px;margin-bottom:10px;flex-wrap:wrap}
+  .p-title h1{font-size:16pt}.p-num{font-size:10.5pt}
+  .p-from{font-size:8.5pt}.p-from b{font-size:10.5pt}
+  .p-logo{height:38px;max-width:92px}
+  .p-meta{gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .p-tbl th{padding:5px 4px;font-size:8pt}.p-tbl td{padding:6px 4px;font-size:8.5pt}
+  .p-tbl .n{white-space:normal}
+  .p-tot{width:100%;font-size:9pt}
+  .p-tot .g{font-size:11pt}
+  .p-qr svg{width:90px;height:90px}
+  .p-tiers{flex-direction:column}
+  .p-sigs{flex-wrap:wrap}
+  .paper.report .stats{grid-template-columns:1fr 1fr}
+  .paper.report .tbl th,.paper.report .tbl td{padding:5px 4px;font-size:8pt}
+}
+body.is-print #toast{display:none}
+
+/* App-style tables and cards inside the white print paper must use ink colors. */
+.paper .tbl th{background:#0B1220;color:#fff}
+.paper .tbl td{color:#14213d;border-bottom:1px solid #e6e1d3}
+.paper .tbl tr.click:hover{background:#faf7f0}
+.paper .card{background:#fff;border:1px solid #e6e1d3;color:#14213d;box-shadow:none}
+.paper .card-h h3{color:#14213d}
+.paper .kv span{color:#6b7488}.paper .kv b{color:#14213d}
+.paper .chip{background:#f4ecd9;color:#8a6d2e;border-color:#e0d4b8}
+.paper .table-wrap{background:#fff;border-color:#e6e1d3}
