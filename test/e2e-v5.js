@@ -46,7 +46,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       dsearch: !!d.querySelector('.dsearch')
     };
   });
-  assert(drawer.open && drawer.links === 14 && drawer.dsearch, JSON.stringify(drawer)); ok('drawer opens with all 14 sections + search entry');
+  assert(drawer.open && drawer.links === 15 && drawer.dsearch, JSON.stringify(drawer)); ok('drawer opens with all 15 sections + search entry');
   assert(drawer.groups.join(',') === 'Work,Money,Clients,More', JSON.stringify(drawer.groups)); ok('drawer groups sections (Work, Money, Clients, More)');
   await p.click('.drawer-h [data-act="v5-menu-close"]'); await wait(250);
   assert(await p.evaluate(() => !document.getElementById('v5-drawer').classList.contains('open')), 'still open'); ok('drawer closes via X');
@@ -72,7 +72,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       items: s.querySelectorAll('.nav-item').length
     };
   });
-  assert(side.groups === 4 && side.searchItem && side.items === 15, JSON.stringify(side)); ok('desktop sidebar has search item + 14 grouped sections');
+  assert(side.groups === 4 && side.searchItem && side.items === 16, JSON.stringify(side)); ok('desktop sidebar has search item + 15 grouped sections');
 
   // 6. Search page renders, input present, hint shown
   await go(p, '#/search');
@@ -154,6 +154,29 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     l, miss: ['menu', 'searchAll', 'searchHint', 'noMatches', 'pages', 'grpWork', 'grpMoney'].filter(k => NiloI18n.t(k, l) === k)
   })).filter(x => x.miss.length));
   assert(langs.length === 0, JSON.stringify(langs)); ok('all 6 v5 strings present in all 8 languages');
+
+  // 13b. About/Founder page: studio, founder, contact links, advisor, social block
+  await go(p, '#/about');
+  let ab = await p.evaluate(() => {
+    const b = document.body.textContent;
+    return {
+      founder: b.includes('Mohamed AbdelRaheem'),
+      advisor: b.includes('محمد رأفت'),
+      wa: !!document.querySelector('a[href="https://wa.me/201098905760"]'),
+      ig: !!document.querySelector('a[href="https://www.instagram.com/raheem_universe/"]'),
+      li: !!document.querySelector('a[href="https://www.linkedin.com/in/mohamed-abdel-raheem-6b4094292/"]'),
+      yt: !!document.querySelector('a[href="https://www.youtube.com/@Nilowave"]'),
+      tt: !!document.querySelector('a[href="https://www.tiktok.com/@nilowave.studio"]'),
+      ln: !!document.querySelector('a[href="https://www.linkedin.com/company/nilowave"]'),
+      pin: !!document.querySelector('a[href="https://www.pinterest.com/nilowave/"]'),
+      studio: b.includes('الستوديو')
+    };
+  });
+  assert(Object.keys(ab).every(k => ab[k]), JSON.stringify(ab)); ok('about page has studio, founder, WhatsApp/Instagram/LinkedIn contacts, advisor and 4 studio socials');
+  const abLangs = await p.evaluate(() => ['ar', 'en', 'fr', 'es', 'de', 'tr', 'hi', 'ur'].map(l => ({
+    l, miss: ['theStudio', 'theFounder', 'contact', 'studioQuote', 'studioAbout', 'founderBio', 'advisorName', 'advisorRole', 'advisorDesc', 'followNilowave'].filter(k => NiloI18n.t(k, l) === k)
+  })).filter(x => x.miss.length));
+  assert(abLangs.length === 0, JSON.stringify(abLangs)); ok('about/founder strings present in all 8 languages');
 
   // 14. Version bumps
   assert(await p.evaluate(() => NiloData.VERSION === '5.0.0'), 'VERSION'); ok('app version is 5.0.0');

@@ -265,3 +265,11 @@ body:has(.upd-banner) #app{padding-top:46px}
 .flash{animation:v5flash 2.2s}
 @keyframes v5flash{0%,55%{background:rgba(201,162,75,.28)}100%{background:transparent}}
 @media print{.drawer-wrap,.top .iconbtn{display:none}}
+
+/* v5 about / founder */
+.about-card .kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.about-card .quote{font-size:17px;font-style:italic;color:var(--text);margin-bottom:10px;line-height:1.6}
+.about-card .f-name{font-size:20px;margin-bottom:8px}
+.about-card .advisor{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.about-card .advisor b{display:block;font-size:16px}
+.about-card .advisor .a-role{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}

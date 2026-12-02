@@ -53,6 +53,7 @@
       more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
       menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
       search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 8h0M12 11v5"/>',
       plus: '<path d="M12 5v14M5 12h14"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
       play: '<path d="M7 4l13 8-13 8z"/>',
       sign: '<path d="M6 3h8l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 17c1.5-3 2.5-3 3-1s1.5 1 3-1"/>',
@@ -71,7 +72,7 @@
   var NAV = [
     ['dashboard', 'home'], ['documents', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'],
-    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear']
+    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['dashboard', 'documents', 'time', 'money'];
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
@@ -81,7 +82,7 @@
     ['grpMoney', ['money', 'reports']],
     ['clients', ['clients', 'projects', 'leads']],
     ['more', ['tools', 'portfolio']],
-    ['', ['settings']]
+    ['', ['settings', 'about']]
   ];
   function navGrouped(route, cls) {
     return NAV_GROUPS.map(function (g) {
