@@ -11,25 +11,27 @@
       lateFeeType: 'percent', lateFeeValue: 0,
       invoicePrefix: 'INV', quotePrefix: 'QT', defaultNotes: '', paymentDetails: '', payMethods: [], docLang: 'ar',
       template: 'modern', accent: '#C9A24B',
-      goalMonthly: 0, taxEstRate: 20, mileageRate: 0, bio: '', services: '', portfolioLang: 'en'
+      goalMonthly: 0, taxEstRate: 20, mileageRate: 0, bio: '', services: '', portfolioLang: 'en',
+      goalYearly: 0, savingsMonthly: 0, budgetItems: [], budgetDaily: 0, profession: '', notify: false, lock: null, logoSize: 'md'
     };
   }
   function emptyState() {
     return {
-      version: 2, settings: defaultSettings(),
+      version: 3, settings: defaultSettings(),
       clients: [], projects: [], documents: [], timeEntries: [], transactions: [],
       tasks: [], leads: [], agreements: [], testimonials: [], portfolio: []
     };
   }
-  /* Bring an older backup (v1.x) up to the current shape without losing anything. */
+  /* Bring an older backup (v1.x / v2.x) up to the current shape without losing anything. */
   function migrate(v) {
     var base = defaultSettings(), old = v.settings || {};
     var hadRates = old.rates && typeof old.rates === 'object';
     v.settings = Object.assign(base, old);
     if (!hadRates) { v.settings.rates = Object.assign({}, root.NiloData.RATES); if (Number(old.usdRate) > 0) v.settings.rates.EGP = Number(old.usdRate); }
     ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
+    if (!Array.isArray(v.settings.budgetItems)) v.settings.budgetItems = [];
     v.documents.forEach(function (d) { if (!d.payments) d.payments = []; });
-    v.version = 2;
+    v.version = 3;
     return v;
   }
 

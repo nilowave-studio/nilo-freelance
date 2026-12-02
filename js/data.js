@@ -25,6 +25,21 @@
   ].map(function (r) { return { id: r[0], name: r[1], rate: r[2], region: r[3] }; });
   var PAY_TYPES = ['bank', 'paypal', 'wise', 'payoneer', 'instapay', 'vodafone', 'stripe', 'upi', 'other'];
   var PAY_NAMES = { bank: 'Bank transfer / IBAN', paypal: 'PayPal', wise: 'Wise', payoneer: 'Payoneer', instapay: 'InstaPay', vodafone: 'Vodafone Cash', stripe: 'Stripe / card link', upi: 'UPI', other: '' };
-  root.NiloData = { LANGS: LANGS, LOCALES: LOCALES, RATES: RATES, SYMBOLS: SYMBOLS, AR_SYMBOLS: AR_SYMBOLS, DECIMALS: DECIMALS, TAX: TAX, PAY_TYPES: PAY_TYPES, PAY_NAMES: PAY_NAMES, CURRENCIES: Object.keys(RATES) };
+  /* Typical payout fees (v3). Presets only: users adjust to their own account and country. fixed is in the transaction currency. */
+  var FEE_PRESETS = [
+    { id: 'none', pct: 0, fixed: 0 },
+    { id: 'paypal', pct: 4.4, fixed: 0.3 },
+    { id: 'payoneer', pct: 2, fixed: 0 },
+    { id: 'wise', pct: 0.6, fixed: 0 },
+    { id: 'stripe', pct: 2.9, fixed: 0.3 },
+    { id: 'bank', pct: 0, fixed: 0 },
+    { id: 'custom', pct: 0, fixed: 0 }
+  ];
+  /* Color themes (v3). dark/light kept for compatibility. */
+  var THEMES = ['dark', 'light', 'sand', 'ocean', 'emerald', 'rose'];
+  var PROFESSIONS = ['designer', 'developer', 'writer', 'translator', 'marketer'];
+  /* Contract governing-law variants (v3). Clause text is generated per language. */
+  var JURISDICTIONS = ['', 'EG', 'SA', 'AE', 'JO', 'MA', 'GB', 'DE', 'FR', 'ES', 'TR', 'US', 'IN', 'PK'];
+  root.NiloData = { LANGS: LANGS, LOCALES: LOCALES, RATES: RATES, SYMBOLS: SYMBOLS, AR_SYMBOLS: AR_SYMBOLS, DECIMALS: DECIMALS, TAX: TAX, PAY_TYPES: PAY_TYPES, PAY_NAMES: PAY_NAMES, CURRENCIES: Object.keys(RATES), FEE_PRESETS: FEE_PRESETS, THEMES: THEMES, PROFESSIONS: PROFESSIONS, JURISDICTIONS: JURISDICTIONS };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.NiloData;
 })(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));
