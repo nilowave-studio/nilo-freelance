@@ -131,6 +131,11 @@
       { name: en ? 'Internet and phone' : 'إنترنت وموبايل', amount: 600 },
       { name: en ? 'Coworking desk' : 'مكتب عمل مشترك', amount: 1500 }
     ];
+    var nm = new Date(nowMs + 5 * 864e5), nm2 = new Date(nowMs + 9 * 864e5);
+    S.recurring = [
+      { id: 'r1', name: en ? 'Software subscription' : 'اشتراك البرامج', amount: 900, currency: 'EGP', category: 'software', every: 'month', next: nm.toISOString().slice(0, 10), active: true },
+      { id: 'r2', name: en ? 'Internet and phone' : 'إنترنت وموبايل', amount: 600, currency: 'EGP', category: 'internet', every: 'month', next: nm2.toISOString().slice(0, 10), active: true }
+    ];
     var y1 = new Date(nowMs - 864e5), y2 = new Date(nowMs - 2 * 864e5);
     function teDay(d, h1, h2, desc) { return { id: C.uid(), projectId: 'p1', desc: desc, start: new Date(d.getFullYear(), d.getMonth(), d.getDate(), h1, 0).getTime(), end: new Date(d.getFullYear(), d.getMonth(), d.getDate(), h2, 0).getTime(), billable: true, billed: false }; }
     S.timeEntries.push(teDay(y1, 10, 13, en ? 'Revisions round' : 'جولة تعديلات'), teDay(y2, 9, 12, en ? 'Client call notes' : 'ملاحظات مكالمة العميل'));

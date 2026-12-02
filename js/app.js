@@ -655,7 +655,7 @@
       '<div class="row"><button class="btn primary" type="submit">' + t('save') + '</button></div></form>';
     h += '<div class="card"><div class="card-h"><h3>' + t('data') + '</h3></div><p class="muted">' + t('dataNote') + '</p><div class="row wrap"><button class="btn ghost" data-act="backup">' + t('backup') + '</button><label class="btn ghost">' + t('restore') + '<input type="file" id="restore-file" accept="application/json,.json" hidden></label><label class="btn ghost">' + t('importClients') + '<input type="file" id="import-clients" accept=".csv,text/csv" hidden></label><label class="btn ghost">' + t('importTx') + '<input type="file" id="import-tx" accept=".csv,text/csv" hidden></label><button class="btn ghost" data-act="sample">' + t('sampleData') + '</button><button class="btn danger" data-act="wipe">' + t('wipe') + '</button></div></div>';
     if (NiloUI.syncCard) h += NiloUI.syncCard();
-    h += '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div><p class="muted">' + t('aboutText') + '</p><p class="muted">' + t('installHint') + '</p><p class="muted">v3.0.0 · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div><p class="muted">' + t('aboutText') + '</p><p class="muted">' + t('installHint') + '</p><p class="muted">v' + (NiloData.VERSION || '4.0.0') + ' · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';
     return shell('settings', h);
   };
 
@@ -879,7 +879,8 @@
       var q = /[?&]sample=(\w\w)/.exec(location.search);
       if (q) { var sm = NiloSample.build(q[1]); if (/theme=light/.test(location.search)) sm.settings.theme = 'light'; S.replace(sm); }
       var made = C.generateRecurring(S.state, C.todayISO());
-      if (made.length) { S.save(); setTimeout(function () { toast(t('recurringMade') + ': ' + nd(made.length)); }, 400); }
+      var madeX = C.generateRecurringExpenses ? C.generateRecurringExpenses(S.state, C.todayISO()) : [];
+      if (made.length || madeX.length) { S.save(); setTimeout(function () { toast(t('recurringMade') + ': ' + nd(made.length + madeX.length)); }, 400); }
       render();
       if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) navigator.serviceWorker.register('sw.js').catch(function () {});
     });

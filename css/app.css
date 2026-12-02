@@ -231,3 +231,8 @@ body.is-print #toast{display:none}
 .paper .kv span{color:#6b7488}.paper .kv b{color:#14213d}
 .paper .chip{background:#f4ecd9;color:#8a6d2e;border-color:#e0d4b8}
 .paper .table-wrap{background:#fff;border-color:#e6e1d3}
+
+/* v4 update banner */
+.upd-banner{position:fixed;top:0;inset-inline:0;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 14px;background:#14213d;color:#f5f1e6;border-bottom:2px solid #C9A24B;box-shadow:0 6px 24px rgba(0,0,0,.35);font-size:14px}
+.upd-banner .btn{flex:none}
+body:has(.upd-banner) #app{padding-top:46px}

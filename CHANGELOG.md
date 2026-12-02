@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.0 - 2026-12-02
+- Send any invoice or quote through WhatsApp: prepared message to the client's saved number, with payment details and the client portal link attached.
+- Client portal link: a self-contained read-only page (invoices, balances, payment details) that carries its own data in the link - no server, nothing uploaded. Works in all 8 languages with RTL.
+- InstaPay on invoices: when no payment link is saved, the invoice QR encodes the InstaPay address itself.
+- Recurring expenses: fixed costs (internet, software, coworking) are recorded automatically on their due dates, weekly/monthly/quarterly/yearly.
+- In-app updates: the app checks for updates on open and every 30 minutes, shows an "Update available" banner with one-tap update, and Settings shows the current version with a manual check button. Data stays on the device through every update.
+
 ## 3.0.0 (unreleased, local build)
 - PIN lock with AES-GCM encrypted backups (PBKDF2, 120k iterations). Your PIN encrypts the backup file; only it can open it.
 - Local notifications for overdue invoices, deadlines this week and follow-ups (fire while the app is open or installed; no server sends them).

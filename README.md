@@ -61,6 +61,13 @@ Everyday work:
 - An annual accountant report (PDF + Excel) and imports from Wave, FreshBooks and Excel
 - Six themes, your logo on documents, a 3-tier pricing sheet in the client's currency, and printable payment receipts
 
+Version 4:
+- Send invoices through **WhatsApp** in one tap, with payment details and the client portal link in the message
+- **Client portal link**: a self-contained read-only page with the client's invoices and your payment details - the link itself carries the data, no server, nothing uploaded
+- **InstaPay QR** on invoices even without a payment link (the QR carries your InstaPay address)
+- **Recurring expenses**: fixed costs recorded automatically on their due dates
+- **In-app updates**: update banner with one-tap update, and a "check for updates" button in Settings - data stays on the device
+
 ## Use it
 
 **Option 1, online link (easiest).** Open <https://nilowave-studio.github.io/nilo-freelance/> and install it: in Chrome or Edge choose *Install app*, on iPhone Safari choose *Share, Add to Home Screen*. After the first load it works with no internet.

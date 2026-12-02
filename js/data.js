@@ -1,5 +1,6 @@
 /* Static data: currencies, default exchange rates, tax presets, languages. No network. */
 (function (root) {
+  var VERSION = '4.0.0';
   'use strict';
   var LANGS = [
     ['ar', 'العربية', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'],
@@ -40,6 +41,6 @@
   var PROFESSIONS = ['designer', 'developer', 'writer', 'translator', 'marketer'];
   /* Contract governing-law variants (v3). Clause text is generated per language. */
   var JURISDICTIONS = ['', 'EG', 'SA', 'AE', 'JO', 'MA', 'GB', 'DE', 'FR', 'ES', 'TR', 'US', 'IN', 'PK'];
-  root.NiloData = { LANGS: LANGS, LOCALES: LOCALES, RATES: RATES, SYMBOLS: SYMBOLS, AR_SYMBOLS: AR_SYMBOLS, DECIMALS: DECIMALS, TAX: TAX, PAY_TYPES: PAY_TYPES, PAY_NAMES: PAY_NAMES, CURRENCIES: Object.keys(RATES), FEE_PRESETS: FEE_PRESETS, THEMES: THEMES, PROFESSIONS: PROFESSIONS, JURISDICTIONS: JURISDICTIONS };
+  root.NiloData = { VERSION: VERSION, LANGS: LANGS, LOCALES: LOCALES, RATES: RATES, SYMBOLS: SYMBOLS, AR_SYMBOLS: AR_SYMBOLS, DECIMALS: DECIMALS, TAX: TAX, PAY_TYPES: PAY_TYPES, PAY_NAMES: PAY_NAMES, CURRENCIES: Object.keys(RATES), FEE_PRESETS: FEE_PRESETS, THEMES: THEMES, PROFESSIONS: PROFESSIONS, JURISDICTIONS: JURISDICTIONS };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.NiloData;
 })(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));
