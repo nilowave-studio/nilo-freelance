@@ -109,4 +109,6 @@ NiloI18n.add('hi', {
   comparisonNote: 'आपकी सहेजी विनिमय दर से परिवर्तित।',
   paymentReceipt: 'भुगतान रसीद', printReceipt: 'रसीद प्रिंट करें', receiptNo: 'रसीद संख्या', receivedFrom: 'प्राप्तकर्ता से', receivedAmount: 'प्राप्त राशि', forInvoiceNo: 'चालान के लिए',
   paymentMethod: 'भुगतान विधि', receiptThanks: 'यह दस्तावेज़ उपरोक्त भुगतान की पुष्टि करता है। धन्यवाद।'
+,
+  agrJurisdiction: 'लागू कानून / क्षेत्राधिकार', agrNoJurisdiction: 'कोई विशिष्ट क्षेत्राधिकार नहीं'
 });

@@ -528,7 +528,11 @@
     return '<input type="hidden" name="kind" value="' + x.kind + '">' +
       '<div class="two">' + f(t('amount'), inp('amount', x.amount, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('currency'), sel('currency', curOpts(), x.currency || s.settings.baseCurrency)) + '</div>' +
       f(t('date'), inp('date', x.date || C.todayISO(), 'date')) +
-      (x.kind === 'income' ? f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) :
+      (x.kind === 'income' ? f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) +
+        f(t('project'), sel('projectId', [['', '—']].concat(s.projects.map(function (p) { return [p.id, p.name]; })), x.projectId)) +
+        f(t('feePreset'), '<select data-feepreset>' + DT.FEE_PRESETS.map(function (p) { return '<option value="' + p.id + '">' + esc(p.id === 'none' ? t('noTax') : p.id) + '</option>'; }).join('') + '</select>') +
+        '<div class="two">' + f(t('feePct'), inp('feePct', x.feePct || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('feeFixed'), inp('feeFixed', x.feeFixed || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
+        '<p class="muted">' + t('feeNote') + (Number(x.feePct) || Number(x.feeFixed) ? ' · ' + t('netAfterFees') + ': ' + money(C.txNet(x), x.currency || s.settings.baseCurrency) : '') + '</p>' :
         f(t('category'), sel('category', CATS.map(function (c) { return [c, catLabel(c)]; }), x.category || 'other')) +
         f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId))) +
       f(t('description'), inp('note', x.note)) +
@@ -541,7 +545,7 @@
       var rec = (existing && existing.receipt) || '';
       if (NiloUI.pendingReceipt) rec = NiloUI.pendingReceipt;
       NiloUI.pendingReceipt = undefined;
-      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', note: d.note, receipt: rec }));
+      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', projectId: d.projectId || '', note: d.note, receipt: rec, feePct: Number(d.feePct) || 0, feeFixed: Number(d.feeFixed) || 0 }));
       render();
     };
   }
@@ -601,7 +605,7 @@
     S_NUM.forEach(function (k) { if (fd.has(k)) s[k] = Number(fd.get(k)) || 0; });
     DT.CURRENCIES.forEach(function (c) { if (fd.has('rate_' + c)) { var v = Number(fd.get('rate_' + c)); if (v > 0) s.rates[c] = v; } });
     s.rates.USD = 1; s.usdRate = s.rates.EGP || s.usdRate;
-    if (fd.has('pm_count')) { var pm = []; for (var i = 0; i < Number(fd.get('pm_count')); i++) if (fd.has('pm_type_' + i)) pm.push({ type: fd.get('pm_type_' + i), value: fd.get('pm_value_' + i) || '' }); s.payMethods = pm; }
+    if (fd.has('pm_count')) { var pm = []; for (var i = 0; i < Number(fd.get('pm_count')); i++) if (fd.has('pm_type_' + i)) pm.push({ type: fd.get('pm_type_' + i), value: fd.get('pm_value_' + i) || '', link: fd.get('pm_link_' + i) || '' }); s.payMethods = pm; }
     S.save();
   }
   function taxOpts(cur) {
@@ -625,7 +629,7 @@
       '<div class="fld"><span>' + t('logo') + '</span><div class="row">' + (s.logo ? '<img class="logo-prev" src="' + esc(s.logo) + '" alt="">' : '') + '<label class="btn ghost small">' + t('chooseLogo') + '<input type="file" id="logo-file" accept="image/*" hidden></label>' + (s.logo ? '<button type="button" class="btn ghost small" data-act="rm-logo">' + t('removeLogo') + '</button>' : '') + '</div></div>' +
       '<div class="card-h"><h3>' + t('paymentDetails') + '</h3></div>' +
       (s.payMethods || []).map(function (m, i) {
-        return '<div class="pm-row"><select name="pm_type_' + i + '">' + DT.PAY_TYPES.map(function (x) { return '<option value="' + x + '"' + (m.type === x ? ' selected' : '') + '>' + esc(x === 'bank' ? t('pm_bank') : x === 'other' ? t('pm_other') : DT.PAY_NAMES[x]) + '</option>'; }).join('') + '</select><input name="pm_value_' + i + '" value="' + esc(m.value) + '" placeholder="' + esc(t('pmDetails')) + '"><button type="button" class="icon-btn" data-act="pm-del" data-i="' + i + '" aria-label="' + esc(t('delete')) + '">' + icon('trash') + '</button></div>';
+        return '<div class="pm-row"><select name="pm_type_' + i + '">' + DT.PAY_TYPES.map(function (x) { return '<option value="' + x + '"' + (m.type === x ? ' selected' : '') + '>' + esc(x === 'bank' ? t('pm_bank') : x === 'other' ? t('pm_other') : DT.PAY_NAMES[x]) + '</option>'; }).join('') + '</select><input name="pm_value_' + i + '" value="' + esc(m.value) + '" placeholder="' + esc(t('pmDetails')) + '"><input name="pm_link_' + i + '" value="' + esc(m.link || '') + '" placeholder="' + esc(t('payLink')) + '"><button type="button" class="icon-btn" data-act="pm-del" data-i="' + i + '" aria-label="' + esc(t('delete')) + '">' + icon('trash') + '</button></div>';
       }).join('') + '<input type="hidden" name="pm_count" value="' + (s.payMethods || []).length + '"><div><button type="button" class="btn ghost small" data-act="pm-add">' + icon('plus') + t('addPayMethod') + '</button></div>' +
       f(t('paymentDetails') + ' (' + t('freeText') + ')', '<textarea name="paymentDetails" rows="2">' + esc(s.paymentDetails) + '</textarea>') +
       '<div class="card-h"><h3>' + t('defaults') + '</h3></div>' +
@@ -650,7 +654,7 @@
       '<div class="row"><button class="btn primary" type="submit">' + t('save') + '</button></div></form>';
     h += '<div class="card"><div class="card-h"><h3>' + t('data') + '</h3></div><p class="muted">' + t('dataNote') + '</p><div class="row wrap"><button class="btn ghost" data-act="backup">' + t('backup') + '</button><label class="btn ghost">' + t('restore') + '<input type="file" id="restore-file" accept="application/json,.json" hidden></label><label class="btn ghost">' + t('importClients') + '<input type="file" id="import-clients" accept=".csv,text/csv" hidden></label><label class="btn ghost">' + t('importTx') + '<input type="file" id="import-tx" accept=".csv,text/csv" hidden></label><button class="btn ghost" data-act="sample">' + t('sampleData') + '</button><button class="btn danger" data-act="wipe">' + t('wipe') + '</button></div></div>';
     if (NiloUI.syncCard) h += NiloUI.syncCard();
-    h += '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div><p class="muted">' + t('aboutText') + '</p><p class="muted">' + t('installHint') + '</p><p class="muted">v2.0.0 · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div><p class="muted">' + t('aboutText') + '</p><p class="muted">' + t('installHint') + '</p><p class="muted">v3.0.0 · MIT · <a href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">github.com/nilowave-studio/nilo-freelance</a></p></div>';
     return shell('settings', h);
   };
 

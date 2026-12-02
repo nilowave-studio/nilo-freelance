@@ -109,4 +109,6 @@ NiloI18n.add('tr', {
   comparisonNote: 'Kayıtlı döviz kurunuzla çevrilmiştir.',
   paymentReceipt: 'Ödeme makbuzu', printReceipt: 'Makbuzu yazdır', receiptNo: 'Makbuz no.', receivedFrom: 'Alındığı kişi', receivedAmount: 'Alınan tutar', forInvoiceNo: 'Fatura için',
   paymentMethod: 'Ödeme yöntemi', receiptThanks: 'Bu belge yukarıdaki ödemeyi onaylar. Teşekkürler.'
+,
+  agrJurisdiction: 'Uygulanacak hukuk / yargı yeri', agrNoJurisdiction: 'Belirli bir yargı yeri yok'
 });

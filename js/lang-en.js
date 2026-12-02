@@ -83,4 +83,6 @@ NiloI18n.add('en', {
   comparisonNote: 'Converted at your saved exchange rate.',
   paymentReceipt: 'Payment receipt', printReceipt: 'Print receipt', receiptNo: 'Receipt no.', receivedFrom: 'Received from', receivedAmount: 'Amount received', forInvoiceNo: 'For invoice',
   paymentMethod: 'Payment method', receiptThanks: 'This confirms the payment above. Thank you.'
+,
+  agrJurisdiction: 'Governing law / jurisdiction', agrNoJurisdiction: 'No specific jurisdiction'
 });

@@ -109,4 +109,6 @@ NiloI18n.add('ur', {
   comparisonNote: 'آپ کی محفوظ شرح سے تبدیل شدہ۔',
   paymentReceipt: 'ادائیگی کی رسید', printReceipt: 'رسید پرنٹ کریں', receiptNo: 'رسید نمبر', receivedFrom: 'موصول ہوا', receivedAmount: 'موصولہ رقم', forInvoiceNo: 'انوائس کے لیے',
   paymentMethod: 'ادائیگی کا طریقہ', receiptThanks: 'یہ دستاویز مذکورہ ادائیگی کی تصدیق کرتی ہے۔ شکریہ۔'
+,
+  agrJurisdiction: 'لاگو قانون / دائرہ اختیار', agrNoJurisdiction: 'کوئی مخصوص دائرہ اختیار نہیں'
 });

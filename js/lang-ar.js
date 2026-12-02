@@ -83,4 +83,6 @@ NiloI18n.add('ar', {
   comparisonNote: 'محسوب بسعر الصرف الذي حفظته.',
   paymentReceipt: 'إيصال استلام', printReceipt: 'طباعة الإيصال', receiptNo: 'رقم الإيصال', receivedFrom: 'استلمنا من', receivedAmount: 'المبلغ المستلم', forInvoiceNo: 'عن الفاتورة',
   paymentMethod: 'طريقة الدفع', receiptThanks: 'يشهد هذا بتأكيد الدفعة أعلاه. شكراً لكم.'
+,
+  agrJurisdiction: 'القانون الواجب التطبيق / الاختصاص القضائي', agrNoJurisdiction: 'بدون اختصاص قضائي محدد'
 });

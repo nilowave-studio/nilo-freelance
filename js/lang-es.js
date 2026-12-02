@@ -109,4 +109,6 @@ NiloI18n.add('es', {
   comparisonNote: 'Convertido a tu tipo de cambio guardado.',
   paymentReceipt: 'Recibo de pago', printReceipt: 'Imprimir recibo', receiptNo: 'Recibo n.º', receivedFrom: 'Recibido de', receivedAmount: 'Importe recibido', forInvoiceNo: 'Por la factura',
   paymentMethod: 'Método de pago', receiptThanks: 'Este documento confirma el pago indicado. Gracias.'
+,
+  agrJurisdiction: 'Ley aplicable / jurisdicción', agrNoJurisdiction: 'Sin jurisdicción específica'
 });

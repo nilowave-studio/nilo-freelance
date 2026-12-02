@@ -95,7 +95,7 @@
   };
 
   /* ---------- Agreements ---------- */
-  var KINDS = ['proposal', 'service', 'nda', 'change'];
+  var KINDS = ['proposal', 'service', 'nda', 'change', 'ip', 'milestone', 'cancel'];
   views.agreements = function () {
     var s = st(), list = (s.agreements || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
     var h = '<div class="page-h"><h1>' + t('agreements') + '</h1><button class="btn primary" data-act="new-agr">' + icon('plus') + t('newAgreement') + '</button></div><p class="muted">' + t('agrNote') + '</p>';
@@ -111,11 +111,16 @@
     U.modal(t('newAgreement'),
       f(t('agrType'), sel('kind', KINDS.map(function (k) { return [k, t('agr_' + k)]; }), 'proposal')) + f(t('client'), sel('clientId', clientOpts(), '')) + f(t('project'), sel('projectId', projOpts(true), '')) +
       '<div class="two">' + f(t('amount'), inp('amount', '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('currency'), sel('currency', U.curOpts(), s.settings.baseCurrency)) + '</div>' +
-      f(t('docLanguage'), '<select name="lang">' + U.langOpts(s.settings.docLang) + '</select>') + '<p class="muted">' + t('agrLangNote') + '</p>',
+      f(t('docLanguage'), '<select name="lang">' + U.langOpts(s.settings.docLang) + '</select>') +
+      f(t('agrJurisdiction'), '<select name="country">' + DT.JURISDICTIONS.map(function (code) {
+        var nm = ''; if (code && typeof Intl !== 'undefined' && Intl.DisplayNames) { try { nm = new Intl.DisplayNames([DT.LOCALES[L()] || 'en'], { type: 'region' }).of(code); } catch (e) {} }
+        return '<option value="' + code + '">' + esc(nm || t('agrNoJurisdiction')) + '</option>';
+      }).join('') + '</select>') + '<p class="muted">' + t('agrLangNote') + '</p>',
       function (v) {
         var tpl = NiloTemplates.get(v.kind, v.lang), c = S.find('clients', v.clientId) || {}, p = S.find('projects', v.projectId), l2 = v.lang === 'ar' ? 'ar' : 'en';
         var amt = Number(v.amount) > 0 ? C.formatMoney(Number(v.amount), v.currency, l2, s.settings.digits) : '';
-        var body = C.fillTemplate(tpl[1], { freelancer: s.settings.businessName, client: c.name, project: p ? p.name : '', amount: amt, date: fmtDate(today(), l2), days: s.settings.defaultDueDays });
+        var ctry = ''; if (v.country && typeof Intl !== 'undefined' && Intl.DisplayNames) { try { ctry = new Intl.DisplayNames([DT.LOCALES[v.lang] || 'en'], { type: 'region' }).of(v.country); } catch (e) {} }
+        var body = C.fillTemplate(tpl[1], { freelancer: s.settings.businessName, client: c.name, project: p ? p.name : '', amount: amt, date: fmtDate(today(), l2), days: s.settings.defaultDueDays, lawClause: NiloTemplates.lawClause(v.lang, ctry) });
         var a = S.upsert('agreements', { id: '', kind: v.kind, title: tpl[0] + (c.name ? ' · ' + c.name : ''), clientId: v.clientId, projectId: v.projectId, lang: v.lang, body: body, date: today(), status: 'draft', sigMine: '', sigClient: '', signedMine: '', signedClient: '' });
         location.hash = '#/agreement/' + a.id;
       });

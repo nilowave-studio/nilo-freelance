@@ -109,4 +109,6 @@ NiloI18n.add('fr', {
   comparisonNote: 'Converti au taux de change enregistré.',
   paymentReceipt: 'Reçu de paiement', printReceipt: 'Imprimer le reçu', receiptNo: 'Reçu n°', receivedFrom: 'Reçu de', receivedAmount: 'Montant reçu', forInvoiceNo: 'Pour la facture',
   paymentMethod: 'Mode de paiement', receiptThanks: 'Ce document confirme le paiement ci-dessus. Merci.'
+,
+  agrJurisdiction: 'Droit applicable / juridiction', agrNoJurisdiction: 'Aucune juridiction spécifique'
 });

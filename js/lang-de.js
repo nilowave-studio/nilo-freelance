@@ -109,4 +109,6 @@ NiloI18n.add('de', {
   comparisonNote: 'Umgerechnet zu Ihrem gespeicherten Wechselkurs.',
   paymentReceipt: 'Zahlungsbeleg', printReceipt: 'Beleg drucken', receiptNo: 'Beleg-Nr.', receivedFrom: 'Erhalten von', receivedAmount: 'Erhaltener Betrag', forInvoiceNo: 'Für Rechnung',
   paymentMethod: 'Zahlungsart', receiptThanks: 'Dies bestätigt die obige Zahlung. Vielen Dank.'
+,
+  agrJurisdiction: 'Anwendbares Recht / Gerichtsstand', agrNoJurisdiction: 'Kein bestimmter Gerichtsstand'
 });
