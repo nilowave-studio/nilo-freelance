@@ -14,7 +14,7 @@
   /* Wrap Latin/number runs in an LTR isolate so phones, emails and IBANs keep their order inside Arabic text. */
   function bi(s) {
     s = String(s == null ? '' : s);
-    var re = /[A-Za-z0-9+@._\-\/]+(?: [A-Za-z0-9+@._\-\/]+)*/g, out = '', last = 0, m;
+    var re = /[A-Za-z0-9+@._\-\/&'#%]+(?:[ ,;:]+[A-Za-z0-9+@._\-\/&'#%]+)*/g, out = '', last = 0, m;
     while ((m = re.exec(s))) { out += esc(s.slice(last, m.index)) + '<bdi dir="ltr">' + esc(m[0]) + '</bdi>'; last = m.index + m[0].length; }
     return out + esc(s.slice(last));
   }
@@ -418,7 +418,7 @@
     var set = st().settings, T = function (k) { return I.t(k, lang); }, out = '';
     (set.payMethods || []).forEach(function (m) {
       if (!(m.value || '').trim()) return;
-      out += '<div><b>' + esc(m.type === 'bank' ? T('pm_bank') : (DT.PAY_NAMES[m.type] || T('pm_other'))) + ':</b> ' + bi(m.value) + '</div>';
+      out += '<div><b>' + (m.type === 'bank' ? esc(T('pm_bank')) : (DT.PAY_NAMES[m.type] ? '<bdi dir="ltr">' + esc(DT.PAY_NAMES[m.type]) + '</bdi>' : esc(T('pm_other')))) + ':</b> ' + bi(m.value) + '</div>';
     });
     if ((set.paymentDetails || '').trim()) out += '<div>' + (isRtl(lang) ? bi : esc)(set.paymentDetails).replace(/\n/g, '<br>') + '</div>';
     return out;
