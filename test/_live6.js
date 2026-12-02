@@ -66,6 +66,9 @@ const click = (p, sel) => p.evaluate(s => { const el = document.querySelector(s)
   await pi.setUserAgent('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1');
   await pi.reload({ waitUntil: 'networkidle0' }); await wait(600);
   await pi.evaluate(() => { localStorage.clear(); NiloInstall.show(); });
+  await click(pi, '[data-act="install-now"]'); await wait(400);
+  // headless Chrome fires beforeinstallprompt even on an iPhone UA: first click consumes the native prompt
+  await pi.evaluate(() => NiloInstall.show());
   await click(pi, '[data-act="install-now"]'); await wait(300);
   const gm = await pi.evaluate(() => {
     const m = document.querySelector('.modal');
