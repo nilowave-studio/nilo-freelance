@@ -86,6 +86,7 @@
     },
     flush: function () {
       var snapshot = JSON.parse(JSON.stringify(this.state));
+      if (this.afterFlush) { try { this.afterFlush(); } catch (e) {} }
       return idbPut(snapshot).catch(function () {
         try { root.localStorage.setItem(LS_KEY, JSON.stringify(snapshot)); } catch (e) {}
       });

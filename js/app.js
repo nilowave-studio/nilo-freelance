@@ -519,7 +519,7 @@
     if (!list.length) h += emptyBox(t('noTx'));
     else h += '<div class="table-wrap"><table class="tbl"><thead><tr><th>' + t('date') + '</th><th class="hide-m">' + t('description') + '</th><th>' + t('category') + '</th><th class="num">' + t('amount') + '</th></tr></thead><tbody>' +
       list.map(function (x) {
-        return '<tr class="click" data-act="edit-tx" data-id="' + x.id + '"><td>' + fmtDate(x.date) + '</td><td class="hide-m">' + esc(x.note || '') + '</td><td>' + (x.kind === 'income' ? esc(x.clientId ? clientName(x.clientId) : t('income')) : esc(catLabel(x.category || 'other'))) + '</td><td class="num"><b class="' + x.kind + '">' + (x.kind === 'income' ? '+' : '−') + money(x.amount, x.currency) + '</b></td></tr>';
+        return '<tr class="click" data-act="edit-tx" data-id="' + x.id + '"><td>' + fmtDate(x.date) + '</td><td class="hide-m">' + esc(x.note || '') + '</td><td>' + (x.kind === 'income' ? esc(x.clientId ? clientName(x.clientId) : t('income')) : esc(catLabel(x.category || 'other'))) + '</td><td class="num"><b class="' + x.kind + '">' + (x.kind === 'income' ? '+' : '−') + money(x.amount, x.currency) + '</b>' + (x.receipt ? ' <button class="btn sm ghost" data-act="view-receipt" data-id="' + x.id + '">📎</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     return shell('money', h);
   };
@@ -529,14 +529,19 @@
       '<div class="two">' + f(t('amount'), inp('amount', x.amount, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('currency'), sel('currency', curOpts(), x.currency || s.settings.baseCurrency)) + '</div>' +
       f(t('date'), inp('date', x.date || C.todayISO(), 'date')) +
       (x.kind === 'income' ? f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) :
-        f(t('category'), sel('category', CATS.map(function (c) { return [c, catLabel(c)]; }), x.category || 'other'))) +
-      f(t('description'), inp('note', x.note));
+        f(t('category'), sel('category', CATS.map(function (c) { return [c, catLabel(c)]; }), x.category || 'other')) +
+        f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId))) +
+      f(t('description'), inp('note', x.note)) +
+      (x.kind === 'income' ? '' : f(t('receipt'), '<input type="file" id="receipt-file" accept="image/*">' + (x.receipt ? '<small class="muted">✓</small>' : '')));
   }
   function saveTx(existing) {
     return function (d) {
       var amt = Number(d.amount);
       if (!(amt > 0)) return t('amountRequired');
-      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', note: d.note }));
+      var rec = (existing && existing.receipt) || '';
+      if (NiloUI.pendingReceipt) rec = NiloUI.pendingReceipt;
+      NiloUI.pendingReceipt = undefined;
+      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', note: d.note, receipt: rec }));
       render();
     };
   }
@@ -679,6 +684,7 @@
   /* ---------- Events ---------- */
   document.addEventListener('input', function (e) {
     var el = e.target;
+    if (NiloUI.onInput) NiloUI.onInput(el);
     if (draftDoc && el.dataset) {
       if (el.dataset.i !== undefined) { draftDoc.items[Number(el.dataset.i)][el.dataset.k] = el.value; refreshDocTotals(); }
       else if (el.dataset.d && el.dataset.rerender === undefined && el.tagName !== 'SELECT') { draftDoc[el.dataset.d] = el.value; if (['discountValue', 'taxRate'].indexOf(el.dataset.d) >= 0) refreshDocTotals(); }
