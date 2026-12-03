@@ -20,7 +20,7 @@
     return {
       version: 4, settings: defaultSettings(),
       clients: [], projects: [], documents: [], timeEntries: [], transactions: [],
-      tasks: [], leads: [], agreements: [], testimonials: [], portfolio: [], recurring: [], proposals: []
+      tasks: [], leads: [], agreements: [], testimonials: [], portfolio: [], recurring: [], proposals: [], briefs: []
     };
   }
   /* Bring an older backup (v1.x / v2.x) up to the current shape without losing anything. */
@@ -29,7 +29,7 @@
     var hadRates = old.rates && typeof old.rates === 'object';
     v.settings = Object.assign(base, old);
     if (!hadRates) { v.settings.rates = Object.assign({}, root.NiloData.RATES); if (Number(old.usdRate) > 0) v.settings.rates.EGP = Number(old.usdRate); }
-    ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio', 'recurring', 'proposals'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
+    ['tasks', 'leads', 'agreements', 'testimonials', 'portfolio', 'recurring', 'proposals', 'briefs'].forEach(function (k) { if (!Array.isArray(v[k])) v[k] = []; });
     if (!Array.isArray(v.settings.budgetItems)) v.settings.budgetItems = [];
     if (!v.settings.profile2 || typeof v.settings.profile2 !== 'object') v.settings.profile2 = { enabled: false, businessName: '', logo: '', email: '', phone: '', address: '', website: '', taxId: '', paymentDetails: '' };
     v.documents.forEach(function (d) { if (!d.payments) d.payments = []; });

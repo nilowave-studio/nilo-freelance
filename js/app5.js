@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.0.0', date: '2026-12-03',
+      en: ['Proposal links now let the client accept with their name and a drawn signature, then send the acceptance back on WhatsApp or email', 'Client intake: build a quick brief form and send it as a self-contained link - the answers come back ready to paste', 'Client reviews: ask for a review after delivery, record stars and words, and push the best ones to your portfolio', 'Communication log per client: calls, emails, meetings and notes in one timeline'],
+      ar: ['رابط العرض أصبح يتيح للعميل القبول باسمه وتوقيعه ثم يرسل القبول واتساب أو بريدًا', 'استقبال العملاء: أنشئ استمارة بريف سريعة وأرسلها برابط مكتفٍ ذاتيًا - والإجابات ترجع جاهزة', 'تقييمات العملاء: اطلب تقييمًا بعد التسليم وسجّل النجوم والكلمات وأضف أفضلها للبورتفوليو', 'سجل تواصل لكل عميل: مكالمات ورسائل واجتماعات وملاحظات في خط زمني واحد'] },
     { v: '8.0.3', date: '2026-12-03',
       en: ['Fix: the Update now button only appears when an update is actually waiting'],
       ar: ['إصلاح: زر "حدّث الآن" يظهر فقط عند توفر تحديث فعلًا'] },

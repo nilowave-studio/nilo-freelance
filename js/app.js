@@ -72,7 +72,7 @@
   /* ---------- Layout ---------- */
   var NAV = [
     ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['proposals', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
-    ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'],
+    ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
@@ -81,7 +81,7 @@
     ['', ['home', 'dashboard']],
     ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'tasks', 'calendar']],
     ['grpMoney', ['money', 'reports']],
-    ['clients', ['clients', 'projects', 'leads']],
+    ['clients', ['clients', 'projects', 'leads', 'briefs']],
     ['more', ['tools', 'portfolio']],
     ['', ['settings', 'about']]
   ];
