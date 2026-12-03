@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.8.1', date: '2026-12-03',
+      en: ['New home emblem: an animated gold briefcase with a rising coin replaces the sun'],
+      ar: ['شعار جديد في الرئيسية: حقيبة عمل ذهبية متحركة مع عملة صاعدة بدل الشمس'] },
     { v: '9.8.0', date: '2026-12-03',
       en: ['Nilo Cars added to the Nilo apps links in the sidebar'],
       ar: ['إضافة Nilo Cars إلى روابط تطبيقات نيلو في القائمة الجانبية'] },

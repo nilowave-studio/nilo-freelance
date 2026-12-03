@@ -1,3 +1,24 @@
+/* Nilowave app emblem: animated gold line symbol (SMIL, no filters). kind: book | brief | house | car */
+function niloEmblem(kind) {
+  var mo = true; try { mo = !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var an = function (x) { return mo ? x : ''; };
+  var S = 'stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  var F = 'fill="rgba(201,162,75,.16)"';
+  var g = {
+    book: '<path d="M60 40C48 31 32 31 21 35V86C32 82 48 82 60 90C72 82 88 82 99 86V35C88 31 72 31 60 40Z" ' + S + ' ' + F + '/><path d="M60 40V90" ' + S + '/>' +
+      '<path d="M32 48C38 47 44 47 50 49M32 59C38 58 44 58 50 60M32 70C38 69 44 69 50 71" ' + S + ' stroke-width="2.4" opacity=".7"/>' +
+      '<path d="M70 49C76 47 82 47 88 48M70 60C76 58 82 58 88 59" ' + S + ' stroke-width="2.4" opacity=".7"/>' +
+      '<path d="M60 40C66 30 78 24 92 24" ' + S + ' stroke-width="2.4" stroke-dasharray="3 6">' + an('<animate attributeName="stroke-dashoffset" values="0;-18" dur="1.6s" repeatCount="indefinite"/>') + '</path>' +
+      '<circle cx="94" cy="22" r="3.2" fill="#fff2c4">' + an('<animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/>') + '</circle>',
+    brief: '<rect x="26" y="46" width="68" height="42" rx="9" ' + S + ' ' + F + '/><path d="M47 46V40a6 6 0 016-6h14a6 6 0 016 6v6M26 64h68M55 64v6h10v-6" ' + S + '/>' +
+      '<g>' + an('<animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="2s" repeatCount="indefinite"/>') + '<circle cx="60" cy="24" r="8.5" fill="rgba(201,162,75,.3)" stroke="#e8d5a3" stroke-width="2.6"/><path d="M60 20v8M57 22.5h5a1.6 1.6 0 010 3h-4" stroke="#fff2c4" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>',
+    house: '<path d="M24 62L60 30L96 62" ' + S + '/><path d="M32 56V90H88V56" ' + S + ' ' + F + '/><path d="M52 90V70h16v20" ' + S + '/>' +
+      '<path d="M20 100H100" ' + S + ' stroke-width="2.6"/><path d="M28 100v-5M40 100v-3M52 100v-5M64 100v-3M76 100v-5M88 100v-3M100 100v-5" stroke="#C9A24B" stroke-width="2" stroke-linecap="round" opacity=".7">' + an('<animateTransform attributeName="transform" type="translate" values="0 0;-12 0" dur="1.8s" repeatCount="indefinite"/>') + '</path>',
+    car: '<path d="M16 76C13 76 12 73 12.5 70L15 63C16 61 19 60 22 59L50 56C56 50 64 47 74 47H86C94 47 101 51 106 55L112 56C115 57 117 61 117 66V70C117 73 115 76 112 76" ' + S + ' ' + F + '/><circle cx="36" cy="76" r="8" fill="#0B1220" ' + S + '/><circle cx="96" cy="76" r="8" fill="#0B1220" ' + S + '/>'
+  };
+  var ring = '<circle cx="60" cy="60" r="55" stroke="#C9A24B" stroke-width="1.6" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".6">' + an('<animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="40s" repeatCount="indefinite"/>') + '</circle>';
+  return '<div class="nh-emb" aria-hidden="true"><div class="nh-embglow"></div><svg viewBox="0 0 120 120" fill="none">' + ring + '<g>' + an('<animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="3.4s" repeatCount="indefinite"/>') + (g[kind] || g.book) + '</g></svg></div>';
+}
 /* Nilo Freelance v7: home/landing screen styled after the Nilowave website homepage
    (gold sun with rotating rays, "From the land of the Nile to the world", Nile waves),
    consistent with the Nilo Finishes v1.2 home screen, in all 8 languages with RTL.
@@ -151,7 +172,7 @@
 
   views.home = function () {
     var h = '<section class="nh-hero">' +
-      '<div class="nh-sun-wrap"><div class="nh-rays"></div><div class="nh-sun"></div></div>' +
+      '' + niloEmblem('brief') + '' +
       '<p class="nh-kicker">' + esc(t('homeKicker')) + '</p>' +
       '<h1 class="nh-title">' + esc(t('homeTitleA')) + '<br><span class="nh-w">' + esc(t('homeTitleB')) + '</span></h1>' +
       '<p class="nh-tag">' + esc(t('homeTag')) + '</p>' +

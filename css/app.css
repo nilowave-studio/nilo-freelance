@@ -426,3 +426,10 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 /* v9.4.0: cross-app switcher link */
 .app-switch{display:block;margin-bottom:6px;color:var(--acc,#C9A24B);font-weight:600;text-decoration:none}
 .app-switch:hover{text-decoration:underline}
+
+/* animated app emblem (replaces the sun) */
+.nh-emb{position:relative;width:124px;height:124px;margin:0 auto 18px}
+.nh-emb svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);animation:embG 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes embG{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.nh-embglow{animation:none}}
