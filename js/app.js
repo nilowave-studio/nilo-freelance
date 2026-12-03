@@ -114,7 +114,10 @@
       return '<a class="tab' + (k === 'home' ? ' tab-home' : '') + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
-      '<div class="side-foot"><a class="app-switch" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + esc(t('switchToFinishes')) + '</a><a class="app-switch" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + esc(t('switchToCourses')) + '</a>' + esc(t('tagline')) + '</div></aside>' +
+      '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
       '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
       '<button type="button" class="iconbtn" data-act="v5-menu" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button></header>' +
@@ -125,7 +128,10 @@
       '<button type="button" class="iconbtn" data-act="v5-menu-close" aria-label="' + esc(t('close')) + '">×</button></div>' +
       '<a class="dsearch" href="#/search">' + icon('search') + '<span>' + esc(t('searchAll')) + '</span></a>' +
       '<nav>' + navGrouped(route, 'd-item') + '</nav>' +
-      '<div class="side-foot"><a class="app-switch" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + esc(t('switchToFinishes')) + '</a><a class="app-switch" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + esc(t('switchToCourses')) + '</a>' + esc(t('tagline')) + '</div></aside></div></div>';
+      '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside></div></div>';
   }
 
   /* ---------- Modal ---------- */

@@ -100,7 +100,7 @@ html[data-theme=dark]{background:#0b1220}
 /* drawer + sidebar */
 [data-theme=dark] .drawer{background:linear-gradient(180deg,#101a30,#0b1220);border-inline-start:1px solid var(--line-v)}
 [data-theme=dark] .side{background:linear-gradient(180deg,#101a30,#0b1220);border-inline-end:1px solid var(--line-v)}
-[data-theme=dark] .side-foot{color:var(--gold-soft-v);font-style:italic}
+[data-theme=dark] .sf-tag{color:var(--gold-soft-v)}
 [data-theme=dark] .nav-grp{color:var(--gold-v);letter-spacing:.16em;font-size:11px}
 [data-theme=dark] .d-item.active,[data-theme=dark] .nav-item.active{background:rgba(201,162,75,.14);color:var(--papyrus-v);border-radius:12px}
 [data-theme=dark] .nav-item:hover,[data-theme=dark] .d-item:hover{color:var(--papyrus-v)}
