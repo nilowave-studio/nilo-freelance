@@ -42,6 +42,7 @@
   }
   function icon(name) {
     var p = {
+      car: '<path d="M3.5 16.5v-3.2c0-.8.3-1.5.8-2.1L6.3 8c.5-1 1.4-1.6 2.5-1.6h6.4c1.1 0 2 .6 2.5 1.6l2 3.2c.5.6.8 1.3.8 2.1v3.2"/><path d="M3.5 16.5h17v2h-3v-1.2H6.5v1.2h-3z"/><path d="M7 11h10"/>',
       home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
       users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.4 3.5 5.2"/>',
       folder: '<path d="M3 6a1 1 0 0 1 1-1h5l2 2.5h8a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
@@ -117,6 +118,7 @@
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
       '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
@@ -131,6 +133,7 @@
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside></div></div>';
   }
 
