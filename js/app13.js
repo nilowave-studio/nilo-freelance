@@ -10,6 +10,7 @@
 
   I.add('en', {
     switchToFinishes: 'Switch to Nilo Finishes',
+    switchToCourses: 'Free courses (Nilo Courses)',
     msg_delay: 'Delivery delay notice', msg_scope: 'Out-of-scope change', msg_review: 'Review request', msg_welcome: 'New-client welcome', msg_dormant: 'Dormant-client follow-up',
     dormant: 'Dormant clients', dormantNote: 'Clients with no new document or payment for longer than your threshold. A friendly follow-up often restarts the relationship.',
     dormantDays: 'Dormant after (days)', noDormant: 'No dormant clients - every client is active within your threshold.', lastActive: 'Last activity', never: 'Never', daysAgo: 'days ago', followUp: 'Follow up',
@@ -20,6 +21,7 @@
   });
   I.add('ar', {
     switchToFinishes: 'انتقل إلى Nilo Finishes',
+    switchToCourses: 'دورات مجانية (Nilo Courses)',
     msg_delay: 'إخطار تأخير التسليم', msg_scope: 'تعديل خارج النطاق', msg_review: 'طلب تقييم', msg_welcome: 'ترحيب بعميل جديد', msg_dormant: 'متابعة عميل سابق',
     dormant: 'العملاء الخاملون', dormantNote: 'عملاء لم يصدر لهم مستند أو دفعة منذ مدة أطول من الحد الذي تضبطه. متابعة ودية كثيرًا ما تعيد العلاقة.',
     dormantDays: 'خامل بعد (يوم)', noDormant: 'لا عملاء خاملون - كل عملائك نشطون ضمن حدك.', lastActive: 'آخر نشاط', never: 'لا يوجد', daysAgo: 'يوم مضت', followUp: 'تابِع',

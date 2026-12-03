@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.5.2', date: '2026-12-03',
+      en: ['Home-screen name now reads Nilo Freelance', 'Menu link to the new free Nilo Courses app'],
+      ar: ['اسم التطبيق على الشاشة الرئيسية أصبح Nilo Freelance', 'رابط في القائمة إلى تطبيق الدورات المجانية Nilo Courses'] },
     { v: '9.5.0', date: '2026-12-03',
       en: ['Deadlines: tasks, projects, invoices and lead follow-ups in one list grouped by urgency', 'Lead sources: leads, wins, win rate and won value per source', 'Price-raise plan: set a percentage and date, see new rates per project and send each client a notice', 'Work samples library with tags and a ready message to send', 'Lessons learned log for after each project', 'Vacation mode with home banner and a ready auto-reply'],
       ar: ['المواعيد النهائية: المهام والمشاريع والفواتير ومتابعات العملاء المحتملين في قائمة واحدة مرتبة حسب الاستعجال', 'مصادر العملاء: المحتملون والفوز ونسبته وقيمة المكسوب لكل مصدر', 'خطة رفع الأسعار: حدد نسبة وتاريخًا، وشاهد الأسعار الجديدة لكل مشروع وأرسل لكل عميل إشعارًا', 'مكتبة نماذج الأعمال بوسوم ورسالة جاهزة للإرسال', 'سجل الدروس المستفادة بعد كل مشروع', 'وضع الإجازة بشريط في الرئيسية ورد تلقائي جاهز'] },
