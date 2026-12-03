@@ -69,14 +69,14 @@
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
   function niloMini(kind, size) {
-  var S = 'fill="none" stroke="#C9A24B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"', F = ' fill="rgba(201,162,75,.2)"';
+  var S = 'stroke="#C9A24B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"', F = ' fill="rgba(201,162,75,.2)"', N = ' fill="none"';
   var g = {
-    book: '<path d="M32 14C26 9 17 9 10 11V38C17 36 26 36 32 41C38 36 47 36 54 38V11C47 9 38 9 32 14Z" ' + S + F + '/><path d="M32 14V41" ' + S + '/>',
-    brief: '<rect x="11" y="18" width="42" height="26" rx="5" ' + S + F + '/><path d="M24 18v-3a4 4 0 014-4h8a4 4 0 014 4v3M11 30h42" ' + S + '/>',
-    house: '<path d="M8 28L32 9L56 28" ' + S + '/><path d="M15 25V44H49V25" ' + S + F + '/><path d="M27 44V33h10v11" ' + S + '/>',
-    car: '<path d="M4 38C3 38 2.5 36 3 34L5 30C6 28 8 28 10 27L24 25C28 21 33 19 38 19H44C49 19 53 22 57 25L60 26C62 27 62 30 62 33V36C62 37 61 38 60 38" ' + S + F + '/><circle cx="17" cy="38" r="5" fill="#0B1220" ' + S + '/><circle cx="49" cy="38" r="5" fill="#0B1220" ' + S + '/>'
+    book: '<path d="M32 14C26 9 17 9 10 11V38C17 36 26 36 32 41C38 36 47 36 54 38V11C47 9 38 9 32 14Z" ' + S + F + '/><path d="M32 14V41" ' + S + N + '/>',
+    brief: '<rect x="11" y="18" width="42" height="26" rx="5" ' + S + F + '/><path d="M24 18v-3a4 4 0 014-4h8a4 4 0 014 4v3M11 30h42" ' + S + N + '/>',
+    house: '<path d="M8 28L32 9L56 28" ' + S + N + '/><path d="M15 25V44H49V25" ' + S + F + '/><path d="M27 44V33h10v11" ' + S + N + '/>',
+    car: '<path d="M4 38C3 38 2.5 36 3 34L5 30C6 28 8 28 10 27L24 25C28 21 33 19 38 19H44C49 19 53 22 57 25L60 26C62 27 62 30 62 33V36C62 37 61 38 60 38" ' + S + F + '/><circle cx="17" cy="38" r="5" fill="#0B1220" ' + S + N + '/><circle cx="49" cy="38" r="5" fill="#0B1220" ' + S + N + '/>'
   };
-  return '<svg class="mini-logo" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true">' + g[kind] + '<path d="M5 54c6-5 12-5 18 0s12 5 18 0 12-5 18 0" ' + S + ' opacity=".9"/></svg>';
+  return '<svg class="mini-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" style="width:' + size + 'px;height:' + size + 'px;min-width:' + size + 'px;display:block" aria-hidden="true">' + g[kind] + '<path d="M5 54c6-5 12-5 18 0s12 5 18 0 12-5 18 0" ' + S + N + ' opacity=".9"/></svg>';
 }
 var LOGO = niloMini('brief', 30);
 

@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.8.4', date: '2026-12-03',
+      en: ['Header logo rebuilt with explicit size so it always shows'],
+      ar: ['إعادة بناء شعار الشريط العلوي بحجم صريح ليظهر دائمًا'] },
     { v: '9.8.3', date: '2026-12-03',
       en: ['Fix for logos and emblems disappearing: removed opacity and blur effects'],
       ar: ['إصلاح اختفاء الشعارات: إزالة حركات الشفافية والضبابية'] },
