@@ -1,7 +1,7 @@
 /* Nilowave app emblem: animated gold line symbol (SMIL, no filters). kind: book | brief | house | car */
 function niloEmblem(kind) {
   var mo = true; try { mo = !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var an = function (x) { return mo ? x : ''; };
+  var an = function (x) { return ''; };
   var S = 'stroke="#C9A24B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
   var F = 'fill="rgba(201,162,75,.16)"';
   var g = {

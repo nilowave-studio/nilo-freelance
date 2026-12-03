@@ -354,7 +354,7 @@ body:has(.upd-banner) #app{padding-top:46px}
 /* ---------- v7 route transitions + home motion (screen only) ---------- */
 @media screen{
 .route-in{animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both}
-@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{transform:translateY(14px)}to{transform:none}}
 .nh-rays{animation:raysSpin 44s linear infinite}
 @keyframes raysSpin{to{transform:rotate(360deg)}}
 .nh-sun{animation:sunBreath 5.5s ease-in-out infinite alternate}
@@ -369,7 +369,7 @@ body:has(.upd-banner) #app{padding-top:46px}
 .nh-hero>.nh-tag{animation-delay:.24s}
 .nh-hero>.nh-actions{animation-delay:.32s}
 .nh-hero>.nh-search{animation-delay:.4s}
-@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{transform:translateY(18px)}to{transform:none}}
 .nh-stats>div{animation:cardIn .55s ease both}
 .nh-stats>div:nth-child(2){animation-delay:.1s}
 .nh-stats>div:nth-child(3){animation-delay:.2s}
@@ -379,7 +379,7 @@ body:has(.upd-banner) #app{padding-top:46px}
 .cards>.nh-card:nth-child(4){animation-delay:.18s}
 .cards>.nh-card:nth-child(5){animation-delay:.24s}
 .cards>.nh-card:nth-child(6){animation-delay:.3s}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{transform:translateY(14px) scale(.985)}to{transform:none}}
 }
 @media screen and (prefers-reduced-motion: reduce){
 .route-in,.nh-rays,.nh-sun,.nb-l,.nh-hero>*,.nh-stats>div,.cards>.nh-card{animation:none !important}
@@ -428,8 +428,10 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .app-switch:hover{text-decoration:underline}
 
 /* animated app emblem (replaces the sun) */
-.nh-emb{position:relative;width:124px;height:124px;margin:0 auto 18px}
+.nh-emb{animation:embF 4s ease-in-out infinite;position:relative;opacity:1;visibility:visible;width:124px;height:124px;margin:0 auto 18px}
 .nh-emb svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
-.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);animation:embG 3.6s ease-in-out infinite alternate;pointer-events:none}
-@keyframes embG{from{opacity:.55}to{opacity:1}}
-@media (prefers-reduced-motion: reduce){.nh-embglow{animation:none}}
+.nh-embglow{position:absolute;inset:-14px;background:radial-gradient(closest-side,rgba(201,162,75,.42),rgba(201,162,75,.1) 62%,transparent 80%);opacity:1;pointer-events:none}
+@keyframes embF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion: reduce){.nh-emb{animation:none}}
+
+.nh-emb svg,.mini-logo,.brand svg,.brand-m svg{opacity:1 !important;visibility:visible !important;display:block;flex:none}

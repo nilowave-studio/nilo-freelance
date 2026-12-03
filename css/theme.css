@@ -94,7 +94,7 @@ html[data-theme=dark]{background:#0b1220}
 [data-theme=dark] a{color:var(--papyrus-v)}
 [data-theme=dark] .chip{border:1px solid var(--line-v);color:var(--papyrus-v)}
 /* tab bar + nav states */
-[data-theme=dark] .tabbar{background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line-v)}
+[data-theme=dark] .tabbar{background:rgba(11,18,32,.94);border-top:1px solid var(--line-v)}
 [data-theme=dark] .tab.active{color:var(--gold-v)}
 [data-theme=dark] .tab.active .ic{filter:drop-shadow(0 0 6px rgba(201,162,75,.6))}
 /* drawer + sidebar */
