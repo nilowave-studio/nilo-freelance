@@ -258,6 +258,7 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.8.5', date: '2026-12-03', en: ['App icon now shows a briefcase, the same mark as the app header, on the navy and gold background'], ar: ['أيقونة التطبيق أصبحت حقيبة عمل، نفس شعار الشريط العلوي، على خلفية الكحلي والذهبي'] },
     { v: '9.8.4', date: '2026-12-03',
       en: ['Header logo rebuilt with explicit size so it always shows'],
       ar: ['إعادة بناء شعار الشريط العلوي بحجم صريح ليظهر دائمًا'] },
