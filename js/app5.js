@@ -15,7 +15,7 @@
     recName: 'Name (internet, software...)', recEvery: 'Repeats', recWeek: 'Weekly', recMonth: 'Monthly', recQuarter: 'Every 3 months', recYear: 'Yearly', recNext: 'Next date',
     payDetailsCopy: 'Copy payment details', copiedLink: 'Link copied',
     updates: 'Updates', currentVersion: 'Current version', checkUpdates: 'Check for updates', updateChecking: 'Checking for updates...',
-    updateLatest: 'You have the latest version', updateAvailable: 'Update available', updateNow: 'Update now',
+    updateLatest: 'You have the latest version', updateAvailable: 'Update available', updateNow: 'Update now', updateError: 'Could not check for updates', updateWorking: 'Updating...', updLog: "What's new",
     updateNote: 'The app checks for updates by itself. Your data stays on this device through every update.', deleted: 'Deleted'
   });
   I.add('ar', {
@@ -27,7 +27,7 @@
     recName: 'الاسم (إنترنت، برامج...)', recEvery: 'يتكرر', recWeek: 'أسبوعياً', recMonth: 'شهرياً', recQuarter: 'كل ٣ شهور', recYear: 'سنوياً', recNext: 'التاريخ القادم',
     payDetailsCopy: 'نسخ بيانات الدفع', copiedLink: 'تم نسخ الرابط',
     updates: 'التحديثات', currentVersion: 'الإصدار الحالي', checkUpdates: 'التحقق من التحديثات', updateChecking: 'جارٍ التحقق من التحديثات...',
-    updateLatest: 'لديك أحدث إصدار', updateAvailable: 'تحديث متاح', updateNow: 'حدّث الآن',
+    updateLatest: 'لديك أحدث إصدار', updateAvailable: 'تحديث متاح', updateNow: 'حدّث الآن', updateError: 'تعذّر التحقق من التحديثات', updateWorking: 'جارٍ التحديث...', updLog: 'ما الجديد',
     updateNote: 'التطبيق يتحقق من التحديثات بنفسه. بياناتك تبقى على هذا الجهاز مع كل تحديث.', deleted: 'تم الحذف'
   });
   I.add('fr', {
@@ -39,7 +39,7 @@
     recName: 'Nom (internet, logiciels...)', recEvery: 'Répétition', recWeek: 'Hebdomadaire', recMonth: 'Mensuel', recQuarter: 'Tous les 3 mois', recYear: 'Annuel', recNext: 'Prochaine date',
     payDetailsCopy: 'Copier les coordonnées', copiedLink: 'Lien copié',
     updates: 'Mises à jour', currentVersion: 'Version actuelle', checkUpdates: 'Vérifier les mises à jour', updateChecking: 'Vérification...',
-    updateLatest: 'Vous avez la dernière version', updateAvailable: 'Mise à jour disponible', updateNow: 'Mettre à jour',
+    updateLatest: 'Vous avez la dernière version', updateAvailable: 'Mise à jour disponible', updateNow: 'Mettre à jour', updateError: 'Impossible de vérifier les mises à jour', updateWorking: 'Mise à jour...', updLog: 'Nouveautés',
     updateNote: 'L\'application vérifie elle-même les mises à jour. Vos données restent sur cet appareil à chaque mise à jour.', deleted: 'Supprimé'
   });
   I.add('es', {
@@ -51,7 +51,7 @@
     recName: 'Nombre (internet, software...)', recEvery: 'Se repite', recWeek: 'Semanal', recMonth: 'Mensual', recQuarter: 'Cada 3 meses', recYear: 'Anual', recNext: 'Próxima fecha',
     payDetailsCopy: 'Copiar datos de pago', copiedLink: 'Enlace copiado',
     updates: 'Actualizaciones', currentVersion: 'Versión actual', checkUpdates: 'Buscar actualizaciones', updateChecking: 'Buscando actualizaciones...',
-    updateLatest: 'Tienes la última versión', updateAvailable: 'Actualización disponible', updateNow: 'Actualizar',
+    updateLatest: 'Tienes la última versión', updateAvailable: 'Actualización disponible', updateNow: 'Actualizar', updateError: 'No se pudo buscar actualizaciones', updateWorking: 'Actualizando...', updLog: 'Novedades',
     updateNote: 'La app busca actualizaciones por sí misma. Tus datos permanecen en este dispositivo en cada actualización.', deleted: 'Eliminado'
   });
   I.add('de', {
@@ -63,7 +63,7 @@
     recName: 'Name (Internet, Software...)', recEvery: 'Wiederholung', recWeek: 'Wöchentlich', recMonth: 'Monatlich', recQuarter: 'Alle 3 Monate', recYear: 'Jährlich', recNext: 'Nächstes Datum',
     payDetailsCopy: 'Zahlungsdaten kopieren', copiedLink: 'Link kopiert',
     updates: 'Updates', currentVersion: 'Aktuelle Version', checkUpdates: 'Nach Updates suchen', updateChecking: 'Suche nach Updates...',
-    updateLatest: 'Sie haben die neueste Version', updateAvailable: 'Update verfügbar', updateNow: 'Jetzt aktualisieren',
+    updateLatest: 'Sie haben die neueste Version', updateAvailable: 'Update verfügbar', updateNow: 'Jetzt aktualisieren', updateError: 'Update-Suche fehlgeschlagen', updateWorking: 'Aktualisiere...', updLog: 'Neuigkeiten',
     updateNote: 'Die App sucht selbst nach Updates. Ihre Daten bleiben bei jedem Update auf diesem Gerät.', deleted: 'Gelöscht'
   });
   I.add('tr', {
@@ -75,7 +75,7 @@
     recName: 'Ad (internet, yazılım...)', recEvery: 'Tekrar', recWeek: 'Haftalık', recMonth: 'Aylık', recQuarter: '3 ayda bir', recYear: 'Yıllık', recNext: 'Sonraki tarih',
     payDetailsCopy: 'Ödeme bilgilerini kopyala', copiedLink: 'Bağlantı kopyalandı',
     updates: 'Güncellemeler', currentVersion: 'Mevcut sürüm', checkUpdates: 'Güncellemeleri denetle', updateChecking: 'Güncellemeler denetleniyor...',
-    updateLatest: 'En son sürüme sahipsiniz', updateAvailable: 'Güncelleme mevcut', updateNow: 'Şimdi güncelle',
+    updateLatest: 'En son sürüme sahipsiniz', updateAvailable: 'Güncelleme mevcut', updateNow: 'Şimdi güncelle', updateError: 'Güncellemeler denetlenemedi', updateWorking: 'Güncelleniyor...', updLog: 'Yenilikler',
     updateNote: 'Uygulama güncellemeleri kendisi denetler. Verileriniz her güncellemede bu cihazda kalır.', deleted: 'Silindi'
   });
   I.add('hi', {
@@ -87,7 +87,7 @@
     recName: 'नाम (इंटरनेट, सॉफ़्टवेयर...)', recEvery: 'दोहराव', recWeek: 'साप्ताहिक', recMonth: 'मासिक', recQuarter: 'हर 3 महीने', recYear: 'वार्षिक', recNext: 'अगली तारीख',
     payDetailsCopy: 'भुगतान विवरण कॉपी करें', copiedLink: 'लिंक कॉपी हुआ',
     updates: 'अपडेट', currentVersion: 'वर्तमान संस्करण', checkUpdates: 'अपडेट जाँचें', updateChecking: 'अपडेट जाँचे जा रहे हैं...',
-    updateLatest: 'आपके पास नवीनतम संस्करण है', updateAvailable: 'अपडेट उपलब्ध', updateNow: 'अभी अपडेट करें',
+    updateLatest: 'आपके पास नवीनतम संस्करण है', updateAvailable: 'अपडेट उपलब्ध', updateNow: 'अभी अपडेट करें', updateError: 'अपडेट जाँच नहीं हो सकी', updateWorking: 'अपडेट हो रहा है...', updLog: 'क्या नया है',
     updateNote: 'ऐप स्वयं अपडेट जाँचता है। हर अपडेट में आपका डेटा इसी डिवाइस पर रहता है।', deleted: 'हटाया गया'
   });
   I.add('ur', {
@@ -99,7 +99,7 @@
     recName: 'نام (انٹرنیٹ، سافٹ ویئر...)', recEvery: 'تکرار', recWeek: 'ہفتہ وار', recMonth: 'ماہانہ', recQuarter: 'ہر 3 ماہ', recYear: 'سالانہ', recNext: 'اگلی تاریخ',
     payDetailsCopy: 'ادائیگی کی تفصیلات کاپی کریں', copiedLink: 'لنک کاپی ہو گیا',
     updates: 'اپڈیٹس', currentVersion: 'موجودہ ورژن', checkUpdates: 'اپڈیٹس چیک کریں', updateChecking: 'اپڈیٹس چیک ہو رہی ہیں...',
-    updateLatest: 'آپ کے پاس تازہ ترین ورژن ہے', updateAvailable: 'اپڈیٹ دستیاب ہے', updateNow: 'ابھی اپڈیٹ کریں',
+    updateLatest: 'آپ کے پاس تازہ ترین ورژن ہے', updateAvailable: 'اپڈیٹ دستیاب ہے', updateNow: 'ابھی اپڈیٹ کریں', updateError: 'اپڈیٹس چیک نہیں ہو سکیں', updateWorking: 'اپڈیٹ ہو رہا ہے...', updLog: 'نیا کیا ہے',
     updateNote: 'ایپ خود اپڈیٹس چیک کرتی ہے۔ ہر اپڈیٹ میں آپ کا ڈیٹا اسی ڈیوائس پر رہتا ہے۔', deleted: 'حذف ہو گیا'
   });
 
@@ -257,18 +257,64 @@
 
   /* ---------- In-app updates ---------- */
   var refreshing = false;
+  var UPDATES_LOG = [
+    { v: '8.0.2', date: '2026-12-03',
+      en: ['The updates section was rebuilt: a clear check button with checking, up-to-date, update-available and updating states shown right inside the card', 'A gold dot on the More tab tells you when an update is waiting', "What's new: the highlights of every version with its date", 'Update now installs the latest version immediately; your data stays on your device'],
+      ar: ['قسم التحديثات أصبح أوضح: حالة التحقق والنتيجة تظهران داخل البطاقة مباشرة', 'إشارة ذهبية على تبويب "المزيد" عند توفر تحديث جديد', 'قائمة "ما الجديد" بأهم مزايا كل إصدار وتاريخه', 'زر "حدّث الآن" يجلب أحدث نسخة فورًا وتبقى بياناتك على جهازك'] },
+    { v: '8.0.1', date: '2026-12-03',
+      en: ['Fix: headings on printed and shared documents stayed readable in the dark theme'],
+      ar: ['إصلاح وضوح عناوين المستندات المطبوعة والمشارَكة في الوضع الداكن'] },
+    { v: '8.0.0', date: '2026-12-03',
+      en: ['Proposals: branded proposals with intro, scope, timeline and up to three price options - prints as PDF, shares as a read-only link and converts to a quote', 'Retainers: monthly hours retainer with a drawdown bar and a low-balance alert', 'Second business identity: run two brands from one app', 'Dashboard trends: 6-month income chart, top clients and live pipeline', 'App shortcuts for the timer, expenses and new invoices', 'Four new languages: Portuguese, Italian, Russian and Chinese - 12 in total'],
+      ar: ['العروض: عروض مُصممة بمقدمة ونطاق وجدول وحتى ثلاثة خيارات سعر، تُطبع PDF وتُشارك برابط قراءة وتتحول لعرض سعر', 'التعاقدات الشهرية: ساعات شهرية مع شريط استهلاك وتنبيه عند اقتراب الانتهاء', 'هوية ثانية: أدر علامتين تجاريتين من نفس التطبيق', 'مؤشرات لوحة التحكم: رسم دخل 6 أشهر وأفضل العملاء والصفقات المفتوحة', 'اختصارات التطبيق للمؤقت والمصروفات والفواتير الجديدة', 'أربع لغات جديدة: البرتغالية والإيطالية والروسية والصينية - 12 لغة'] },
+    { v: '7.2.0', date: '2026-12-03',
+      en: ['About page: link buttons now carry their official brand icons', 'About page footer with the studio mark, version and license chips'],
+      ar: ['صفحة "حول": أزرار الروابط تحمل أيقوناتها الرسمية', 'تذييل صفحة "حول" بشعار الاستوديو ورقم الإصدار والترخيص'] },
+    { v: '7.1.0', date: '2026-12-03',
+      en: ['Home is now the middle button of the mobile tab bar, shown as a raised gold sun', 'The Nile waves flow across the whole home screen', 'Nilowave brand footer on the home screen'],
+      ar: ['الرئيسية أصبحت الزر الأوسط في الشريط السفلي على شكل شمس ذهبية', 'أمواج النيل تمتد على كامل الشاشة الرئيسية', 'تذييل بهوية Nilowave في الرئيسية'] },
+    { v: '7.0.0', date: '2026-12-03',
+      en: ['New home screen styled after the Nilowave website with the gold sun and Nile waves', 'Richer motion everywhere, skipped when the device asks for reduced motion'],
+      ar: ['شاشة رئيسية جديدة بروح موقع Nilowave بالشمس الذهبية وأمواج النيل', 'حركات أغنى في كل التطبيق مع احترام طلب تقليل الحركة'] }
+  ];
+  function updLogHtml() {
+    var lang = (S.state && S.state.settings && S.state.settings.lang) || 'en';
+    var key = lang === 'ar' ? 'ar' : 'en';
+    return UPDATES_LOG.map(function (e) {
+      return '<div class="upd-v"><b>v' + e.v + '</b> <small class="muted">' + e.date + '</small><ul>' +
+        e[key].map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+  function setUpd(state) {
+    var el = document.getElementById('upd-status'); if (!el) return;
+    var now = document.getElementById('upd-now');
+    el.hidden = false;
+    if (now) now.hidden = state !== 'available';
+    var chk = document.querySelector('[data-act="v4-check-updates"]');
+    if (chk) chk.disabled = state === 'checking' || state === 'updating';
+    if (state === 'checking') { el.className = 'upd-status info'; el.innerHTML = '<span class="upd-spin"></span><span>' + esc(t('updateChecking')) + '</span>'; }
+    else if (state === 'latest') { el.className = 'upd-status ok'; el.innerHTML = '<span class="upd-mark">✓</span><span>' + esc(t('updateLatest')) + '</span>'; }
+    else if (state === 'available') { el.className = 'upd-status info'; el.innerHTML = '<span class="upd-dot"></span><span>' + esc(t('updateAvailable')) + '</span>'; }
+    else if (state === 'updating') { el.className = 'upd-status info'; el.innerHTML = '<span class="upd-spin"></span><span>' + esc(t('updateWorking')) + '</span><span class="upd-bar"><i></i></span>'; }
+    else { el.className = 'upd-status err'; el.innerHTML = '<span class="upd-mark">!</span><span>' + esc(t('updateError')) + '</span>'; }
+  }
+  function applyUpdate() {
+    setUpd('updating');
+    if (!('serviceWorker' in navigator)) { location.reload(); return; }
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (reg && reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); setTimeout(function () { location.reload(); }, 6000); }
+      else location.reload();
+    }).catch(function () { location.reload(); });
+  }
   function showBanner() {
+    document.body.classList.add('has-update');
+    setUpd('available');
     if (document.getElementById('upd-banner')) return;
     var b = document.createElement('div');
     b.id = 'upd-banner'; b.className = 'upd-banner';
     b.innerHTML = '<span>' + esc(t('updateAvailable')) + '</span><button class="btn primary sm" id="upd-go">' + esc(t('updateNow')) + '</button>';
     document.body.appendChild(b);
-    document.getElementById('upd-go').addEventListener('click', function () {
-      navigator.serviceWorker.getRegistration().then(function (reg) {
-        if (reg && reg.waiting) { refreshing = true; reg.waiting.postMessage('SKIP_WAITING'); }
-        else location.reload();
-      });
-    });
+    document.getElementById('upd-go').addEventListener('click', applyUpdate);
   }
   U.showUpdateBanner = showBanner;
   function watchReg(reg) {
@@ -308,28 +354,32 @@
     setTimeout(function () { clearInterval(iv); }, 10000);
   };
 
-  /* Settings: updates card with current version + manual check. */
+  /* Settings: updates card with current version, inline check states and what's new. */
   var origSettings = views.settings;
   views.settings = function () {
     var h = origSettings();
-    var card = '<div class="card"><div class="card-h"><h3>' + t('updates') + '</h3></div>' +
+    var card = '<div class="card" id="upd-card"><div class="card-h"><h3>' + t('updates') + '</h3></div>' +
       '<div class="kv"><span>' + t('currentVersion') + '</span><b>v' + esc(DT.VERSION || '4.0.0') + '</b></div>' +
       '<p class="muted">' + t('updateNote') + '</p>' +
-      '<button class="btn ghost" data-act="v4-check-updates">' + t('checkUpdates') + '</button></div>';
+      '<div class="upd-status" id="upd-status" hidden></div>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" data-act="v4-check-updates">' + t('checkUpdates') + '</button>' +
+      '<button class="btn primary" data-act="v4-update-now" id="upd-now" hidden>' + t('updateNow') + '</button></div>' +
+      '<details class="upd-log"><summary>' + esc(t('updLog')) + '</summary>' + updLogHtml() + '</details></div>';
     var anchor = '<div class="card"><div class="card-h"><h3>' + t('about') + '</h3></div>';
     return h.indexOf(anchor) >= 0 ? h.replace(anchor, card + anchor) : h + card;
   };
   acts['v4-check-updates'] = function () {
-    U.toast(t('updateChecking'));
-    if (!('serviceWorker' in navigator)) { U.toast(t('updateLatest')); return; }
+    if (!('serviceWorker' in navigator)) { setUpd('error'); return; }
+    setUpd('checking');
     navigator.serviceWorker.getRegistration().then(function (reg) {
-      if (!reg) { U.toast(t('updateLatest')); return; }
+      if (!reg) { setUpd('error'); return; }
       var had = !!reg.waiting;
       reg.update().then(function () {
         setTimeout(function () {
-          if (reg.waiting || had) showBanner(); else U.toast(t('updateLatest'));
+          if (reg.waiting || had) showBanner(); else setUpd('latest');
         }, 1500);
-      }).catch(function () { U.toast(t('updateLatest')); });
-    }).catch(function () { U.toast(t('updateLatest')); });
+      }).catch(function () { setUpd('error'); });
+    }).catch(function () { setUpd('error'); });
   };
+  acts['v4-update-now'] = function () { applyUpdate(); };
 })();

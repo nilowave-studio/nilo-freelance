@@ -163,7 +163,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert(banner, 'banner'); ok('update banner renders with one-tap update button');
   await p.screenshot({ path: '/tmp/shots/v4-update-390.png' });
   const swSrc = await p.evaluate(() => fetch('sw.js').then(r => r.text()));
-  assert(swSrc.includes("SKIP_WAITING") && swSrc.includes('nilo-freelance-v7.2.0'), 'sw'); ok('service worker handles SKIP_WAITING and caches v7.2.0 shell');
+  assert(swSrc.includes("SKIP_WAITING") && swSrc.includes('nilo-freelance-v8.0.2'), 'sw'); ok('service worker handles SKIP_WAITING and caches v8.0.2 shell');
 
   assert(errors.length === 0, 'page errors: ' + errors.join(' | ')); ok('no page errors');
   console.log(passed + ' v4 e2e checks passed');

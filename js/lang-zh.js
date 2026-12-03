@@ -89,7 +89,7 @@ NiloI18n.add('zh', {
   portalTitle: '客户门户', portalSharedBy: '分享者', portalInvoices: '发票', portalPay: '收款信息', portalNone: '还没有分享的发票。', portalBad: '此链接无效或已损坏。', portalMade: '制作工具',
   recTitle: '周期支出', recAdd: '周期支出', recNone: '还没有周期支出。添加网络或软件等固定开销后,它们会被自动记录。', recName: '名称(网络、软件...)',
   recEvery: '重复', recWeek: '每周', recMonth: '每月', recQuarter: '每 3 个月', recYear: '每年', recNext: '下次日期', payDetailsCopy: '复制收款信息', copiedLink: '链接已复制', updates: '更新',
-  currentVersion: '当前版本', checkUpdates: '检查更新', updateChecking: '正在检查更新...', updateLatest: '已是最新版本', updateAvailable: '有可用更新', updateNow: '立即更新',
+  currentVersion: '当前版本', checkUpdates: '检查更新', updateChecking: '正在检查更新...', updateLatest: '已是最新版本', updateAvailable: '有可用更新', updateNow: '立即更新', updateError: '无法检查更新', updateWorking: '正在更新...', updLog: '更新内容',
   updateNote: '应用会自动检查更新。每次更新你的数据都保留在这台设备上。', deleted: '已删除', menu: '菜单', searchAll: '搜索客户、发票、任务...',
   searchHint: '输入即可搜索所有内容:页面、客户、发票、任务和收支。任何内容都不会离开你的设备。', noMatches: '没有匹配结果。', pages: '页面', grpWork: '工作', grpMoney: '资金', theStudio: '工作室',
   theFounder: '创始人', studioQuote: '"独特到让人选择我们,诚实到让人再次回来。"',

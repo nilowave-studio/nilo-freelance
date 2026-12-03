@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.2 - 2026-12-03
+- Updates section in Settings rebuilt: the check button now shows its state right inside the card - checking with a spinner, up to date, update available, and updating with a progress bar - instead of toasts.
+- A gold dot appears on the More tab whenever an update is waiting.
+- What's new: a per-version changelog with dates, in Arabic and English, inside the updates card.
+- Update now activates the waiting version and reloads immediately; all data stays on the device.
+- Fix: new versions no longer activate silently in the background, so the update banner, badge and card state can actually appear.
+
+
 ## 8.0.1 - 2026-12-03
 - Fix: in the dark theme, document headings on printed and shared pages (invoices, quotes, proposals, reports) were cream on white and nearly invisible. Headings on the paper now stay dark navy in both themes.
 
