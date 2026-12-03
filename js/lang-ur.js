@@ -114,3 +114,5 @@ NiloI18n.add('ur', {
 ,
   noProject: 'بغیر پراجیکٹ (عمومی)', noClientOpt: 'بغیر کلائنٹ'
 });
+
+NiloI18n.add('ur', { source: "حصولِ کلائنٹ کا ذریعہ", srcUnknown: "غیر متعین", srcReferral: "حوالہ", srcSocial: "سوشل میڈیا", srcPlatform: "فری لانس پلیٹ فارم", srcOutreach: "براہ راست رابطہ", srcReturning: "واپس آنے والا کلائنٹ", srcOther: "دیگر", byChannel: "ذریعہ حصول کے مطابق آمدنی" });

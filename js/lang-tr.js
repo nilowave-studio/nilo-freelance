@@ -114,3 +114,5 @@ NiloI18n.add('tr', {
 ,
   noProject: 'Proje yok (genel)', noClientOpt: 'Müşteri yok'
 });
+
+NiloI18n.add('tr', { source: "Müşteri kazanma kanalı", srcUnknown: "Belirtilmedi", srcReferral: "Tavsiye", srcSocial: "Sosyal medya", srcPlatform: "Freelance platformu", srcOutreach: "Doğrudan iletişim", srcReturning: "Geri dönen müşteri", srcOther: "Diğer", byChannel: "Kazanma kanalına göre gelir" });

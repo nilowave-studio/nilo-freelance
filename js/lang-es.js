@@ -114,3 +114,5 @@ NiloI18n.add('es', {
 ,
   noProject: 'Sin proyecto (general)', noClientOpt: 'Sin cliente'
 });
+
+NiloI18n.add('es', { source: "Canal de captación", srcUnknown: "Sin definir", srcReferral: "Referencia", srcSocial: "Redes sociales", srcPlatform: "Plataforma freelance", srcOutreach: "Contacto directo", srcReturning: "Cliente recurrente", srcOther: "Otro", byChannel: "Ingresos por canal de captación" });

@@ -105,3 +105,5 @@ NiloI18n.add('ru', {
   homeClientsD: 'Люди и компании, с которыми вы работаете', homeMoneyD: 'Доходы, расходы и реальная прибыль', homeTasksD: 'Доски, приоритеты, сроки', homeReportsD: 'Картина месяца, готовая к печати',
   homeEnd: 'От Nilowave Studio. Практичные инструменты, сделанные хорошо, работают офлайн и без регистрации.', homeVisit: 'Посетить Nilowave', homeAbout: 'О студии'
 });
+
+NiloI18n.add('ru', { source: "Канал привлечения", srcUnknown: "Не указано", srcReferral: "Рекомендация", srcSocial: "Соцсети", srcPlatform: "Фриланс-платформа", srcOutreach: "Прямое обращение", srcReturning: "Постоянный клиент", srcOther: "Другое", byChannel: "Доход по каналам привлечения" });

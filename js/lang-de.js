@@ -114,3 +114,5 @@ NiloI18n.add('de', {
 ,
   noProject: 'Kein Projekt (allgemein)', noClientOpt: 'Kein Kunde'
 });
+
+NiloI18n.add('de', { source: "Akquisekanal", srcUnknown: "Nicht angegeben", srcReferral: "Empfehlung", srcSocial: "Soziale Medien", srcPlatform: "Freelance-Plattform", srcOutreach: "Direktansprache", srcReturning: "Stammkunde", srcOther: "Sonstiges", byChannel: "Einnahmen nach Akquisekanal" });

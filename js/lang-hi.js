@@ -114,3 +114,5 @@ NiloI18n.add('hi', {
 ,
   noProject: 'बिना प्रोजेक्ट (सामान्य)', noClientOpt: 'बिना ग्राहक'
 });
+
+NiloI18n.add('hi', { source: "ग्राहक प्राप्ति चैनल", srcUnknown: "तय नहीं", srcReferral: "रेफ़रल", srcSocial: "सोशल मीडिया", srcPlatform: "फ़्रीलांस प्लेटफ़ॉर्म", srcOutreach: "सीधा संपर्क", srcReturning: "लौटा हुआ ग्राहक", srcOther: "अन्य", byChannel: "प्राप्ति चैनल के अनुसार आय" });

@@ -105,3 +105,5 @@ NiloI18n.add('zh', {
   homeClientsD: '与你合作的人和公司', homeMoneyD: '收入、支出与实际利润', homeTasksD: '看板、优先级、截止日', homeReportsD: '月度全貌,打印就绪',
   homeEnd: '来自 Nilowave Studio。用心打造的实用工具,离线可用,无需注册。', homeVisit: '访问 Nilowave', homeAbout: '关于工作室'
 });
+
+NiloI18n.add('zh', { source: "获客渠道", srcUnknown: "未设置", srcReferral: "推荐介绍", srcSocial: "社交媒体", srcPlatform: "自由职业平台", srcOutreach: "主动联系", srcReturning: "回头客", srcOther: "其他", byChannel: "按获客渠道划分的收入" });

@@ -88,3 +88,5 @@ NiloI18n.add('en', {
 ,
   noProject: 'No project (general)', noClientOpt: 'No client'
 });
+
+NiloI18n.add('en', { source: "Acquisition channel", srcUnknown: "Not set", srcReferral: "Referral", srcSocial: "Social media", srcPlatform: "Freelance platform", srcOutreach: "Direct outreach", srcReturning: "Returning client", srcOther: "Other", byChannel: "Income by acquisition channel" });

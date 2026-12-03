@@ -105,3 +105,5 @@ NiloI18n.add('pt', {
   homeClientsD: 'Pessoas e empresas com quem você trabalha', homeMoneyD: 'Receitas, despesas e lucro real', homeTasksD: 'Quadros, prioridades, prazos', homeReportsD: 'O panorama do mês, pronto para imprimir',
   homeEnd: 'Do Nilowave Studio. Ferramentas práticas, bem feitas, que funcionam offline e sem cadastro.', homeVisit: 'Visitar a Nilowave', homeAbout: 'Sobre o estúdio'
 });
+
+NiloI18n.add('pt', { source: "Canal de aquisição", srcUnknown: "Não definido", srcReferral: "Indicação", srcSocial: "Redes sociais", srcPlatform: "Plataforma freelance", srcOutreach: "Contato direto", srcReturning: "Cliente recorrente", srcOther: "Outro", byChannel: "Receita por canal de aquisição" });

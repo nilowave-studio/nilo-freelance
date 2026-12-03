@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.6.0', date: '2026-12-03',
+      en: ['Acquisition channel per client: record how each client found you, and a new report shows income by channel'],
+      ar: ['قناة الاكتساب لكل عميل: سجّل كيف وصل إليك كل عميل، وتقرير جديد يعرض الدخل حسب القناة'] },
     { v: '9.5.3', date: '2026-12-03',
       en: ['Fix: separate app identity so Nilo Freelance installs alongside the Nilowave site app without conflicts'],
       ar: ['إصلاح: هوية مستقلة للتطبيق حتى يعمل جنبًا إلى جنب مع تطبيق موقع Nilowave دون تعارض'] },

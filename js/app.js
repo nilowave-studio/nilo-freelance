@@ -254,6 +254,7 @@
       var profChip = (Number(c.profileId) === 1 && (s.settings.profile2 || {}).enabled) ? ' <span class="chip">' + esc(s.settings.profile2.businessName || '') + '</span>' : '';
       return '<div class="card click" data-act="edit-client" data-id="' + c.id + '"><div class="card-h"><h3>' + esc(c.name) + profChip + '</h3><span class="chip">' + esc(c.currency) + '</span></div>' +
         (c.company ? '<p class="muted">' + esc(c.company) + '</p>' : '') +
+        (c.source ? '<p class="muted">' + t('source') + ': ' + t('src' + c.source.charAt(0).toUpperCase() + c.source.slice(1)) + '</p>' : '') +
         '<div class="kv"><span>' + t('billedTotal') + '</span><b>' + money(billed, s.settings.baseCurrency) + '</b></div>' +
         '<div class="kv"><span>' + t('balance') + '</span><b class="' + (due > 0 ? 'warn' : '') + '">' + money(due, s.settings.baseCurrency) + '</b></div>' + retHtml + '</div>';
     }).join('') + '</div>';
@@ -266,6 +267,7 @@
     return f(t('name'), inp('name', c.name)) + f(t('company'), inp('company', c.company)) +
       '<div class="two">' + f(t('email'), inp('email', c.email, 'email')) + f(t('phone'), inp('phone', c.phone, 'tel')) + '</div>' +
       f(t('address'), inp('address', c.address)) + '<div class="two">' + f(t('currency'), sel('currency', curOpts(), c.currency)) + f(t('taxId'), inp('taxId', c.taxId)) + '</div>' +
+      f(t('source'), sel('source', [['', t('srcUnknown')], ['referral', t('srcReferral')], ['social', t('srcSocial')], ['platform', t('srcPlatform')], ['outreach', t('srcOutreach')], ['returning', t('srcReturning')], ['other', t('srcOther')]], c.source || '')) +
       profFld +
       '<div class="two">' + f(t('retainerHours'), inp('retainerHours', c.retainerHours || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('retainerFee'), inp('retainerFee', c.retainerFee || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       f(t('notes'), '<textarea name="notes" rows="3">' + esc(c.notes || '') + '</textarea>');
@@ -273,7 +275,7 @@
   function saveClient(existing) {
     return function (d) {
       if (!d.name.trim()) return t('clientRequired');
-      S.upsert('clients', Object.assign({}, existing || {}, { name: d.name.trim(), company: d.company, email: d.email, phone: d.phone, address: d.address, currency: d.currency, taxId: d.taxId, notes: d.notes, profileId: Number(d.profileId) || 0, retainerHours: Number(d.retainerHours) || 0, retainerFee: Number(d.retainerFee) || 0 }));
+      S.upsert('clients', Object.assign({}, existing || {}, { name: d.name.trim(), company: d.company, email: d.email, phone: d.phone, address: d.address, currency: d.currency, taxId: d.taxId, source: d.source || '', notes: d.notes, profileId: Number(d.profileId) || 0, retainerHours: Number(d.retainerHours) || 0, retainerFee: Number(d.retainerFee) || 0 }));
       render();
     };
   }
@@ -613,6 +615,9 @@
       }).join('') + '</div>';
     }
     h += block(T('incomeBy'), r.byClient, function (v) { return M(v); }, function (k) { return k ? clientName(k) : '—'; });
+    var bySource = {};
+    (s.clients || []).forEach(function (c) { var v = r.byClient[c.id]; if (v) { var k = c.source || ''; bySource[k] = (bySource[k] || 0) + v; } });
+    h += block(T('byChannel'), bySource, function (v) { return M(v); }, function (k) { return k ? T('src' + k.charAt(0).toUpperCase() + k.slice(1)) : T('srcUnknown'); });
     h += block(T('expenseBy'), r.byCategory, function (v) { return M(v); }, function (k) { return I.S['cat_' + k] ? I.t('cat_' + k, lang) : k; });
     h += block(T('hoursBy'), r.hoursByProject, H, function (k) { return k ? projectName(k) : '—'; });
     h += '<p class="muted note">' + T('rateNote') + ' <bdi dir="ltr">1 USD = ' + dl(lang, String(C.ratesOf(s.settings)[base] || 1)) + ' ' + base + '</bdi></p>';

@@ -88,3 +88,5 @@ NiloI18n.add('ar', {
 ,
   noProject: 'بدون مشروع (عام)', noClientOpt: 'بدون عميل'
 });
+
+NiloI18n.add('ar', { source: "قناة الاكتساب", srcUnknown: "غير محدد", srcReferral: "إحالة", srcSocial: "وسائل التواصل", srcPlatform: "منصة عمل حر", srcOutreach: "تواصل مباشر", srcReturning: "عميل عائد", srcOther: "أخرى", byChannel: "الدخل حسب قناة الاكتساب" });
