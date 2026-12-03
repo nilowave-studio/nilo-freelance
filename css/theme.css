@@ -57,6 +57,7 @@ html[data-theme=dark]{background:#0b1220}
 [data-theme=dark] .top .brand-m b{white-space:nowrap}
 /* serif display headlines (Latin); Arabic keeps Cairo, heavier */
 [data-theme=dark] h1,[data-theme=dark] h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:.01em;color:var(--white-v)}
+[data-theme=dark] .paper h1,[data-theme=dark] .paper h2{color:#14213d} /* printed/shared documents: ink stays dark on the white paper */
 [data-theme=dark][lang=ar] h1,[data-theme=dark][lang=ar] h2{font-family:'Cairo',sans-serif;font-weight:800}
 [data-theme=dark] h1{font-size:30px;position:relative;padding-bottom:12px;margin-bottom:18px}
 /* small gold wave underline under section headers */

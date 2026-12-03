@@ -1,5 +1,8 @@
 # Changelog
 
+## 8.0.1 - 2026-12-03
+- Fix: in the dark theme, document headings on printed and shared pages (invoices, quotes, proposals, reports) were cream on white and nearly invisible. Headings on the paper now stay dark navy in both themes.
+
 ## 8.0.0 - 2026-12-03
 - Proposals: a new module for branded proposals. Each proposal has an intro, scope, timeline and up to three price options, prints as a one-page PDF, shares through a self-contained read-only link (like the client portal), and converts to a quote in one tap.
 - Retainers: clients can carry a monthly hours retainer. The client card shows the drawdown bar, the dashboard lists every retainer with hours left, and a low-balance notification fires when a retainer is nearly used up.
