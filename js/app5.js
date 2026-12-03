@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.5.3', date: '2026-12-03',
+      en: ['Fix: separate app identity so Nilo Freelance installs alongside the Nilowave site app without conflicts'],
+      ar: ['إصلاح: هوية مستقلة للتطبيق حتى يعمل جنبًا إلى جنب مع تطبيق موقع Nilowave دون تعارض'] },
     { v: '9.5.2', date: '2026-12-03',
       en: ['Home-screen name now reads Nilo Freelance', 'Menu link to the new free Nilo Courses app'],
       ar: ['اسم التطبيق على الشاشة الرئيسية أصبح Nilo Freelance', 'رابط في القائمة إلى تطبيق الدورات المجانية Nilo Courses'] },
