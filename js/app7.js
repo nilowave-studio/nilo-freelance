@@ -133,7 +133,7 @@
   function hideBanner() { var b = document.getElementById('install-banner'); if (b) b.remove(); }
 
   function showBanner() {
-    if (/^#\/(pview|portal|brief)\//.test(location.hash)) return false; /* v9.1: never on client-facing shared pages */
+    if (/^#\/(pview|portal|brief|print)\//.test(location.hash)) return false; /* v9.1: never on shared/print pages */
     if (isInstalled() || isDismissed()) return false;
     var m = document.getElementById('modal');
     if (m && m.classList.contains('open')) return false;
@@ -166,6 +166,7 @@
     U.modal(t('installHow'), '<ol class="ib-steps">' + steps + '</ol>', function () {}, { submitLabel: t('gotIt'), noFocus: true });
   };
 
+  window.addEventListener('hashchange', function () { if (/^#\/(pview|portal|brief|print)\//.test(location.hash)) hideBanner(); });
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; nativeSeen = true; showBanner(); });
   window.addEventListener('appinstalled', function () {
     deferred = null;

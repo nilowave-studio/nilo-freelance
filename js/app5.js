@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.3.0', date: '2026-12-03',
+      en: ["Team: add assistants and partners with profit shares, and see the split of this year's profit on the team page and in reports (internal record, nothing is paid automatically)", 'Bilingual agreement PDF: print any agreement in Arabic and English, each language on its own page', 'Message helper on the tools page: pick a situation, fill the blanks, and open the ready message in WhatsApp or email - you always review before sending'],
+      ar: ['الفريق: أضف المساعدين والشركاء بحصص من الربح وشاهد تقسيم ربح السنة في صفحة الفريق والتقارير (سجل داخلي، لا يُدفع شيء تلقائيًا)', 'PDF ثنائي اللغة للاتفاقيات: اطبع أي اتفاقية بالعربية والإنجليزية، كل لغة في صفحة', 'مساعد الرسائل في صفحة الأدوات: اختر الموقف واملأ الفراغات وافتح الرسالة الجاهزة في واتساب أو البريد - أنت تراجع دائمًا قبل الإرسال'] },
     { v: '9.2.0', date: '2026-12-03',
       en: ['Focus timer: 25-minute sprints with 5-minute breaks and a daily sprint count', 'Yearly income goal with a progress bar, plus a month-end forecast at your current pace', 'Tax summary for Egypt, Saudi Arabia and the UAE with your yearly numbers and a suggested set-aside (planning figures, not tax advice)', 'Project templates: start a website, brand identity or monthly retainer project with starter tasks in one tap'],
       ar: ['مؤقت التركيز: جولات 25 دقيقة مع راحات 5 دقائق وعدّاد جولات يومي', 'هدف دخل سنوي مع شريط تقدم، وتوقع لنهاية الشهر بإيقاعك الحالي', 'ملخص ضريبي لمصر والسعودية والإمارات بأرقامك السنوية واقتراح تخصيص (أرقام استرشادية وليست نصيحة ضريبية)', 'قوالب مشاريع: ابدأ مشروع موقع أو هوية بصرية أو عقدًا شهريًا بمهام جاهزة بضغطة واحدة'] },

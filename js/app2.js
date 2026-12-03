@@ -127,7 +127,8 @@
         var amt = Number(v.amount) > 0 ? C.formatMoney(Number(v.amount), v.currency, l2, s.settings.digits) : '';
         var ctry = ''; if (v.country && typeof Intl !== 'undefined' && Intl.DisplayNames) { try { ctry = new Intl.DisplayNames([DT.LOCALES[v.lang] || 'en'], { type: 'region' }).of(v.country); } catch (e) {} }
         var body = C.fillTemplate(tpl[1], { freelancer: s.settings.businessName, client: c.name, project: p ? p.name : '', amount: amt, date: fmtDate(today(), l2), days: s.settings.defaultDueDays, lawClause: NiloTemplates.lawClause(v.lang, ctry) });
-        var a = S.upsert('agreements', { id: '', kind: v.kind, title: tpl[0] + (c.name ? ' · ' + c.name : ''), clientId: v.clientId, projectId: v.projectId, lang: v.lang, body: body, date: today(), status: 'draft', sigMine: '', sigClient: '', signedMine: '', signedClient: '' });
+        var _f = { kind: v.kind, lang: v.lang, country: v.country, amount: v.amount, currency: v.currency };
+        var a = S.upsert('agreements', { id: '', kind: v.kind, title: tpl[0] + (c.name ? ' · ' + c.name : ''), clientId: v.clientId, projectId: v.projectId, lang: v.lang, body: body, date: today(), status: 'draft', sigMine: '', sigClient: '', signedMine: '', signedClient: '', _fill: _f });
         location.hash = '#/agreement/' + a.id;
       });
   };

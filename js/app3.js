@@ -31,6 +31,7 @@
       '<div id="calc-out" class="totals">' + calcOut() + '</div><button class="btn ghost" data-act="use-rate">' + t('useRate') + '</button></div>';
     h += '<div class="card form"><div class="card-h"><h3>' + t('projectEstimate') + '</h3><span class="chip">' + base + '</span></div>' + numIn('est', 'hours', t('estHours')) + '<div class="two">' + numIn('est', 'rate', t('hourlyRate')) + numIn('est', 'bufferPct', t('bufferPct')) + '</div>' + numIn('est', 'fixedCosts', t('fixedCosts')) +
       '<div id="est-out" class="totals">' + estOut() + '</div><button class="btn primary" data-act="est-quote">' + t('makeQuote') + '</button></div>';
+    h += (U.writerCard ? U.writerCard() : '');
     h += '</div><div class="card"><div class="card-h"><h3>' + t('mileage') + '</h3></div><p class="muted">' + t('mileageNote') + '</p><button class="btn ghost" data-act="mileage">' + icon('plus') + t('mileage') + '</button></div>';
     h += '<div class="card"><div class="card-h"><h3>' + t('taxEstimate') + '</h3></div>' + taxCard(new Date().getFullYear()) + '</div>';
     return U.shell('tools', h);

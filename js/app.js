@@ -75,6 +75,7 @@
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'],
     ['subs', 'coins'],
     ['focus', 'clock'],
+    ['team', 'users'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
@@ -84,7 +85,7 @@
     ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'focus', 'tasks', 'calendar']],
     ['grpMoney', ['money', 'subs', 'reports']],
     ['clients', ['clients', 'projects', 'leads', 'briefs']],
-    ['more', ['tools', 'portfolio']],
+    ['more', ['tools', 'team', 'portfolio']],
     ['', ['settings', 'about']]
   ];
   function navGrouped(route, cls) {
@@ -709,7 +710,7 @@
     var parts = h.replace(/^#\//, '').split('/'), name = parts[0] || 'home', html;
     if (name === 'doc') html = views.doc(parts[1] || '');
     else if (name === 'print') { var pv = views['print' + (parts[1] === 'doc' ? 'doc' : parts[1])]; html = pv ? pv(parts[2]) : '<p>—</p>'; }
-    else if (typeof views[name] === 'function' && name.indexOf('print') !== 0) html = views[name]();
+    else if (typeof views[name] === 'function' && name.indexOf('print') !== 0) html = views[name](parts[1]);
     else html = views.home ? views.home() : views.dashboard();
     document.body.classList.toggle('is-print', name === 'print');
     $app.innerHTML = html;
