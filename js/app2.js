@@ -219,7 +219,7 @@
   });
 
   /* ---------- Calendar ---------- */
-  var WEEK_START = { ar: 6, ur: 6, en: 0, hi: 0, fr: 1, es: 1, de: 1, tr: 1 };
+  var WEEK_START = { ar: 6, ur: 6, en: 0, hi: 0, fr: 1, es: 1, de: 1, tr: 1, pt: 0, it: 1, ru: 1, zh: 1 };
   views.calendar = function () {
     var month = ui.calMonth || today().slice(0, 7), lang = U.L();
     var y = Number(month.slice(0, 4)), m = Number(month.slice(5, 7)) - 1, first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate();

@@ -2,7 +2,7 @@
 
 # Nilo Freelance
 
-**Free, offline-first app for freelancers everywhere. 8 languages, 40+ currencies.**
+**Free, offline-first app for freelancers everywhere. 12 languages, 40+ currencies.**
 Clients, projects, tasks, quotes and invoices as PDF, time tracking, income and expenses, taxes, contracts and a portfolio site. Arabic, English, French, Spanish, German, Turkish, Hindi and Urdu.
 No server. No account. Your data stays on your device.
 
@@ -28,6 +28,8 @@ Most invoice tools are English-only, need an account, and keep your clients on s
 - **Clients and projects** with currency, hourly rate and budget. Import clients from a CSV file.
 - **Task board** (to do, in progress, done) with priorities and due dates, plus a **calendar** that shows tasks, deadlines, invoices due and follow-ups.
 - **Leads pipeline** from new to won, with follow-up dates and one-tap convert to client.
+- **Proposals**: branded proposals with intro, scope, timeline and up to three price options. Print to PDF, share a self-contained read-only link, and convert to a quote in one tap.
+- **Retainers**: monthly hours retainers per client, with a drawdown bar, a dashboard card and a low-balance reminder.
 - **Time tracking**: start/stop timer (survives closing the app) and manual entries. Add unbilled hours to an invoice in one tap.
 - **Agreements**: proposal, service agreement, NDA and change request templates (Arabic and English), with drawn signatures and PDF export. Templates are a starting point, not legal advice.
 
@@ -35,17 +37,18 @@ Most invoice tools are English-only, need an account, and keep your clients on s
 - **Quotes and invoices** with line items, discount, tax, withholding tax, late fees, partial payments and automatic numbering. Turn a quote into an invoice, split it into milestone invoices, issue credit notes, or set an invoice to repeat.
 - **Multi-currency**: 46 currencies with editable exchange rates (optional online update). Each client, project and invoice has its own currency, reports convert to yours.
 - **Tax presets** for 20 countries, a tax set-aside estimate and a quarterly summary. These are planning estimates, not tax advice.
-- **PDF export in any of the 8 languages** (A4), 3 invoice designs and your accent colour, with several payment methods (bank, PayPal, Wise, Payoneer, InstaPay, Vodafone Cash, UPI and more).
+- **PDF export in any of the 12 languages** (A4), 3 invoice designs and your accent colour, with several payment methods (bank, PayPal, Wise, Payoneer, InstaPay, Vodafone Cash, UPI and more).
 - **Share and remind**: ready-made messages for WhatsApp or email, with a firmer wording for late invoices.
 - **Income and expenses** with categories, receipt photos, mileage, and recorded payments that create income for you.
 - **Reports**: monthly report, year summary, client profitability, effective hourly rate, a 6 month cash forecast, CSV and **Excel** export.
+- **Dashboard trends**: a 6-month income chart, top clients of the year and the live pipeline at a glance.
 - **Tools**: hourly rate calculator and project price estimator.
 
 **Presence**
 - **Portfolio site generator**: a one-file HTML page from your profile, work samples and testimonials. Host it anywhere for free.
 
 **Yours**
-- **8 languages**: Arabic and Urdu are right-to-left. Latin or Arabic-Indic digits, dark and light themes.
+- **12 languages**: Arabic and Urdu are right-to-left. Latin or Arabic-Indic digits, dark and light themes.
 - **Private by design**: data lives in your browser's IndexedDB. Nothing is uploaded. Backup and restore as JSON, and optionally **sync to a file in your own folder** (Drive, Dropbox, iCloud, Syncthing) in Chrome and Edge.
 - **Installable**: works as an app on Android, iPhone, Windows, Mac and Linux, and offline after the first visit.
 
@@ -57,8 +60,10 @@ Everyday work:
 - Fees per payment platform and real profit after fees, expenses and tax set-aside
 - Monthly budget mode, yearly goal and a work-day streak
 - Client profiles with a pays-on-time score, your rating and revision count
-- Ready client messages, business forms and 7 agreement kinds with a jurisdiction picker, all in 8 languages
+- Ready client messages, business forms and 7 agreement kinds with a jurisdiction picker, all in 12 languages
 - An annual accountant report (PDF + Excel) and imports from Wave, FreshBooks and Excel
+- Two business identities in one app: a second profile with its own name, logo and payment details, assigned per client
+- App launcher shortcuts for the timer, a new expense and a new invoice
 - Six themes, your logo on documents, a 3-tier pricing sheet in the client's currency, and printable payment receipts
 
 Version 4:

@@ -1,12 +1,13 @@
 /* Static data: currencies, default exchange rates, tax presets, languages. No network. */
 (function (root) {
-  var VERSION = '7.2.0';
+  var VERSION = '8.0.0';
   'use strict';
   var LANGS = [
     ['ar', 'العربية', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'],
-    ['de', 'Deutsch', 'ltr'], ['tr', 'Türkçe', 'ltr'], ['hi', 'हिन्दी', 'ltr'], ['ur', 'اردو', 'rtl']
+    ['de', 'Deutsch', 'ltr'], ['tr', 'Türkçe', 'ltr'], ['hi', 'हिन्दी', 'ltr'], ['ur', 'اردو', 'rtl'],
+    ['pt', 'Português', 'ltr'], ['it', 'Italiano', 'ltr'], ['ru', 'Русский', 'ltr'], ['zh', '中文', 'ltr']
   ];
-  var LOCALES = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', es: 'es-ES', de: 'de-DE', tr: 'tr-TR', hi: 'hi-IN', ur: 'ur-PK' };
+  var LOCALES = { ar: 'ar-EG', en: 'en-US', fr: 'fr-FR', es: 'es-ES', de: 'de-DE', tr: 'tr-TR', hi: 'hi-IN', ur: 'ur-PK', pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', zh: 'zh-CN' };
   /* Approximate rates, units of currency per 1 USD. Users set their own or update them online. */
   var RATES = {
     USD: 1, EUR: 0.92, GBP: 0.79, EGP: 50, SAR: 3.75, AED: 3.6725, QAR: 3.64, KWD: 0.307, BHD: 0.376, OMR: 0.385, JOD: 0.709,

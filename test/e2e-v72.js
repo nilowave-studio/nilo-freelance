@@ -36,7 +36,7 @@ const SHOTS = process.env.NF_SHOTS || '/tmp/shots';
       };
     });
     assert(r.n === 8 && r.allIcon, lang + ' icons: ' + JSON.stringify(r));
-    assert(r.foot && r.chips === 3 && r.chipIcons === 3 && /^v7\.2\.0$/.test(r.ver), lang + ' footer: ' + JSON.stringify(r));
+    assert(r.foot && r.chips === 3 && r.chipIcons === 3 && /^v8\.0\.0$/.test(r.ver), lang + ' footer: ' + JSON.stringify(r));
     assert(r.ow <= 0, lang + ' overflow ' + r.ow);
     if (lang === 'ar' || lang === 'ur') assert(r.dir === 'rtl', lang + ' rtl');
     ok(lang + ': 8 link buttons with brand icons, 3-chip footer, no overflow' + (r.dir === 'rtl' ? ', RTL' : ''));

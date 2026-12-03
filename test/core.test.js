@@ -112,4 +112,31 @@ t('xlsx opens in ExcelJS with the right cells', () => {
     assert.strictEqual(ws.getCell('B2').value, 12.5); assert.strictEqual(ws.getCell('B3').value, 'مرحبا'); console.log('ok xlsx read by exceljs');
   }).catch(e => { console.error('FAIL exceljs', e.message); process.exit(1); });
 });
+t('proposalTotals price range', () => {
+  assert.deepStrictEqual(C.proposalTotals({ tiers: [{ price: 500 }, { price: 1200 }, { price: 3000 }] }), { min: 500, max: 3000 });
+  assert.deepStrictEqual(C.proposalTotals({ tiers: [] }), { min: 0, max: 0 });
+  assert.deepStrictEqual(C.proposalTotals({ tiers: [{ price: 0 }] }), { min: 0, max: 0 });
+});
+t('profileOf falls back and switches to profile2', () => {
+  const state = { settings: { businessName: 'Main Co', email: 'm@x.com', profile2: { enabled: true, businessName: 'Second Co', logo: 'L2', email: 's@x.com' } }, clients: [{ id: 'c1', profileId: 1 }, { id: 'c2' }] };
+  assert.strictEqual(C.profileOf(state, 'c1').businessName, 'Second Co');
+  assert.strictEqual(C.profileOf(state, 'c1').logo, 'L2');
+  assert.strictEqual(C.profileOf(state, 'c2').businessName, 'Main Co');
+  state.settings.profile2.enabled = false;
+  assert.strictEqual(C.profileOf(state, 'c1').businessName, 'Main Co');
+});
+t('retainerStatus draws down hours this month', () => {
+  const month = C.todayISO().slice(0, 7);
+  const state = { settings: {}, clients: [{ id: 'c1', retainerHours: 10, retainerFee: 1000 }],
+    projects: [{ id: 'p1', clientId: 'c1' }],
+    timeEntries: [{ projectId: 'p1', start: Date.parse(month + '-05T10:00:00'), end: Date.parse(month + '-05T13:00:00') },
+                  { projectId: 'p1', start: Date.parse('2020-01-05T10:00:00'), end: Date.parse('2020-01-05T15:00:00') }] };
+  const r = C.retainerStatus(state, 'c1');
+  assert.strictEqual(r.hours, 10); assert.strictEqual(r.used, 3); assert.strictEqual(r.remaining, 7); assert.strictEqual(r.low, false);
+  state.clients[0].retainerHours = 4;
+  const r2 = C.retainerStatus(state, 'c1');
+  assert.strictEqual(r2.remaining, 1); assert.strictEqual(r2.low, true);
+  assert.strictEqual(C.retainerStatus(state, 'nobody'), null);
+  assert.strictEqual(C.retainerStatus({ settings: {}, clients: [{ id: 'c3' }], projects: [], timeEntries: [] }, 'c3'), null);
+});
 console.log(n + ' tests passed');

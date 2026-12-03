@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.0 - 2026-12-03
+- Proposals: a new module for branded proposals. Each proposal has an intro, scope, timeline and up to three price options, prints as a one-page PDF, shares through a self-contained read-only link (like the client portal), and converts to a quote in one tap.
+- Retainers: clients can carry a monthly hours retainer. The client card shows the drawdown bar, the dashboard lists every retainer with hours left, and a low-balance notification fires when a retainer is nearly used up.
+- Second business identity: run two brands from one app. The second profile has its own name, logo, contact and payment details; assign clients to it and their invoices, quotes, proposals and portals carry that identity.
+- Dashboard trends: a new card with a 6-month income chart, the year's top three clients and the live pipeline (open quotes plus open leads).
+- App shortcuts: installing the app adds launcher shortcuts for starting the timer, adding an expense and creating an invoice.
+- Four new languages: Portuguese, Italian, Russian and Chinese, each with the full dictionary. The app now speaks 12 languages.
+
 ## 7.2.0 - 2026-12-03
 - About page: every link button (WhatsApp, Instagram, LinkedIn, YouTube, TikTok, Pinterest) now carries its official brand icon beside the label.
 - About page: the version block at the bottom is now a proper footer with the studio mark, a tag/version chip, a license chip, a GitHub source chip and the studio sign-off. Works in all 8 languages, RTL and both themes.

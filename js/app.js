@@ -71,7 +71,7 @@
 
   /* ---------- Layout ---------- */
   var NAV = [
-    ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
+    ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['proposals', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
@@ -79,7 +79,7 @@
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
   var NAV_GROUPS = [
     ['', ['home', 'dashboard']],
-    ['grpWork', ['documents', 'agreements', 'time', 'tasks', 'calendar']],
+    ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'tasks', 'calendar']],
     ['grpMoney', ['money', 'reports']],
     ['clients', ['clients', 'projects', 'leads']],
     ['more', ['tools', 'portfolio']],
@@ -163,6 +163,7 @@
 
   /* ---------- Views ---------- */
   var views = {};
+  var dashHooks = []; /* v8: modules add dashboard cards here (retainers, trends). */
 
   function emptyBox(msg) { return '<div class="empty"><p>' + esc(msg) + '</p></div>'; }
   function stat(label, val, cls, sub) { return '<div class="stat ' + (cls || '') + '"><small>' + esc(label) + '</small><b>' + esc(val) + '</b><em>' + esc(sub || '') + '</em></div>'; }
@@ -191,6 +192,7 @@
       stat(t('net'), money(rep.net, base), rep.net >= 0 ? 'in' : 'out', t('thisMonth')) +
       stat(t('unpaidInvoices'), unpaidTxt, overdue ? 'warn' : '', unpaidCount ? nd(unpaidCount) + (overdue ? ' · ' + t('overdue') + ' ' + nd(overdue) : '') : '') + '</div>';
     h += dashExtras(rep);
+    dashHooks.forEach(function (fn) { try { h += fn(); } catch (e) {} });
     h += '<div class="grid2"><div class="card"><div class="card-h"><h3>' + t('timer') + '</h3></div>' + timerCard(run) + '<p class="muted">' + t('hoursThisMonth') + ': <b>' + nd(C.formatHours(rep.totalHours)) + '</b></p></div>' +
       '<div class="card"><div class="card-h"><h3>' + t('recent') + '</h3></div>' +
       (recent.length ? '<ul class="list">' + recent.slice(0, 6).map(function (x) {
@@ -244,24 +246,31 @@
     else h += '<div class="cards">' + list.map(function (c) {
       var billed = 0, due = 0;
       s.documents.forEach(function (d) { if (d.type === 'invoice' && d.clientId === c.id) { var tt = C.docTotals(d); billed += C.convert(tt.total, d.currency, s.settings.baseCurrency, s.settings.usdRate); due += C.convert(tt.due, d.currency, s.settings.baseCurrency, s.settings.usdRate); } });
-      return '<div class="card click" data-act="edit-client" data-id="' + c.id + '"><div class="card-h"><h3>' + esc(c.name) + '</h3><span class="chip">' + esc(c.currency) + '</span></div>' +
+      var ret = C.retainerStatus ? C.retainerStatus(s, c.id) : null;
+      var retHtml = ret ? '<div class="kv"><span>' + t('retainer') + '</span><b>' + nd(C.formatHours(ret.remaining)) + ' / ' + nd(C.formatHours(ret.hours)) + ' ' + t('hrs') + '</b></div><div class="bar"><i style="width:' + ret.pct + '%"></i></div>' : '';
+      var profChip = (Number(c.profileId) === 1 && (s.settings.profile2 || {}).enabled) ? ' <span class="chip">' + esc(s.settings.profile2.businessName || '') + '</span>' : '';
+      return '<div class="card click" data-act="edit-client" data-id="' + c.id + '"><div class="card-h"><h3>' + esc(c.name) + profChip + '</h3><span class="chip">' + esc(c.currency) + '</span></div>' +
         (c.company ? '<p class="muted">' + esc(c.company) + '</p>' : '') +
         '<div class="kv"><span>' + t('billedTotal') + '</span><b>' + money(billed, s.settings.baseCurrency) + '</b></div>' +
-        '<div class="kv"><span>' + t('balance') + '</span><b class="' + (due > 0 ? 'warn' : '') + '">' + money(due, s.settings.baseCurrency) + '</b></div></div>';
+        '<div class="kv"><span>' + t('balance') + '</span><b class="' + (due > 0 ? 'warn' : '') + '">' + money(due, s.settings.baseCurrency) + '</b></div>' + retHtml + '</div>';
     }).join('') + '</div>';
     return shell('clients', h);
   };
   function clientForm(c) {
     c = c || { currency: st().settings.baseCurrency };
+    var set = st().settings, p2 = set.profile2 || {};
+    var profFld = (p2.enabled && String(p2.businessName || '').trim()) ? f(t('bizIdentity'), sel('profileId', [[0, set.businessName || t('business')], [1, p2.businessName]], Number(c.profileId) || 0)) : '';
     return f(t('name'), inp('name', c.name)) + f(t('company'), inp('company', c.company)) +
       '<div class="two">' + f(t('email'), inp('email', c.email, 'email')) + f(t('phone'), inp('phone', c.phone, 'tel')) + '</div>' +
       f(t('address'), inp('address', c.address)) + '<div class="two">' + f(t('currency'), sel('currency', curOpts(), c.currency)) + f(t('taxId'), inp('taxId', c.taxId)) + '</div>' +
+      profFld +
+      '<div class="two">' + f(t('retainerHours'), inp('retainerHours', c.retainerHours || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('retainerFee'), inp('retainerFee', c.retainerFee || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       f(t('notes'), '<textarea name="notes" rows="3">' + esc(c.notes || '') + '</textarea>');
   }
   function saveClient(existing) {
     return function (d) {
       if (!d.name.trim()) return t('clientRequired');
-      S.upsert('clients', Object.assign({}, existing || {}, { name: d.name.trim(), company: d.company, email: d.email, phone: d.phone, address: d.address, currency: d.currency, taxId: d.taxId, notes: d.notes }));
+      S.upsert('clients', Object.assign({}, existing || {}, { name: d.name.trim(), company: d.company, email: d.email, phone: d.phone, address: d.address, currency: d.currency, taxId: d.taxId, notes: d.notes, profileId: Number(d.profileId) || 0, retainerHours: Number(d.retainerHours) || 0, retainerFee: Number(d.retainerFee) || 0 }));
       render();
     };
   }
@@ -442,13 +451,14 @@
   function printShell(inner, back) {
     return '<div class="print-bar"><a class="btn ghost" href="' + back + '">' + t('back') + '</a><span class="muted">' + t('pdfHint') + '</span><button class="btn primary" data-act="do-print">' + t('print') + ' / PDF</button></div><div class="print-stage">' + inner + '</div>';
   }
-  function payBlock(lang) {
-    var set = st().settings, T = function (k) { return I.t(k, lang); }, out = '';
+  function payBlock(lang, clientId) {
+    var set = st().settings, prof = clientId ? C.profileOf(st(), clientId) : null, T = function (k) { return I.t(k, lang); }, out = '';
     (set.payMethods || []).forEach(function (m) {
       if (!(m.value || '').trim()) return;
       out += '<div><b>' + (m.type === 'bank' ? esc(T('pm_bank')) : (DT.PAY_NAMES[m.type] ? '<bdi dir="ltr">' + esc(DT.PAY_NAMES[m.type]) + '</bdi>' : esc(T('pm_other')))) + ':</b> ' + bi(m.value) + '</div>';
     });
-    if ((set.paymentDetails || '').trim()) out += '<div>' + (isRtl(lang) ? bi : esc)(set.paymentDetails).replace(/\n/g, '<br>') + '</div>';
+    var freePay = prof ? prof.paymentDetails : set.paymentDetails;
+    if ((freePay || '').trim()) out += '<div>' + (isRtl(lang) ? bi : esc)(freePay).replace(/\n/g, '<br>') + '</div>';
     return out;
   }
   views.printdoc = function (id) {
@@ -459,8 +469,9 @@
     var tt = C.docTotals(d), E = isRtl(lang) ? bi : esc;
     var M = function (a) { return money(a, d.currency, lang); }, D = function (x) { return fmtDate(x, lang); };
     var num = function (x) { return dl(lang, String(x)); };
-    var logo = s.logo ? '<img class="p-logo" src="' + esc(s.logo) + '" alt="">' : '';
-    var from = '<b>' + E(s.businessName) + '</b>' + [s.address, s.email, s.phone, s.website, s.taxId ? T('taxId') + ': ' + s.taxId : ''].filter(Boolean).map(function (x) { return '<br>' + E(x); }).join('');
+    var prof = C.profileOf(st(), d.clientId);
+    var logo = prof.logo ? '<img class="p-logo" src="' + esc(prof.logo) + '" alt="">' : '';
+    var from = '<b>' + E(prof.businessName) + '</b>' + [prof.address, prof.email, prof.phone, prof.website, prof.taxId ? T('taxId') + ': ' + prof.taxId : ''].filter(Boolean).map(function (x) { return '<br>' + E(x); }).join('');
     var to = '<b>' + E(c.name) + '</b>' + [c.company, c.address, c.email, c.taxId ? T('taxId') + ': ' + c.taxId : ''].filter(Boolean).map(function (x) { return '<br>' + E(x); }).join('');
     var rows = d.items.map(function (it, i) {
       return '<tr><td class="c">' + num(i + 1) + '</td><td>' + E(it.desc) + '</td><td class="c">' + num(it.qty) + '</td><td class="n">' + M(it.price) + '</td><td class="n">' + M((Number(it.qty) || 0) * (Number(it.price) || 0)) + '</td></tr>';
@@ -468,7 +479,7 @@
     var es = C.effectiveStatus(d), tn = d.taxName || T('tax');
     var title = d.type === 'quote' ? T('quoteTitle') : d.type === 'credit' ? T('creditTitle') : T('invoiceTitle');
     var sched = (d.schedule || []).length ? '<div class="p-note"><small>' + T('paySchedule') + '</small>' + d.schedule.map(function (m) { return '<div class="p-sch"><span>' + E(m.label) + ' (' + num(m.percent) + '%)</span><b>' + M(C.round2(tt.total * (Number(m.percent) || 0) / 100)) + '</b></div>'; }).join('') + '</div>' : '';
-    var pay = d.type === 'invoice' ? payBlock(lang) : '';
+    var pay = d.type === 'invoice' ? payBlock(lang, d.clientId) : '';
     var html = '<div class="paper tpl-' + esc(s.template || 'modern') + '" style="--acc:' + esc(s.accent || '#C9A24B') + '" dir="' + (isRtl(lang) ? 'rtl' : 'ltr') + '" lang="' + lang + '" data-lang="' + lang + '"><div class="p-head"><div class="p-id">' + logo + '<div class="p-from">' + from + '</div></div>' +
       '<div class="p-title"><h1>' + title + '</h1><div class="p-num">' + bi(d.number) + '</div>' + (es === 'paid' && d.type === 'invoice' ? '<span class="p-stamp">' + T('paidStatus') + '</span>' : '') + '</div></div>' +
       '<div class="p-meta"><div><small>' + T('billTo') + '</small><div>' + to + '</div></div><div class="p-dates"><div><small>' + T('issueDate') + '</small> ' + D(d.issueDate) + '</div>' + (d.type === 'credit' ? '' : '<div><small>' + (d.type === 'quote' ? T('validUntil') : T('dueDate')) + '</small> ' + D(d.dueDate) + '</div>') + (d.refNumber ? '<div><small>' + T('forInvoice') + '</small> ' + bi(d.refNumber) + '</div>' : '') + (p ? '<div><small>' + T('project') + '</small> ' + E(p.name) + '</div>' : '') + '</div></div>' +
@@ -899,7 +910,7 @@
   window.NiloUI = NiloUI_ref();
   function NiloUI_ref() {
     return { views: views, acts: {}, shell: shell, modal: modal, f: f, inp: inp, sel: sel, esc: esc, bi: bi, t: t, L: L, isRtl: isRtl, dl: dl, money: money, nd: nd, fmtDate: fmtDate, monthName: monthName,
-      toast: toast, icon: icon, render: render, st: st, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell,
+      toast: toast, icon: icon, render: render, st: st, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell, dashHooks: dashHooks,
       langOpts: langOpts, typeLabel: typeLabel, catLabel: catLabel, CATS: function () { return CATS; }, yearChart: yearChart, reportBody: reportBody, clientForm: clientForm, saveClient: saveClient, getDraft: function () { return draftDoc; }, setDraft: function (d) { draftDoc = d; } };
   }
   NiloUI.start = function () {

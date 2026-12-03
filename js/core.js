@@ -525,10 +525,44 @@
   }
 
   /* Client portal: encode a read-only snapshot into the share link itself. No server: the link carries the data. */
+  /* v8: business identity for a client - the main profile, or the optional second one. */
+  function profileOf(state, clientId) {
+    var set = state.settings, c = null;
+    (state.clients || []).forEach(function (x) { if (x.id === clientId) c = x; });
+    var p2 = set.profile2 || {};
+    if (c && Number(c.profileId) === 1 && p2.enabled && String(p2.businessName || '').trim()) {
+      return { businessName: p2.businessName || '', logo: p2.logo || '', email: p2.email || '', phone: p2.phone || '', address: p2.address || '', website: p2.website || '', taxId: p2.taxId || '', paymentDetails: p2.paymentDetails || '' };
+    }
+    return { businessName: set.businessName || '', logo: set.logo || '', email: set.email || '', phone: set.phone || '', address: set.address || '', website: set.website || '', taxId: set.taxId || '', paymentDetails: set.paymentDetails || '' };
+  }
+  /* v8: monthly retainer drawdown for a client - hours used this month across their projects. */
+  function retainerStatus(state, clientId, month, now) {
+    var c = null;
+    (state.clients || []).forEach(function (x) { if (x.id === clientId) c = x; });
+    if (!c || !(Number(c.retainerHours) > 0)) return null;
+    month = month || todayISO().slice(0, 7);
+    var pids = {}; (state.projects || []).forEach(function (p) { if (p.clientId === clientId) pids[p.id] = 1; });
+    var used = 0;
+    (state.timeEntries || []).forEach(function (e) {
+      if (!pids[e.projectId]) return;
+      if (todayISO(new Date(e.start)).slice(0, 7) !== month) return;
+      used += entryHours(e, now);
+    });
+    var hours = Number(c.retainerHours);
+    var remaining = round2(Math.max(0, hours - used));
+    return { hours: hours, used: round2(used), remaining: remaining, pct: Math.min(100, Math.round(used / hours * 100)), low: remaining / hours <= 0.25, fee: Number(c.retainerFee) || 0, currency: c.currency || '' };
+  }
+  /* v8: proposal price range from its tiers. */
+  function proposalTotals(p) {
+    var prices = (p.tiers || []).map(function (x) { return Number(x.price) || 0; }).filter(function (x) { return x > 0; });
+    if (!prices.length) return { min: 0, max: 0 };
+    return { min: Math.min.apply(null, prices), max: Math.max.apply(null, prices) };
+  }
   function portalBuild(state, clientId) {
     var set = state.settings, c = null;
     (state.clients || []).forEach(function (x) { if (x.id === clientId) c = x; });
     if (!c) return null;
+    var prof = profileOf(state, clientId);
     var docs = (state.documents || []).filter(function (d) { return d.clientId === clientId && d.status !== 'draft'; });
     docs.sort(function (a, b) { return a.issueDate < b.issueDate ? 1 : -1; });
     docs = docs.slice(0, 12).map(function (d) {
@@ -539,7 +573,7 @@
     var pay = (set.payMethods || []).filter(function (m) { return m.value && String(m.value).trim(); }).map(function (m) {
       return { type: m.type, value: String(m.value).trim(), link: String(m.link || '').trim() };
     });
-    return { v: 1, app: 'Nilo Freelance', business: set.businessName || '', email: set.email || '', phone: set.phone || '',
+    return { v: 1, app: 'Nilo Freelance', business: prof.businessName || '', email: prof.email || '', phone: prof.phone || '',
       client: { name: c.name || '', company: c.company || '' }, docs: docs, pay: pay, gen: todayISO(), lang: set.docLang || 'en' };
   }
   function b64urlEncode(str) {
@@ -683,7 +717,8 @@
     fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, formatHours: formatHours, validateState: validateState,
     txFee: txFee, txNet: txNet, profitDetail: profitDetail, budgetStatus: budgetStatus, workStreak: workStreak, clientPunctuality: clientPunctuality,
     hoursReport: hoursReport, buildICS: buildICS, fxSnapshot: fxSnapshot, fxAt: fxAt, payQr: payQr, portalBuild: portalBuild, portalEncode: portalEncode, portalDecode: portalDecode,
-    importWithPreset: importWithPreset, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON
+    importWithPreset: importWithPreset, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON,
+    profileOf: profileOf, retainerStatus: retainerStatus, proposalTotals: proposalTotals
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NiloCore = api;
 })(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));
