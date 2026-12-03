@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.5.0', date: '2026-12-03',
+      en: ['Deadlines: tasks, projects, invoices and lead follow-ups in one list grouped by urgency', 'Lead sources: leads, wins, win rate and won value per source', 'Price-raise plan: set a percentage and date, see new rates per project and send each client a notice', 'Work samples library with tags and a ready message to send', 'Lessons learned log for after each project', 'Vacation mode with home banner and a ready auto-reply'],
+      ar: ['المواعيد النهائية: المهام والمشاريع والفواتير ومتابعات العملاء المحتملين في قائمة واحدة مرتبة حسب الاستعجال', 'مصادر العملاء: المحتملون والفوز ونسبته وقيمة المكسوب لكل مصدر', 'خطة رفع الأسعار: حدد نسبة وتاريخًا، وشاهد الأسعار الجديدة لكل مشروع وأرسل لكل عميل إشعارًا', 'مكتبة نماذج الأعمال بوسوم ورسالة جاهزة للإرسال', 'سجل الدروس المستفادة بعد كل مشروع', 'وضع الإجازة بشريط في الرئيسية ورد تلقائي جاهز'] },
     { v: '9.4.0', date: '2026-12-03',
       en: ['Five new ready replies in the message helper: delivery-delay notice, out-of-scope change, review request, new-client welcome, dormant-client follow-up', 'Dormant clients: clients quiet past your threshold, with a ready follow-up message', 'Savings plan: reserve a percentage of every payment toward a goal with a progress tracker', 'App switcher: jump to Nilo Finishes from the menu footer'],
       ar: ['خمسة ردود جاهزة جديدة في مساعد الرسائل: إخطار تأخير التسليم وتعديل خارج النطاق وطلب تقييم وترحيب بعميل جديد ومتابعة عميل سابق', 'العملاء الخاملون: عملاء توقفوا عن التعامل بعد الحد الذي تضبطه، مع رسالة متابعة جاهزة', 'خطة الادخار: خصص نسبة من كل دفعة لهدف معين مع متابعة التقدم', 'مبدل التطبيقات: انتقل إلى Nilo Finishes من أسفل القائمة'] },

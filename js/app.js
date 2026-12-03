@@ -74,7 +74,7 @@
     ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['proposals', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'], ['dormant', 'clock'],
     ['subs', 'coins'], ['savings', 'coins'],
-    ['focus', 'clock'],
+    ['focus', 'clock'], ['deadlines', 'cal'], ['sources', 'target'], ['raise', 'coins'], ['samples', 'globe'], ['lessons', 'doc'], ['vacation', 'sun'],
     ['team', 'users'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
@@ -82,10 +82,10 @@
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
   var NAV_GROUPS = [
     ['', ['home', 'dashboard']],
-    ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'focus', 'tasks', 'calendar']],
-    ['grpMoney', ['money', 'subs', 'savings', 'reports']],
-    ['clients', ['clients', 'projects', 'leads', 'briefs', 'dormant']],
-    ['more', ['tools', 'team', 'portfolio']],
+    ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'focus', 'tasks', 'calendar', 'deadlines']],
+    ['grpMoney', ['money', 'subs', 'savings', 'raise', 'reports']],
+    ['clients', ['clients', 'projects', 'leads', 'briefs', 'dormant', 'sources']],
+    ['more', ['tools', 'team', 'portfolio', 'samples', 'lessons', 'vacation']],
     ['', ['settings', 'about']]
   ];
   function navGrouped(route, cls) {
