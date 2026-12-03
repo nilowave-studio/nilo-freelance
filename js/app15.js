@@ -15,6 +15,7 @@
     agClient: 'Client', agDueDate: 'Due date', agOpen: 'Outstanding',
     moneyTools: 'More money tools',
     avgPayDays: 'Avg. days to get paid', fastPayer: 'fast payer', slowPayer: 'slow payer', daysUnit: 'days',
+    paySpeed: 'Payment speed', paidCount: 'fully paid invoices',
     timebudget: 'Time budgets', tbNote: 'Planned hours per project against the time you actually logged. Set an estimate and catch overruns early.',
     tbPlanned: 'Planned', tbLogged: 'Logged', tbLeft: 'left', tbOver: 'over by', tbSave: 'Save', tbSaved: 'Time budget saved',
     tbNoProjects: 'No projects yet. Add a project first.', tbOf: 'of', hoursUnit: 'h', tbDone: 'Finished projects stay here as a reference.',
@@ -31,6 +32,7 @@
     agClient: 'العميل', agDueDate: 'تاريخ الاستحقاق', agOpen: 'المتبقي',
     moneyTools: 'أدوات مالية إضافية',
     avgPayDays: 'متوسط أيام التحصيل', fastPayer: 'سريع السداد', slowPayer: 'بطيء السداد', daysUnit: 'يوم',
+    paySpeed: 'سرعة السداد', paidCount: 'فاتورة مسددة بالكامل',
     timebudget: 'ميزانيات الوقت', tbNote: 'الساعات المخططة لكل مشروع مقابل الوقت الفعلي المسجل. حدد تقديرًا واكتشف التجاوز مبكرًا.',
     tbPlanned: 'مخطط', tbLogged: 'مسجل', tbLeft: 'متبقٍ', tbOver: 'تجاوز بـ', tbSave: 'حفظ', tbSaved: 'حُفظت ميزانية الوقت',
     tbNoProjects: 'لا مشاريع بعد. أضف مشروعًا أولًا.', tbOf: 'من', hoursUnit: 'س', tbDone: 'المشاريع المنتهية تبقى هنا للمراجعة.',
@@ -99,13 +101,16 @@
     return { avg: arr.reduce(function (a, b) { return a + b; }, 0) / arr.length, count: arr.length };
   }
   var prevClient = views.client;
-  if (typeof prevClient === 'function') views.client = function (id) {
+  if (typeof prevClient === 'function') views.client = function () {
     var h = prevClient.apply(this, arguments);
+    var id = location.hash.split('/')[2] || '';
+    if (!S.find('clients', id)) return h;
     var ps = payStats(id); if (!ps) return h;
-    var chip = ps.avg <= 14 ? ' <span class="chip">' + t('fastPayer') + '</span>' : ps.avg > 30 ? ' <span class="chip">' + t('slowPayer') + '</span>' : '';
-    var row = '<div class="kv"><span>' + t('avgPayDays') + '</span><b>' + nd(Math.round(ps.avg)) + ' ' + t('daysUnit') + chip + '</b></div>';
-    var anchor = '<div class="kv"><span>' + t('billedTotal') + '</span>';
-    return h.indexOf(anchor) >= 0 ? h.replace(anchor, row + anchor) : h;
+    var chip = ps.avg <= 14 ? '<span class="chip">' + t('fastPayer') + '</span>' : ps.avg > 30 ? '<span class="chip">' + t('slowPayer') + '</span>' : '';
+    var card = '<div class="card"><div class="card-h"><h3>' + t('paySpeed') + '</h3>' + chip + '</div>' +
+      '<div class="kv"><span>' + t('avgPayDays') + '</span><b>' + nd(Math.round(ps.avg)) + ' ' + t('daysUnit') + '</b></div>' +
+      '<p class="muted">' + nd(ps.count) + ' ' + t('paidCount') + '</p></div>';
+    return h.indexOf('</div></main>') >= 0 ? h.replace('</div></main>', card + '</div></main>') : h + card;
   };
 
   /* ---------- project time budgets ---------- */
