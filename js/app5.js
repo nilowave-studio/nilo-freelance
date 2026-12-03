@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '8.0.3', date: '2026-12-03',
+      en: ['Fix: the Update now button only appears when an update is actually waiting'],
+      ar: ['إصلاح: زر "حدّث الآن" يظهر فقط عند توفر تحديث فعلًا'] },
     { v: '8.0.2', date: '2026-12-03',
       en: ['The updates section was rebuilt: a clear check button with checking, up-to-date, update-available and updating states shown right inside the card', 'A gold dot on the More tab tells you when an update is waiting', "What's new: the highlights of every version with its date", 'Update now installs the latest version immediately; your data stays on your device'],
       ar: ['قسم التحديثات أصبح أوضح: حالة التحقق والنتيجة تظهران داخل البطاقة مباشرة', 'إشارة ذهبية على تبويب "المزيد" عند توفر تحديث جديد', 'قائمة "ما الجديد" بأهم مزايا كل إصدار وتاريخه', 'زر "حدّث الآن" يجلب أحدث نسخة فورًا وتبقى بياناتك على جهازك'] },

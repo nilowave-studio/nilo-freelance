@@ -1,5 +1,9 @@
 # Changelog
 
+## 8.0.3 - 2026-12-03
+- Fix: the Update now button only appears when an update is actually waiting (the hidden attribute was losing to the button display rule).
+
+
 ## 8.0.2 - 2026-12-03
 - Updates section in Settings rebuilt: the check button now shows its state right inside the card - checking with a spinner, up to date, update available, and updating with a progress bar - instead of toasts.
 - A gold dot appears on the More tab whenever an update is waiting.

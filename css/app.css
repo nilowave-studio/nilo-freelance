@@ -413,3 +413,5 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .upd-log .upd-v b{color:var(--gold)}
 .upd-log ul{margin:6px 0;padding-inline-start:20px}
 .upd-log li{margin:3px 0;font-size:14px}
+
+[hidden]{display:none!important}
