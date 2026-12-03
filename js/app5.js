@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.2.0', date: '2026-12-03',
+      en: ['Focus timer: 25-minute sprints with 5-minute breaks and a daily sprint count', 'Yearly income goal with a progress bar, plus a month-end forecast at your current pace', 'Tax summary for Egypt, Saudi Arabia and the UAE with your yearly numbers and a suggested set-aside (planning figures, not tax advice)', 'Project templates: start a website, brand identity or monthly retainer project with starter tasks in one tap'],
+      ar: ['مؤقت التركيز: جولات 25 دقيقة مع راحات 5 دقائق وعدّاد جولات يومي', 'هدف دخل سنوي مع شريط تقدم، وتوقع لنهاية الشهر بإيقاعك الحالي', 'ملخص ضريبي لمصر والسعودية والإمارات بأرقامك السنوية واقتراح تخصيص (أرقام استرشادية وليست نصيحة ضريبية)', 'قوالب مشاريع: ابدأ مشروع موقع أو هوية بصرية أو عقدًا شهريًا بمهام جاهزة بضغطة واحدة'] },
     { v: '9.1.0', date: '2026-12-03',
       en: ['Subscriptions and renewals: track retainers, hosting and any service you renew, with a WhatsApp reminder to the client', 'Income source on every payment and a by-source comparison in reports', 'Tax-deductible flag on expenses with a yearly total in reports', 'Dashboard alert when recurring invoices are drafted and waiting', 'Shared client pages (proposal, brief, portal) no longer show the install banner'],
       ar: ['الاشتراكات والتجديدات: تتبع الخدمات الشهرية والاستضافة وأي خدمة تجددها مع تذكير العميل واتساب', 'مصدر الدخل في كل عملية ومقارنة حسب المصدر في التقارير', 'علامة قابل للخصم الضريبي على المصروفات مع إجمالي سنوي في التقارير', 'تنبيه في الرئيسية عندما تجهز فواتير متكررة كمسودات', 'صفحات العميل المشتركة (العرض والبريف والبوابة) لم تعد تظهر شريط تثبيت التطبيق'] },

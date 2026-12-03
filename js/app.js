@@ -74,13 +74,14 @@
     ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['proposals', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'],
     ['subs', 'coins'],
+    ['focus', 'clock'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
   var NAV_GROUPS = [
     ['', ['home', 'dashboard']],
-    ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'tasks', 'calendar']],
+    ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'focus', 'tasks', 'calendar']],
     ['grpMoney', ['money', 'subs', 'reports']],
     ['clients', ['clients', 'projects', 'leads', 'briefs']],
     ['more', ['tools', 'portfolio']],
