@@ -377,3 +377,20 @@ body:has(.upd-banner) #app{padding-top:46px}
 .route-in,.nh-rays,.nh-sun,.nb-l,.nh-hero>*,.nh-stats>div,.cards>.nh-card{animation:none !important}
 .nh-btn,.nh-card,.nh-link,.tab-home .ic{transition:none !important}
 }
+
+/* v7.2: brand icons on link buttons + About page footer */
+.btn.blink{gap:9px}
+.btn.blink .bic{width:18px;height:18px;flex:none;color:var(--gold)}
+.btn.blink:hover .bic{color:var(--gold2)}
+.ab-foot{margin:26px 0 8px;padding:24px 18px 18px;border-top:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative}
+.ab-foot::before{content:"";position:absolute;top:-1px;inset-inline:30%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ab-foot-brand{display:flex;align-items:center;gap:12px;text-align:start}
+.ab-mark{width:38px;height:38px;flex:none}
+.ab-foot-brand b{display:block;font-family:"Cormorant Garamond",Cairo,serif;font-weight:500;font-size:22px;letter-spacing:.05em;line-height:1.1}
+.ab-foot-brand small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.ab-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ab-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--mute);font-size:13px;font-weight:600;min-height:34px}
+.ab-chip .fi,.ab-chip .bic{width:15px;height:15px;flex:none;color:var(--gold)}
+a.ab-chip:hover{border-color:var(--gold);color:var(--text)}
+.ab-sign{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;margin:2px 0 0}
+[dir=rtl] .ab-sign,[dir=rtl] .ab-foot-brand b{letter-spacing:0}

@@ -21,8 +21,8 @@ const LIVE = 'https://nilowave-studio.github.io/nilo-freelance/index.html';
   // 0. Live files are v7
   const swp = await browser.newPage();
   const swSrc = await swp.goto('https://nilowave-studio.github.io/nilo-freelance/sw.js?v=7').then(r => r.text());
-  assert(swSrc.includes('nilo-freelance-v7.1.0') && swSrc.includes('home.js'), 'live sw still old');
-  ok('live service worker is v7.1.0 and caches js/home.js');
+  assert(swSrc.includes('nilo-freelance-v7.2.0') && swSrc.includes('home.js'), 'live sw still old');
+  ok('live service worker is v7.2.0 and caches js/home.js');
   await swp.close();
 
   // 1. Home is the live landing screen (AR, 390px)

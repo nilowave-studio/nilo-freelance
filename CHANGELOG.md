@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.2.0 - 2026-12-03
+- About page: every link button (WhatsApp, Instagram, LinkedIn, YouTube, TikTok, Pinterest) now carries its official brand icon beside the label.
+- About page: the version block at the bottom is now a proper footer with the studio mark, a tag/version chip, a license chip, a GitHub source chip and the studio sign-off. Works in all 8 languages, RTL and both themes.
+
 ## 7.1.0 - 2026-12-03
 - Home is now the middle button of the mobile tab bar (Invoices, Time, Home, Money, More), shown as a raised gold sun.
 - The Nile waves flow across the whole home screen, edge to edge behind the content, instead of sitting inside the top card.

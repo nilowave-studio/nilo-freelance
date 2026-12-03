@@ -180,7 +180,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert(abLangs.length === 0, JSON.stringify(abLangs)); ok('about/founder strings present in all 8 languages');
 
   // 14. Version bumps
-  assert(await p.evaluate(() => NiloData.VERSION === '7.1.0'), 'VERSION'); ok('app version is 7.1.0');
+  assert(await p.evaluate(() => NiloData.VERSION === '7.2.0'), 'VERSION'); ok('app version is 7.2.0');
 
   // 15. Print view unaffected: no drawer/top in print shell
   const docId = await p.evaluate(() => NiloStore.state.documents[0].id);
