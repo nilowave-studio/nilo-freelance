@@ -73,6 +73,7 @@
   var NAV = [
     ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['proposals', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'],
+    ['subs', 'coins'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
@@ -80,7 +81,7 @@
   var NAV_GROUPS = [
     ['', ['home', 'dashboard']],
     ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'tasks', 'calendar']],
-    ['grpMoney', ['money', 'reports']],
+    ['grpMoney', ['money', 'subs', 'reports']],
     ['clients', ['clients', 'projects', 'leads', 'briefs']],
     ['more', ['tools', 'portfolio']],
     ['', ['settings', 'about']]
@@ -569,12 +570,14 @@
       '<div class="two">' + f(t('amount'), inp('amount', x.amount, 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('currency'), sel('currency', curOpts(), x.currency || s.settings.baseCurrency)) + '</div>' +
       f(t('date'), inp('date', x.date || C.todayISO(), 'date')) +
       (x.kind === 'income' ? f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) +
+        f(t('srcTitle'), sel('source', ['direct', 'upwork', 'fiverr', 'freelancer', 'khamsat', 'mostaql', 'other'].map(function (k) { return [k, t('src_' + k)]; }), x.source || 'direct')) +
         f(t('project'), sel('projectId', [['', '—']].concat(s.projects.map(function (p) { return [p.id, p.name]; })), x.projectId)) +
         f(t('feePreset'), '<select data-feepreset>' + DT.FEE_PRESETS.map(function (p) { return '<option value="' + p.id + '">' + esc(p.id === 'none' ? t('noTax') : p.id) + '</option>'; }).join('') + '</select>') +
         '<div class="two">' + f(t('feePct'), inp('feePct', x.feePct || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('feeFixed'), inp('feeFixed', x.feeFixed || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
         '<p class="muted">' + t('feeNote') + (Number(x.feePct) || Number(x.feeFixed) ? ' · ' + t('netAfterFees') + ': ' + money(C.txNet(x), x.currency || s.settings.baseCurrency) : '') + '</p>' :
         f(t('category'), sel('category', CATS.map(function (c) { return [c, catLabel(c)]; }), x.category || 'other')) +
-        f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId))) +
+        f(t('client'), sel('clientId', [['', '—']].concat(s.clients.map(function (c) { return [c.id, c.name]; })), x.clientId)) +
+        '<label class="chip-check"><input type="checkbox" name="deductible"' + (x.deductible ? ' checked' : '') + '> ' + t('deductible') + '</label>') +
       f(t('description'), inp('note', x.note)) +
       (x.kind === 'income' ? '' : f(t('receipt'), '<input type="file" id="receipt-file" accept="image/*">' + (x.receipt ? '<small class="muted">✓</small>' : '')));
   }
@@ -585,7 +588,7 @@
       var rec = (existing && existing.receipt) || '';
       if (NiloUI.pendingReceipt) rec = NiloUI.pendingReceipt;
       NiloUI.pendingReceipt = undefined;
-      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', projectId: d.projectId || '', note: d.note, receipt: rec, feePct: Number(d.feePct) || 0, feeFixed: Number(d.feeFixed) || 0 }));
+      S.upsert('transactions', Object.assign({}, existing || {}, { kind: d.kind, amount: amt, currency: d.currency, date: d.date, category: d.category || '', clientId: d.clientId || '', projectId: d.projectId || '', note: d.note, receipt: rec, feePct: Number(d.feePct) || 0, feeFixed: Number(d.feeFixed) || 0, source: d.source || (existing && existing.source) || '', deductible: d.kind === 'expense' ? !!d.deductible : !!(existing && existing.deductible) }));
       render();
     };
   }

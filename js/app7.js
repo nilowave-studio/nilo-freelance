@@ -133,6 +133,7 @@
   function hideBanner() { var b = document.getElementById('install-banner'); if (b) b.remove(); }
 
   function showBanner() {
+    if (/^#\/(pview|portal|brief)\//.test(location.hash)) return false; /* v9.1: never on client-facing shared pages */
     if (isInstalled() || isDismissed()) return false;
     var m = document.getElementById('modal');
     if (m && m.classList.contains('open')) return false;

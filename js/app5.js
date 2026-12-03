@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.1.0', date: '2026-12-03',
+      en: ['Subscriptions and renewals: track retainers, hosting and any service you renew, with a WhatsApp reminder to the client', 'Income source on every payment and a by-source comparison in reports', 'Tax-deductible flag on expenses with a yearly total in reports', 'Dashboard alert when recurring invoices are drafted and waiting', 'Shared client pages (proposal, brief, portal) no longer show the install banner'],
+      ar: ['الاشتراكات والتجديدات: تتبع الخدمات الشهرية والاستضافة وأي خدمة تجددها مع تذكير العميل واتساب', 'مصدر الدخل في كل عملية ومقارنة حسب المصدر في التقارير', 'علامة قابل للخصم الضريبي على المصروفات مع إجمالي سنوي في التقارير', 'تنبيه في الرئيسية عندما تجهز فواتير متكررة كمسودات', 'صفحات العميل المشتركة (العرض والبريف والبوابة) لم تعد تظهر شريط تثبيت التطبيق'] },
     { v: '9.0.0', date: '2026-12-03',
       en: ['Proposal links now let the client accept with their name and a drawn signature, then send the acceptance back on WhatsApp or email', 'Client intake: build a quick brief form and send it as a self-contained link - the answers come back ready to paste', 'Client reviews: ask for a review after delivery, record stars and words, and push the best ones to your portfolio', 'Communication log per client: calls, emails, meetings and notes in one timeline'],
       ar: ['رابط العرض أصبح يتيح للعميل القبول باسمه وتوقيعه ثم يرسل القبول واتساب أو بريدًا', 'استقبال العملاء: أنشئ استمارة بريف سريعة وأرسلها برابط مكتفٍ ذاتيًا - والإجابات ترجع جاهزة', 'تقييمات العملاء: اطلب تقييمًا بعد التسليم وسجّل النجوم والكلمات وأضف أفضلها للبورتفوليو', 'سجل تواصل لكل عميل: مكالمات ورسائل واجتماعات وملاحظات في خط زمني واحد'] },
