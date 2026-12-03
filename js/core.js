@@ -468,7 +468,7 @@
       if (last && d.dueDate && last > d.dueDate) { late++; lateDays += daysBetween(d.dueDate, last); } else onTime++;
     });
     var total = onTime + late;
-    var score = total === 0 ? null : round2(5 * (onTime + Math.max(0, late - lateDays / Math.max(1, late) / 15)) / total * 10) / 10;
+    var score = total === 0 ? null : Math.round(5 * (onTime + Math.max(0, late - lateDays / Math.max(1, late) / 15)) / total * 10) / 10;
     return { onTime: onTime, late: late, unpaid: unpaid, avgLate: late ? Math.round(lateDays / late) : 0, score: score };
   }
 

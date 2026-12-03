@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.7.2', date: '2026-12-03',
+      en: ['Fix: the payment-commitment score on the client page now shows one clean decimal (3.3/5 instead of a long fraction)'],
+      ar: ['إصلاح: تقييم الالتزام بالدفع في صفحة العميل يظهر الآن بخانة عشرية واحدة واضحة (3.3/5 بدلًا من كسر طويل)'] },
     { v: '9.7.1', date: '2026-12-03',
       en: ['Sidebar footer redesign: Nilo app links now show as proper cards with icons, and the brand line is tidier'],
       ar: ['تصميم جديد لتذييل القائمة الجانبية: روابط تطبيقات نيلو كبطاقات واضحة بأيقونات، وسطر الهوية أجمل'] },
