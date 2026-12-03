@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.6.1', date: '2026-12-03',
+      en: ['About page: Nilowave social links now list only verified Nilowave accounts (YouTube, Instagram, TikTok, Gumroad, Payhip, Ko-fi)'],
+      ar: ['صفحة عن التطبيق: روابط Nilowave تعرض الآن الحسابات الرسمية المؤكدة فقط (يوتيوب وإنستجرام وتيك توك والمتاجر)'] },
     { v: '9.6.0', date: '2026-12-03',
       en: ['Acquisition channel per client: record how each client found you, and a new report shows income by channel'],
       ar: ['قناة الاكتساب لكل عميل: سجّل كيف وصل إليك كل عميل، وتقرير جديد يعرض الدخل حسب القناة'] },
