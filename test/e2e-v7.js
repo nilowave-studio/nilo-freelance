@@ -26,7 +26,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   let hm = await p.evaluate(() => {
     const q = s => document.querySelector(s);
     return {
-      hero: !!q('.nh-hero'), sun: !!q('.nh-sun'), rays: !!q('.nh-rays'), waves: !!q('.nh-waves'),
+      hero: !!q('.nh-hero'), sun: !!q('.nh-sun'), rays: !!q('.nh-rays'), waves: !!q('#nh-bg .nb-l'),
       kicker: (q('.nh-kicker') || {}).textContent || '',
       title: (q('.nh-title') || {}).textContent || '',
       cards: document.querySelectorAll('.nh-card').length,
@@ -47,10 +47,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   let mo = await p.evaluate(() => ({
     rays: getComputedStyle(document.querySelector('.nh-rays')).animationName,
     sun: getComputedStyle(document.querySelector('.nh-sun')).animationName,
-    wave: getComputedStyle(document.querySelector('.nh-waves .nw1')).animationName,
+    wave: getComputedStyle(document.querySelector('#nh-bg .nb-l')).animationName,
     body: getComputedStyle(document.body).animationName
   }));
-  assert(mo.rays === 'raysSpin' && mo.sun === 'sunBreath' && mo.wave === 'waveFlow' && mo.body === 'none', JSON.stringify(mo));
+  assert(mo.rays === 'raysSpin' && mo.sun === 'sunBreath' && (mo.wave === 'nbSlide' || mo.wave === 'nbSlideR') && mo.body === 'none', JSON.stringify(mo));
   ok('motion layer live: raysSpin + sunBreath + waveFlow; global motif steps back on home');
 
   // 2b. Global wave drift still animates on inner pages
@@ -110,7 +110,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   let rm = await pr.evaluate(() => ({
     rays: getComputedStyle(document.querySelector('.nh-rays')).animationName,
     sun: getComputedStyle(document.querySelector('.nh-sun')).animationName,
-    wave: getComputedStyle(document.querySelector('.nh-waves .nw1')).animationName,
+    wave: getComputedStyle(document.querySelector('#nh-bg .nb-l')).animationName,
     routeIn: !!document.querySelector('#app .content.route-in'),
     hero: !!document.querySelector('.nh-hero')
   }));
@@ -136,6 +136,27 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     await px.close();
   }
   ok('fr/hi/ur home headlines render in-language');
+
+  // 8. v7.1: Home in the middle of the tab bar, raised; full-screen waves; brand footer; off-home cleanup
+  for (const lang of ['ar', 'en', 'fr', 'ur']) {
+    const pp = await open('?sample=' + lang);
+    const m = await pp.evaluate(() => {
+      const tabs = [...document.querySelectorAll('.tabbar .tab')];
+      const bg = document.getElementById('nh-bg'), r = bg.getBoundingClientRect();
+      return { n: tabs.length, mid: tabs.indexOf(document.querySelector('.tab-home')), midActive: document.querySelector('.tab-home').classList.contains('active'), hrefs: tabs.map(a => a.getAttribute('href')),
+        bgFull: r.width >= innerWidth && r.height >= innerHeight, layers: bg.querySelectorAll('.nb-l').length, heroWaves: !!document.querySelector('.nh-hero .nh-waves'),
+        foot: !!document.querySelector('.nh-end .nh-mark') && document.querySelectorAll('.nh-link').length === 2, ov: document.documentElement.scrollWidth - innerWidth };
+    });
+    assert(m.n === 5 && m.mid === 2 && m.midActive && m.bgFull && m.layers === 5 && !m.heroWaves && m.foot && m.ov <= 0, lang + JSON.stringify(m));
+    assert(JSON.stringify(m.hrefs) === JSON.stringify(['#/documents', '#/time', '#/home', '#/money', '#/more']), JSON.stringify(m.hrefs));
+    await go(pp, '#/time');
+    const off = await pp.evaluate(() => ({ bg: !!document.getElementById('nh-bg'), homeActive: document.querySelector('.tab-home').classList.contains('active'), act: document.querySelector('.tab.active').getAttribute('href') }));
+    assert(!off.bg && !off.homeActive && off.act === '#/time', JSON.stringify(off));
+    await go(pp, '#/tasks');
+    assert(await pp.evaluate(() => document.querySelector('.tab.active').getAttribute('href') === '#/more'), 'more active');
+    await pp.close();
+  }
+  ok('v7.1: Home centered (Invoices, Time, Home, Money, More), raised; full-screen waves; brand footer; active state correct (ar/en/fr/ur)');
 
   assert(errors.length === 0, 'page errors: ' + errors.join(' | '));
   ok('no page errors across all checks');

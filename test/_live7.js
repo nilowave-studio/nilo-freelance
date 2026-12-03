@@ -21,8 +21,8 @@ const LIVE = 'https://nilowave-studio.github.io/nilo-freelance/index.html';
   // 0. Live files are v7
   const swp = await browser.newPage();
   const swSrc = await swp.goto('https://nilowave-studio.github.io/nilo-freelance/sw.js?v=7').then(r => r.text());
-  assert(swSrc.includes('nilo-freelance-v7.0.0') && swSrc.includes('home.js'), 'live sw still old');
-  ok('live service worker is v7.0.0 and caches js/home.js');
+  assert(swSrc.includes('nilo-freelance-v7.1.0') && swSrc.includes('home.js'), 'live sw still old');
+  ok('live service worker is v7.1.0 and caches js/home.js');
   await swp.close();
 
   // 1. Home is the live landing screen (AR, 390px)
@@ -47,9 +47,9 @@ const LIVE = 'https://nilowave-studio.github.io/nilo-freelance/index.html';
   let mo = await p.evaluate(() => ({
     rays: getComputedStyle(document.querySelector('.nh-rays')).animationName,
     sun: getComputedStyle(document.querySelector('.nh-sun')).animationName,
-    wave: getComputedStyle(document.querySelector('.nh-waves .nw1')).animationName
+    wave: getComputedStyle(document.querySelector('#nh-bg .nb-l')).animationName
   }));
-  assert(mo.rays === 'raysSpin' && mo.sun === 'sunBreath' && mo.wave === 'waveFlow', JSON.stringify(mo));
+  assert(mo.rays === 'raysSpin' && mo.sun === 'sunBreath' && (mo.wave === 'nbSlide' || mo.wave === 'nbSlideR'), JSON.stringify(mo));
   ok('live motion: raysSpin + sunBreath + waveFlow');
 
   // 3. Dashboard intact, global drift back on inner pages

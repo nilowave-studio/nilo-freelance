@@ -122,10 +122,23 @@
   });
 
   /* ---------- Home view ---------- */
-  var WAVES = '<svg class="nh-waves" viewBox="0 0 720 60" fill="none" aria-hidden="true">' +
-    '<path class="nw1" d="M0 30c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#3f7d8c" stroke-width="2" opacity=".55"/>' +
-    '<path class="nw2" d="M0 42c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#c9a24b" stroke-width="2" opacity=".4"/>' +
-    '<path class="nw3" d="M0 18c60-24 120-24 180 0s120 24 180 0 120-24 180 0 120 24 180 0" stroke="#e8d5a3" stroke-width="1.5" opacity=".28"/></svg>';
+  /* Full-screen Nile waves: one fixed layer behind the whole screen (added to <body> on the home route only).
+     Each layer is a repeating sine path twice the screen wide that slides by exactly half its width, so the loop is seamless. */
+  function wavePath(y, amp, period) {
+    var d = 'M0 ' + y, n = Math.round(2880 / period);
+    for (var i = 0; i < n; i++) d += (i === 0 ? ' q' + period / 4 + ' ' + (-amp) + ' ' + period / 2 + ' 0' : ' t' + period / 2 + ' 0');
+    return d;
+  }
+  var WLAYERS = [[120, 34, 480, '#3f7d8c', 'nb-a', 60, 1.6], [300, 46, 720, '#c9a24b', 'nb-b', 80, 1.4], [480, 30, 360, '#e8d5a3', 'nb-c', 52, 1.2], [640, 52, 960, '#3f7d8c', 'nb-a', 95, 1.6], [770, 36, 540, '#c9a24b', 'nb-b', 70, 1.4]];
+  var BG_HTML = WLAYERS.map(function (w, i) {
+    return '<svg class="nb-l ' + w[4] + '" style="--nb-dur:' + w[5] + 's;' + (i % 2 ? 'animation-direction:reverse;' : '') + '" viewBox="0 0 2880 800" preserveAspectRatio="none" aria-hidden="true"><path d="' + wavePath(w[0], w[1], w[2]) + '" fill="none" stroke="' + w[3] + '" stroke-width="' + w[6] + '" vector-effect="non-scaling-stroke"/></svg>';
+  }).join('');
+  function syncBg(on) {
+    var el = document.getElementById('nh-bg');
+    if (on && !el) { el = document.createElement('div'); el.id = 'nh-bg'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = BG_HTML; document.body.appendChild(el); }
+    else if (!on && el) el.remove();
+  }
+  var MARK = '<svg class="nh-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/><path d="M6 50c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg>';
 
   var TOOLS = [
     ['#/doc/new-invoice', 'doc', 'newInvoice', 'homeNewInvoiceD'],
@@ -145,7 +158,7 @@
       '<div class="nh-actions"><a class="nh-btn nh-gold" href="#/doc/new-invoice">' + esc(t('newInvoice')) + '</a>' +
       '<a class="nh-btn nh-ghost" href="#/dashboard">' + esc(t('dashboard')) + '</a></div>' +
       '<a class="dsearch nh-search" href="#/search">' + U.icon('search') + '<span>' + esc(t('homeSearch')) + '</span></a>' +
-      WAVES + '</section>';
+      '</section>';
     h += '<div class="nh-stats"><div><b>' + U.nd(D.LANGS.length) + '</b><small>' + esc(t('homeStatLangs')) + '</small></div>' +
       '<div><b>' + U.nd(D.CURRENCIES.length) + '</b><small>' + esc(t('homeStatCur')) + '</small></div>' +
       '<div><b>' + U.nd(100) + '%</b><small>' + esc(t('homeStatOff')) + '</small></div></div>';
@@ -153,9 +166,13 @@
       '<div class="cards">' + TOOLS.map(function (c) {
         return '<a class="card click nh-card" href="' + c[0] + '"><div class="linkcard">' + U.icon(c[1]) + '<div><h3>' + esc(t(c[2])) + '</h3><small>' + esc(t(c[3])) + '</small></div></div></a>';
       }).join('') + '</div>';
-    h += '<div class="nh-end"><p>' + esc(t('homeEnd')) + '</p><div class="row wrap" style="justify-content:center">' +
-      '<a class="nh-btn nh-ghost" href="https://nilowave.pages.dev" target="_blank" rel="noopener">' + esc(t('homeVisit')) + '</a>' +
-      '<a class="nh-btn nh-ghost" href="#/about">' + esc(t('homeAbout')) + '</a></div></div>';
+    h += '<footer class="nh-end"><div class="nh-end-brand">' + MARK + '<b>Nilowave Studio</b></div>' +
+      '<p class="nh-end-tag">' + esc(t('homeKicker')) + '</p>' +
+      '<p class="nh-end-txt">' + esc(t('homeEnd')) + '</p>' +
+      '<div class="nh-links">' +
+      '<a class="nh-link" href="https://nilowave.pages.dev" target="_blank" rel="noopener">' + U.icon('globe') + '<span><b>' + esc(t('homeVisit')) + '</b><small>nilowave.pages.dev</small></span><i class="nh-arr" aria-hidden="true">\u2197</i></a>' +
+      '<a class="nh-link" href="#/about">' + U.icon('info') + '<span><b>' + esc(t('homeAbout')) + '</b><small>Nilo Freelance ' + esc(D.VERSION) + '</small></span><i class="nh-arr" aria-hidden="true">\u203A</i></a>' +
+      '</div></footer>';
     return U.shell('home', h);
   };
 
@@ -168,6 +185,7 @@
   U.afterRender = function (name, parts) {
     if (prevAfter) prevAfter(name, parts);
     document.body.classList.toggle('route-home', name === 'home');
+    syncBg(name === 'home');
     if (name !== lastRoute && !reducedMotion()) {
       var c = document.querySelector('#app .content');
       if (c) { c.classList.remove('route-in'); void c.offsetWidth; c.classList.add('route-in'); }

@@ -75,7 +75,7 @@
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
-  var MOBILE_NAV = ['home', 'documents', 'time', 'money'];
+  var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
   var NAV_GROUPS = [
     ['', ['home', 'dashboard']],
@@ -108,7 +108,7 @@
     var side = searchLink + navGrouped(route, 'nav-item');
     var bottom = MOBILE_NAV.map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
-      return '<a class="tab' + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
+      return '<a class="tab' + (k === 'home' ? ' tab-home' : '') + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
       '<div class="side-foot">' + esc(t('tagline')) + '</div></aside>' +

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.1.0 - 2026-12-03
+- Home is now the middle button of the mobile tab bar (Invoices, Time, Home, Money, More), shown as a raised gold sun.
+- The Nile waves flow across the whole home screen, edge to edge behind the content, instead of sitting inside the top card.
+- New Nilowave brand footer on the home screen: studio mark, tagline and two link cards.
+
 ## 7.0.0 - 2026-12-03
 - Home screen: a landing page styled after the Nilowave website - gold sun with rotating rays, "From the land of the Nile to the world", Nile waves, big search entry, quick stats and the six tools you use every day. In all 8 languages with RTL, in dark and light themes. It is the new first screen; the dashboard keeps its place in the navigation.
 - Richer motion everywhere: staggered hero entrance, breathing sun, flowing waves, page transitions on every route change, hover lift on buttons and clickable cards, and a livelier tab bar. All of it is skipped when the device asks for reduced motion.

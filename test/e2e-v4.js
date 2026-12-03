@@ -156,14 +156,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   // 8. In-app update UI: settings card + banner
   p = await open('?sample=en#/settings');
-  const upd = await p.evaluate(() => document.body.textContent.includes('Updates') && document.body.textContent.includes('7.0.0'));
+  const upd = await p.evaluate(() => document.body.textContent.includes('Updates') && document.body.textContent.includes('7.1.0'));
   assert(upd, 'settings updates card'); ok('settings shows Updates card with current version');
   await p.evaluate(() => NiloUI.showUpdateBanner()); await wait(200);
   const banner = await p.evaluate(() => { const b = document.getElementById('upd-banner'); return b && b.textContent.includes('Update available'); });
   assert(banner, 'banner'); ok('update banner renders with one-tap update button');
   await p.screenshot({ path: '/tmp/shots/v4-update-390.png' });
   const swSrc = await p.evaluate(() => fetch('sw.js').then(r => r.text()));
-  assert(swSrc.includes("SKIP_WAITING") && swSrc.includes('nilo-freelance-v7.0.0'), 'sw'); ok('service worker handles SKIP_WAITING and caches v7.0.0 shell');
+  assert(swSrc.includes("SKIP_WAITING") && swSrc.includes('nilo-freelance-v7.1.0'), 'sw'); ok('service worker handles SKIP_WAITING and caches v7.1.0 shell');
 
   assert(errors.length === 0, 'page errors: ' + errors.join(' | ')); ok('no page errors');
   console.log(passed + ' v4 e2e checks passed');
