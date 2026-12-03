@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.7.0', date: '2026-12-03',
+      en: ['Invoice aging report: unpaid invoices grouped by how long they have been waiting, so you know who to chase first', 'Payment-speed score on each client page: average days from invoice to full payment, with fast/slow payer flag', 'Time budgets: planned hours per project against logged time, with what is left or overrun', 'Weekly digest: your last 7 days of income, expenses, payments and invoices, with a printable version'],
+      ar: ['تقرير أعمار المستحقات: الفواتير غير المدفوعة مجمعة حسب مدة الانتظار لتعرف من تطالب أولًا', 'مؤشر سرعة السداد في صفحة كل عميل: متوسط الأيام من الفاتورة حتى السداد الكامل مع وسم سريع/بطيء', 'ميزانيات الوقت: الساعات المخططة لكل مشروع مقابل الوقت المسجل مع المتبقي أو التجاوز', 'موجز الأسبوع: آخر 7 أيام من الدخل والمصروفات والدفعات والفواتير مع نسخة قابلة للطباعة'] },
     { v: '9.6.2', date: '2026-12-03',
       en: ['Real brand icons for Gumroad, Payhip and Ko-fi in the About page links'],
       ar: ['أيقونات حقيقية لـ Gumroad وPayhip وKo-fi في روابط صفحة عن التطبيق'] },
