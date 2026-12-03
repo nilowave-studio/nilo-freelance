@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.8.2', date: '2026-12-03',
+      en: ['Header logo is now a small briefcase over the gold wave'],
+      ar: ['شعار الشريط العلوي: حقيبة صغيرة مع الموجة الذهبية'] },
     { v: '9.8.1', date: '2026-12-03',
       en: ['New home emblem: an animated gold briefcase with a rising coin replaces the sun'],
       ar: ['شعار جديد في الرئيسية: حقيبة عمل ذهبية متحركة مع عملة صاعدة بدل الشمس'] },
