@@ -415,3 +415,6 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .upd-log li{margin:3px 0;font-size:14px}
 
 [hidden]{display:none!important}
+/* v9.4.0: cross-app switcher link */
+.app-switch{display:block;margin-bottom:6px;color:var(--acc,#C9A24B);font-weight:600;text-decoration:none}
+.app-switch:hover{text-decoration:underline}

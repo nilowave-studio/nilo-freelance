@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.4.0', date: '2026-12-03',
+      en: ['Five new ready replies in the message helper: delivery-delay notice, out-of-scope change, review request, new-client welcome, dormant-client follow-up', 'Dormant clients: clients quiet past your threshold, with a ready follow-up message', 'Savings plan: reserve a percentage of every payment toward a goal with a progress tracker', 'App switcher: jump to Nilo Finishes from the menu footer'],
+      ar: ['خمسة ردود جاهزة جديدة في مساعد الرسائل: إخطار تأخير التسليم وتعديل خارج النطاق وطلب تقييم وترحيب بعميل جديد ومتابعة عميل سابق', 'العملاء الخاملون: عملاء توقفوا عن التعامل بعد الحد الذي تضبطه، مع رسالة متابعة جاهزة', 'خطة الادخار: خصص نسبة من كل دفعة لهدف معين مع متابعة التقدم', 'مبدل التطبيقات: انتقل إلى Nilo Finishes من أسفل القائمة'] },
     { v: '9.3.0', date: '2026-12-03',
       en: ["Team: add assistants and partners with profit shares, and see the split of this year's profit on the team page and in reports (internal record, nothing is paid automatically)", 'Bilingual agreement PDF: print any agreement in Arabic and English, each language on its own page', 'Message helper on the tools page: pick a situation, fill the blanks, and open the ready message in WhatsApp or email - you always review before sending'],
       ar: ['الفريق: أضف المساعدين والشركاء بحصص من الربح وشاهد تقسيم ربح السنة في صفحة الفريق والتقارير (سجل داخلي، لا يُدفع شيء تلقائيًا)', 'PDF ثنائي اللغة للاتفاقيات: اطبع أي اتفاقية بالعربية والإنجليزية، كل لغة في صفحة', 'مساعد الرسائل في صفحة الأدوات: اختر الموقف واملأ الفراغات وافتح الرسالة الجاهزة في واتساب أو البريد - أنت تراجع دائمًا قبل الإرسال'] },

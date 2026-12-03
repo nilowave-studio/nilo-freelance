@@ -72,8 +72,8 @@
   /* ---------- Layout ---------- */
   var NAV = [
     ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['proposals', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
-    ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'],
-    ['subs', 'coins'],
+    ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'], ['briefs', 'sign'], ['dormant', 'clock'],
+    ['subs', 'coins'], ['savings', 'coins'],
     ['focus', 'clock'],
     ['team', 'users'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
@@ -83,8 +83,8 @@
   var NAV_GROUPS = [
     ['', ['home', 'dashboard']],
     ['grpWork', ['documents', 'proposals', 'agreements', 'time', 'focus', 'tasks', 'calendar']],
-    ['grpMoney', ['money', 'subs', 'reports']],
-    ['clients', ['clients', 'projects', 'leads', 'briefs']],
+    ['grpMoney', ['money', 'subs', 'savings', 'reports']],
+    ['clients', ['clients', 'projects', 'leads', 'briefs', 'dormant']],
     ['more', ['tools', 'team', 'portfolio']],
     ['', ['settings', 'about']]
   ];
@@ -114,7 +114,7 @@
       return '<a class="tab' + (k === 'home' ? ' tab-home' : '') + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
     return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
-      '<div class="side-foot">' + esc(t('tagline')) + '</div></aside>' +
+      '<div class="side-foot"><a class="app-switch" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + esc(t('switchToFinishes')) + '</a>' + esc(t('tagline')) + '</div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
       '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
       '<button type="button" class="iconbtn" data-act="v5-menu" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button></header>' +
@@ -125,7 +125,7 @@
       '<button type="button" class="iconbtn" data-act="v5-menu-close" aria-label="' + esc(t('close')) + '">×</button></div>' +
       '<a class="dsearch" href="#/search">' + icon('search') + '<span>' + esc(t('searchAll')) + '</span></a>' +
       '<nav>' + navGrouped(route, 'd-item') + '</nav>' +
-      '<div class="side-foot">' + esc(t('tagline')) + '</div></aside></div></div>';
+      '<div class="side-foot"><a class="app-switch" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + esc(t('switchToFinishes')) + '</a>' + esc(t('tagline')) + '</div></aside></div></div>';
   }
 
   /* ---------- Modal ---------- */

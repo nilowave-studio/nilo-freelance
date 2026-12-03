@@ -44,6 +44,56 @@
       tr: 'Merhaba {name}, {project} üzerindeki yeni talebiniz hakkında: Bu, anlaştığımız kapsamın dışına çıkıyor, bu nedenle bir değişiklik emri gerekiyor. Ek maliyet {amount} ve teslim tarihi {date} oluyor. Onayınızla hemen başlıyorum. {business}',
       hi: 'नमस्ते {name}, {project} पर आपके नए अनुरोध के बारे में: यह हमारी सहमति से परे है, इसलिए इसके लिए एक परिवर्तन आदेश आवश्यक है। अतिरिक्त लागत {amount} है और डिलीवरी की तारीख {date} हो जाएगी। आपकी पुष्टि मिलते ही मैं शुरू कर दूंगा। {business}',
       ur: 'ہیلو {name}، {project} پر آپ کی نئی درخواست کے بارے میں: یہ ہمارے اتفاق سے باہر ہے، اس لیے اس کے لیے تبدیلی کا آرڈر درکار ہے۔ اضافی لاگت {amount} ہے اور ڈیلیوری کی تاریخ {date} ہو جائے گی۔ آپ کی تصدیق ملتے ہی میں شروع کر دوں گا۔ {business}'
+    },
+    delay: {
+      ar: 'مرحباً {name}، أحب أن أخطرك مبكرًا: تسليم {project} سيتأخر عن موعده ({date}) لظرف خارج عن إرادتي. أعمل على تقليل التأخير لأقصى حد وسأرسل لك موعدًا جديدًا خلال يومين. شكرًا لتفهمك. {business}',
+      en: 'Hello {name}, an early heads-up: the delivery of {project} will slip past its date ({date}) due to circumstances beyond my control. I am minimizing the delay and will send you a new date within two days. Thank you for understanding. {business}',
+      fr: 'Bonjour {name}, je préfère vous prévenir tôt : la livraison de {project} dépassera la date prévue ({date}) pour des raisons indépendantes de ma volonté. Je limite le retard et vous enverrai une nouvelle date sous deux jours. Merci de votre compréhension. {business}',
+      es: 'Hola {name}, prefiero avisarte con tiempo: la entrega de {project} se retrasará de su fecha ({date}) por circunstancias ajenas a mi voluntad. Estoy minimizando el retraso y te enviaré una nueva fecha en dos días. Gracias por tu comprensión. {business}',
+      de: 'Hallo {name}, eine frühe Mitteilung: Die Lieferung von {project} wird den Termin ({date}) aufgrund von Umständen außerhalb meiner Kontrolle überschreiten. Ich halte die Verzögerung so kurz wie möglich und sende Ihnen innerhalb von zwei Tagen einen neuen Termin. Danke für Ihr Verständnis. {business}',
+      tr: 'Merhaba {name}, erken haber vermek isterim: {project} teslimi, elimde olmayan nedenlerle tarihini ({date}) aşacak. Gecikmeyi en aza indiriyorum ve iki gün içinde yeni bir tarih göndereceğim. Anlayışınız için teşekkürler. {business}',
+      hi: 'नमस्ते {name}, पहले से सूचित करना चाहूंगा: {project} की डिलीवरी मेरे बस से बाहर की परिस्थितियों से अपनी तारीख ({date}) से आगे जाएगी। मैं देरी कम से कम कर रहा हूं और दो दिनों में नई तारीख भेजूंगा। समझने के लिए धन्यवाद। {business}',
+      ur: 'ہیلو {name}، پہلے سے آگاہ کرنا چاہوں گا: {project} کی ترسیل مجبوری کے باعث اپنی تاریخ ({date}) سے آگے جائے گی۔ میں تاخیر کم سے کم کر رہا ہوں اور دو دنوں میں نئی تاریخ بھیجوں گا۔ سمجھنے کا شکریہ۔ {business}'
+    },
+    scope: {
+      ar: 'مرحباً {name}، التعديل المطلوب على {project} يقع خارج نطاق العمل المتفق عليه. يسعدني تنفيذه كبند إضافي بتكلفة {amount}، أو نجد بديلًا ضمن النطاق الحالي. أخبرني بما تفضل. {business}',
+      en: 'Hello {name}, the requested change to {project} falls outside our agreed scope. I am happy to do it as an extra item for {amount}, or we can find an alternative within the current scope. Let me know which you prefer. {business}',
+      fr: 'Bonjour {name}, la modification demandée sur {project} sort de notre périmètre convenu. Je peux la réaliser en supplément pour {amount}, ou trouver une alternative dans le périmètre actuel. Dites-moi ce que vous préférez. {business}',
+      es: 'Hola {name}, el cambio solicitado en {project} queda fuera de nuestro alcance acordado. Puedo hacerlo como un extra por {amount}, o buscamos una alternativa dentro del alcance actual. Dime qué prefieres. {business}',
+      de: 'Hallo {name}, die gewünschte Änderung an {project} liegt außerhalb unseres vereinbarten Umfangs. Gern mache ich sie als Zusatzleistung für {amount}, oder wir finden eine Alternative im aktuellen Umfang. Sagen Sie mir, was Ihnen lieber ist. {business}',
+      tr: 'Merhaba {name}, {project} için istenen değişiklik anlaştığımız kapsamın dışında. Bunu {amount} karşılığında ek iş olarak yapabilirim veya mevcut kapsam içinde bir alternatif bulabiliriz. Hangisini tercih edersiniz? {business}',
+      hi: 'नमस्ते {name}, {project} में मांगा गया बदलाव हमारे तय दायरे से बाहर है। मैं इसे {amount} में अतिरिक्त कार्य के रूप में कर सकता हूं, या मौजूदा दायरे में कोई विकल्प ढूंढ सकते हैं। बताइए आप क्या पसंद करेंगे। {business}',
+      ur: 'ہیلو {name}، {project} میں مطلوبہ تبدیلی ہمارے طے شدہ دائرے سے باہر ہے۔ میں اسے {amount} میں اضافی کام کے طور پر کر سکتا ہوں، یا موجودہ دائرے میں کوئی متبادل تلاش کر سکتے ہیں۔ بتائیں آپ کیا پسند کریں گے۔ {business}'
+    },
+    review: {
+      ar: 'مرحباً {name}، سعدت بالعمل معك على {project}. إن نال التسليم رضاك، أقدّر لو شاركتني تقييمًا قصيرًا أضيفه لصفحة أعمالي - جملة أو جملتان تكفيان. شكرًا لك. {business}',
+      en: 'Hello {name}, it was a pleasure working with you on {project}. If you are happy with the delivery, I would appreciate a short testimonial I can add to my portfolio - a sentence or two is enough. Thank you. {business}',
+      fr: 'Bonjour {name}, ce fut un plaisir de travailler avec vous sur {project}. Si la livraison vous a satisfait, je vous serais reconnaissant d\'un court témoignage pour mon portfolio - une phrase ou deux suffisent. Merci. {business}',
+      es: 'Hola {name}, fue un gusto trabajar contigo en {project}. Si quedaste satisfecho con la entrega, agradecería un breve testimonio para mi portafolio - una o dos frases bastan. Gracias. {business}',
+      de: 'Hallo {name}, es war mir eine Freude, mit Ihnen an {project} zu arbeiten. Wenn Sie mit der Lieferung zufrieden sind, würde ich mich über ein kurzes Referenzzitat für mein Portfolio freuen - ein oder zwei Sätze genügen. Danke. {business}',
+      tr: 'Merhaba {name}, {project} üzerinde sizinle çalışmak bir zevkti. Teslimattan memnun kaldıysanız, portföyüme ekleyebileceğim kısa bir değerlendirmenizi çok isterim - bir iki cümle yeterli. Teşekkürler. {business}',
+      hi: 'नमस्ते {name}, {project} पर आपके साथ काम करके अच्छा लगा। यदि डिलीवरी से आप संतुष्ट हैं, तो मैं अपने पोर्टफोलियो के लिए एक छोटी सी प्रशंसापत्र की सराहना करूंगा - एक-दो वाक्य काफी हैं। धन्यवाद। {business}',
+      ur: 'ہیلو {name}، {project} پر آپ کے ساتھ کام کر کے خوشی ہوئی۔ اگر ترسیل سے آپ مطمئن ہیں تو اپنے پورٹ فولیو کے لیے ایک مختصر سفارش کا بہت شکریہ ادا کروں گا - ایک دو جملے کافی ہیں۔ شکریہ۔ {business}'
+    },
+    welcome: {
+      ar: 'مرحباً {name}، أهلًا بك! يسعدني بدء العمل على {project}. سأشاركك التحديثات أولًا بأول، وأي ملاحظات في أي وقت مرحب بها. تحياتي. {business}',
+      en: 'Hello {name}, welcome aboard! I am glad to start working on {project}. I will keep you posted at every step, and any note at any time is welcome. Best regards. {business}',
+      fr: 'Bonjour {name}, bienvenue ! Je suis ravi de commencer {project}. Je vous tiendrai informé à chaque étape, et vos remarques sont les bienvenues à tout moment. Cordialement. {business}',
+      es: 'Hola {name}, ¡bienvenido! Me alegra empezar a trabajar en {project}. Te mantendré al tanto en cada paso, y cualquier comentario es bienvenido en todo momento. Saludos. {business}',
+      de: 'Hallo {name}, herzlich willkommen! Ich freue mich, mit {project} zu beginnen. Ich halte Sie auf jedem Schritt auf dem Laufenden, und Anmerkungen sind jederzeit willkommen. Mit freundlichen Grüßen. {business}',
+      tr: 'Merhaba {name}, hoş geldiniz! {project} üzerinde çalışmaya başlamaktan mutluluk duyuyorum. Her adımda sizi bilgilendireceğim; her an notlarınızı beklerim. Saygılarımla. {business}',
+      hi: 'नमस्ते {name}, स्वागत है! {project} पर काम शुरू करके खुशी हो रही है। मैं हर कदम पर आपको जानकारी देता रहूंगा, और किसी भी समय आपकी टिप्पणियों का स्वागत है। सादर। {business}',
+      ur: 'ہیلو {name}، خوش آمدید! {project} پر کام شروع کر کے خوشی ہو رہی ہے۔ میں ہر قدم پر آپ کو آگاہ رکھوں گا، اور کسی بھی وقت آپ کی رائے کا خیرمقدم ہے۔ والسلام۔ {business}'
+    },
+    dormant: {
+      ar: 'مرحباً {name}، مر وقت منذ آخر عمل بيننا وأتمنى أن تكون بخير. إن كان لديك مشروع جديد أو تطوير لما أنجزناه معًا، أنا متاح ويسعدني التعاون مجددًا. تحياتي. {business}',
+      en: 'Hello {name}, it has been a while since our last work together and I hope you are well. If you have a new project or want to build on what we did, I am available and glad to work together again. Best regards. {business}',
+      fr: 'Bonjour {name}, cela fait un moment depuis notre dernière collaboration et j\'espère que vous allez bien. Si vous avez un nouveau projet ou souhaitez développer ce que nous avons fait, je suis disponible. Cordialement. {business}',
+      es: 'Hola {name}, ha pasado tiempo desde nuestro último trabajo y espero que estés bien. Si tienes un nuevo proyecto o quieres ampliar lo que hicimos, estoy disponible y encantado de colaborar de nuevo. Saludos. {business}',
+      de: 'Hallo {name}, unsere letzte Zusammenarbeit ist schon eine Weile her und ich hoffe, es geht Ihnen gut. Falls Sie ein neues Projekt haben oder an unserer Arbeit anknüpfen möchten, bin ich verfügbar. Mit freundlichen Grüßen. {business}',
+      tr: 'Merhaba {name}, son çalışmamızın üzerinden zaman geçti; umarım iyisinizdir. Yeni bir projeniz varsa veya birlikte yaptıklarımızı geliştirmek isterseniz, müsaitim ve yeniden çalışmaktan memnuniyet duyarım. Saygılarımla. {business}',
+      hi: 'नमस्ते {name}, हमारे आखिरी काम को काफी समय हो गया और आशा है आप ठीक हैं। यदि कोई नया प्रोजेक्ट है या हमारे काम को आगे बढ़ाना चाहते हैं, तो मैं उपलब्ध हूं और फिर से साथ काम करने में खुशी होगी। सादर। {business}',
+      ur: 'ہیلو {name}، ہمارے آخری کام کو کافی عرصہ ہو گیا اور امید ہے آپ خیریت سے ہیں۔ اگر کوئی نیا پروجیکٹ ہے یا ہمارے کام کو آگے بڑھانا چاہتے ہیں تو میں دستیاب ہوں اور دوبارہ تعاون سے خوشی ہوگی۔ والسلام۔ {business}'
     }
   };
 
