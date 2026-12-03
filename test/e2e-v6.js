@@ -159,9 +159,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert(langs.length === 0, JSON.stringify(langs)); ok('v6 strings present in all 8 languages');
 
   // 14. Version + SW shell
-  assert(await p.evaluate(() => NiloData.VERSION === '6.0.0'), 'VERSION'); ok('app version is 6.0.0');
+  assert(await p.evaluate(() => NiloData.VERSION === '7.0.0'), 'VERSION'); ok('app version is 7.0.0');
   const swSrc = await p.evaluate(() => fetch('sw.js').then(r => r.text()));
-  assert(swSrc.includes('nilo-freelance-v6.0.0') && swSrc.includes('theme.css') && swSrc.includes('app7.js') && swSrc.includes('cormorant-garamond'), 'sw'); ok('service worker caches v6.0.0 shell incl. theme, app7 and serif fonts');
+  assert(swSrc.includes('nilo-freelance-v7.0.0') && swSrc.includes('theme.css') && swSrc.includes('app7.js') && swSrc.includes('home.js') && swSrc.includes('cormorant-garamond'), 'sw'); ok('service worker caches v7.0.0 shell incl. theme, app7, home and serif fonts');
 
   assert(errors.length === 0, 'page errors: ' + errors.join(' | ')); ok('no page errors');
   console.log(passed + ' v6 e2e checks passed');

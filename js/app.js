@@ -62,7 +62,8 @@
       target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
       calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
       globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
-      share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>'
+      share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+      sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>'
     }[name] || '';
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
@@ -70,14 +71,14 @@
 
   /* ---------- Layout ---------- */
   var NAV = [
-    ['dashboard', 'home'], ['documents', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
+    ['home', 'sun'], ['dashboard', 'home'], ['documents', 'doc'], ['agreements', 'sign'], ['time', 'clock'], ['money', 'coins'],
     ['clients', 'users'], ['projects', 'folder'], ['tasks', 'board'], ['calendar', 'cal'], ['leads', 'target'],
     ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
   ];
-  var MOBILE_NAV = ['dashboard', 'documents', 'time', 'money'];
+  var MOBILE_NAV = ['home', 'documents', 'time', 'money'];
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
   var NAV_GROUPS = [
-    ['', ['dashboard']],
+    ['', ['home', 'dashboard']],
     ['grpWork', ['documents', 'agreements', 'time', 'tasks', 'calendar']],
     ['grpMoney', ['money', 'reports']],
     ['clients', ['clients', 'projects', 'leads']],
@@ -689,12 +690,12 @@
   /* ---------- Router ---------- */
   function render() {
     applyLang();
-    var h = location.hash || '#/dashboard';
-    var parts = h.replace(/^#\//, '').split('/'), name = parts[0] || 'dashboard', html;
+    var h = location.hash || '#/home';
+    var parts = h.replace(/^#\//, '').split('/'), name = parts[0] || 'home', html;
     if (name === 'doc') html = views.doc(parts[1] || '');
     else if (name === 'print') { var pv = views['print' + (parts[1] === 'doc' ? 'doc' : parts[1])]; html = pv ? pv(parts[2]) : '<p>—</p>'; }
     else if (typeof views[name] === 'function' && name.indexOf('print') !== 0) html = views[name]();
-    else html = views.dashboard();
+    else html = views.home ? views.home() : views.dashboard();
     document.body.classList.toggle('is-print', name === 'print');
     $app.innerHTML = html;
     clearInterval(timerTick);

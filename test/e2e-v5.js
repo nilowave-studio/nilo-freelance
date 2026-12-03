@@ -46,7 +46,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       dsearch: !!d.querySelector('.dsearch')
     };
   });
-  assert(drawer.open && drawer.links === 15 && drawer.dsearch, JSON.stringify(drawer)); ok('drawer opens with all 15 sections + search entry');
+  assert(drawer.open && drawer.links === 16 && drawer.dsearch, JSON.stringify(drawer)); ok('drawer opens with all 16 sections + search entry');
   assert(drawer.groups.join(',') === 'Work,Money,Clients,More', JSON.stringify(drawer.groups)); ok('drawer groups sections (Work, Money, Clients, More)');
   await p.click('.drawer-h [data-act="v5-menu-close"]'); await wait(250);
   assert(await p.evaluate(() => !document.getElementById('v5-drawer').classList.contains('open')), 'still open'); ok('drawer closes via X');
@@ -58,7 +58,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   // 4. Drawer link navigates and drawer is gone after render
   await p.click('[data-act="v5-menu"]'); await wait(300);
-  await p.evaluate(() => { document.querySelectorAll('#v5-drawer .d-item')[1].click(); }); await wait(500);
+  await p.evaluate(() => { document.querySelectorAll('#v5-drawer .d-item')[2].click(); }); await wait(500);
   let afterNav = await p.evaluate(() => ({ hash: location.hash, open: document.getElementById('v5-drawer').classList.contains('open') }));
   assert(afterNav.hash === '#/documents' && !afterNav.open, JSON.stringify(afterNav)); ok('drawer link navigates and drawer resets after render');
 
@@ -72,7 +72,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       items: s.querySelectorAll('.nav-item').length
     };
   });
-  assert(side.groups === 4 && side.searchItem && side.items === 16, JSON.stringify(side)); ok('desktop sidebar has search item + 15 grouped sections');
+  assert(side.groups === 4 && side.searchItem && side.items === 17, JSON.stringify(side)); ok('desktop sidebar has search item + 16 grouped sections');
 
   // 6. Search page renders, input present, hint shown
   await go(p, '#/search');
@@ -180,7 +180,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   assert(abLangs.length === 0, JSON.stringify(abLangs)); ok('about/founder strings present in all 8 languages');
 
   // 14. Version bumps
-  assert(await p.evaluate(() => NiloData.VERSION === '6.0.0'), 'VERSION'); ok('app version is 6.0.0');
+  assert(await p.evaluate(() => NiloData.VERSION === '7.0.0'), 'VERSION'); ok('app version is 7.0.0');
 
   // 15. Print view unaffected: no drawer/top in print shell
   const docId = await p.evaluate(() => NiloStore.state.documents[0].id);

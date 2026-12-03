@@ -24,12 +24,34 @@ html[data-theme=dark]{background:#0b1220}
   animation:sunPulse 9s ease-in-out infinite alternate;
 }
 @keyframes sunPulse{from{opacity:.7;transform:translateY(0)}to{opacity:1;transform:translateY(12px)}}
+/* home route: the hero carries its own sun + waves, so the global motif steps back */
+[data-theme=dark] body.route-home{background:linear-gradient(180deg,#101a30 0%, #0b1220 100%);animation:none}
+[data-theme=dark] body.route-home::after{display:none}
 [data-theme=dark] #app{position:relative;z-index:1}
-/* card + stat reveal */
-[data-theme=dark] .content .card,[data-theme=dark] .content .stat{animation:cardIn .5s ease both}
+/* card + stat reveal: richer rise-and-settle with stagger */
+[data-theme=dark] .content .card,[data-theme=dark] .content .stat{animation:cardIn .55s cubic-bezier(.2,.7,.2,1) both}
 [data-theme=dark] .stats .stat:nth-child(2){animation-delay:.06s}
 [data-theme=dark] .stats .stat:nth-child(3){animation-delay:.12s}
 [data-theme=dark] .stats .stat:nth-child(4){animation-delay:.18s}
+[data-theme=dark] .grid2>.card:nth-child(2){animation-delay:.08s}
+[data-theme=dark] .cards>.card:nth-child(2){animation-delay:.06s}
+[data-theme=dark] .cards>.card:nth-child(3){animation-delay:.12s}
+[data-theme=dark] .cards>.card:nth-child(4){animation-delay:.18s}
+[data-theme=dark] .cards>.card:nth-child(5){animation-delay:.24s}
+[data-theme=dark] .cards>.card:nth-child(6){animation-delay:.3s}
+/* press/hover micro-motion on interactive elements */
+[data-theme=dark] .btn{transition:transform .25s,box-shadow .25s,border-color .25s,background .25s,color .25s}
+[data-theme=dark] .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,162,75,.42)}
+[data-theme=dark] .btn.ghost:hover{transform:translateY(-2px)}
+[data-theme=dark] .btn:active{transform:translateY(0) scale(.98)}
+[data-theme=dark] .card.click{transition:transform .3s,border-color .3s,box-shadow .3s}
+[data-theme=dark] .card.click:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(232,213,163,.14), 0 20px 40px rgba(3,7,18,.55), 0 6px 18px rgba(201,162,75,.12)}
+[data-theme=dark] .tab{transition:color .25s}
+[data-theme=dark] .tab .ic{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+[data-theme=dark] .tab.active .ic{transform:translateY(-2px) scale(1.14)}
+[data-theme=dark] .nav-item,[data-theme=dark] .d-item{transition:background .25s,color .25s,transform .25s}
+[data-theme=dark] .nav-item:hover,[data-theme=dark] .d-item:hover{transform:translateX(3px)}
+[data-theme=dark][dir=rtl] .nav-item:hover,[data-theme=dark][dir=rtl] .d-item:hover{transform:translateX(-3px)}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* keep brand + badge on one line */
 [data-theme=dark] .top .brand-m b{white-space:nowrap}
@@ -93,4 +115,6 @@ html[data-theme=dark]{background:#0b1220}
   [data-theme=dark] body::after{animation:none}
   [data-theme=dark] .content .card,[data-theme=dark] .content .stat{animation:none}
   [data-theme=dark] .bar i{transition:none !important}
+  [data-theme=dark] .btn,[data-theme=dark] .card.click,[data-theme=dark] .tab,[data-theme=dark] .tab .ic,[data-theme=dark] .nav-item,[data-theme=dark] .d-item{transition:none !important}
+  [data-theme=dark] .btn.primary:hover,[data-theme=dark] .btn.ghost:hover,[data-theme=dark] .card.click:hover,[data-theme=dark] .tab.active .ic,[data-theme=dark] .nav-item:hover,[data-theme=dark] .d-item:hover{transform:none !important}
 }

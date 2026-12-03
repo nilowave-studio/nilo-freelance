@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.0 - 2026-12-03
+- Home screen: a landing page styled after the Nilowave website - gold sun with rotating rays, "From the land of the Nile to the world", Nile waves, big search entry, quick stats and the six tools you use every day. In all 8 languages with RTL, in dark and light themes. It is the new first screen; the dashboard keeps its place in the navigation.
+- Richer motion everywhere: staggered hero entrance, breathing sun, flowing waves, page transitions on every route change, hover lift on buttons and clickable cards, and a livelier tab bar. All of it is skipped when the device asks for reduced motion.
+
 ## 4.0.0 - 2026-12-02
 - Send any invoice or quote through WhatsApp: prepared message to the client's saved number, with payment details and the client portal link attached.
 - Client portal link: a self-contained read-only page (invoices, balances, payment details) that carries its own data in the link - no server, nothing uploaded. Works in all 8 languages with RTL.

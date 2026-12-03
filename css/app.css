@@ -288,3 +288,67 @@ body:has(.upd-banner) #app{padding-top:46px}
 .top .brand-m{flex-wrap:nowrap;min-width:0}
 .top .brand-m b{font-size:17px !important;letter-spacing:.02em !important}}
 .dev-badge-lg{display:inline-block;font-size:11px;margin:0 0 10px;padding:3px 12px}
+
+/* ---------- v7 home screen (Nilowave site style, both themes) ---------- */
+.nh-hero{position:relative;text-align:center;padding:34px 8px 26px;margin-bottom:18px;border-radius:20px;overflow:hidden;background:radial-gradient(60% 50% at 50% 0%,rgba(201,162,75,.16),transparent 70%),radial-gradient(50% 40% at 80% 100%,rgba(63,125,140,.14),transparent 70%)}
+.nh-sun-wrap{position:relative;width:124px;height:124px;margin:0 auto 18px}
+.nh-sun{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold2),var(--gold) 65%,#a8863c);box-shadow:0 0 70px rgba(201,162,75,.45)}
+.nh-rays{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(201,162,75,.55) 0deg 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 47px,#000 48px,#000 58px,transparent 61px);mask:radial-gradient(circle,transparent 47px,#000 48px,#000 58px,transparent 61px)}
+.nh-kicker{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.18em;margin:0 0 10px}
+.nh-k2{margin:26px 4px 12px}
+.nh-title{font-size:clamp(28px,6vw,46px);line-height:1.35;margin:0 0 14px;font-weight:800}
+.nh-w{color:var(--gold)}
+.nh-tag{color:var(--mute);max-width:620px;margin:0 auto 22px;line-height:1.9;font-size:15px}
+.nh-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.nh-btn{display:inline-block;font:inherit;font-weight:700;font-size:14px;padding:11px 26px;border-radius:2rem;transition:transform .25s,background .25s,border-color .25s,color .25s}
+.nh-gold{background:var(--gold);color:#0B1220}
+.nh-gold:hover{background:var(--gold2);transform:translateY(-2px);color:#0B1220}
+.nh-ghost{border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);color:var(--text)}
+.nh-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.nh-search{max-width:460px;margin:0 auto 6px;text-align:start}
+.nh-waves{display:block;width:min(720px,92%);margin:18px auto 0;opacity:.9}
+.nh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.nh-stats div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
+.nh-stats b{display:block;color:var(--gold);font-size:24px;font-weight:800}
+.nh-stats small{color:var(--mute)}
+.nh-card{transition:transform .3s,border-color .3s}
+.nh-card:hover{transform:translateY(-4px);border-color:rgba(201,162,75,.5)}
+.nh-end{text-align:center;margin:26px 0 8px;color:var(--mute)}
+.nh-end p{margin-bottom:14px}
+
+/* ---------- v7 route transitions + home motion (screen only) ---------- */
+@media screen{
+.route-in{animation:pageIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.nh-rays{animation:raysSpin 44s linear infinite}
+@keyframes raysSpin{to{transform:rotate(360deg)}}
+.nh-sun{animation:sunBreath 5.5s ease-in-out infinite alternate}
+@keyframes sunBreath{from{transform:scale(1);box-shadow:0 0 54px rgba(201,162,75,.35)}to{transform:scale(1.06);box-shadow:0 0 90px rgba(201,162,75,.6)}}
+.nh-waves{animation:waveBob 6.5s ease-in-out infinite alternate}
+.nh-waves .nw1{stroke-dasharray:18 8;animation:waveFlow 9s linear infinite}
+.nh-waves .nw3{stroke-dasharray:12 10;animation:waveFlow 13s linear infinite reverse}
+@keyframes waveBob{from{transform:translate(0,0)}to{transform:translate(-14px,4px)}}
+@keyframes waveFlow{to{stroke-dashoffset:-260}}
+.nh-hero>.nh-sun-wrap,.nh-hero>.nh-kicker,.nh-hero>.nh-title,.nh-hero>.nh-tag,.nh-hero>.nh-actions,.nh-hero>.nh-search{animation:heroIn .65s cubic-bezier(.2,.7,.2,1) both}
+.nh-hero>.nh-kicker{animation-delay:.08s}
+.nh-hero>.nh-title{animation-delay:.16s}
+.nh-hero>.nh-tag{animation-delay:.24s}
+.nh-hero>.nh-actions{animation-delay:.32s}
+.nh-hero>.nh-search{animation-delay:.4s}
+.nh-hero>.nh-waves{animation:heroIn .8s cubic-bezier(.2,.7,.2,1) .46s both,waveBob 6.5s ease-in-out 1.3s infinite alternate}
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.nh-stats>div{animation:cardIn .55s ease both}
+.nh-stats>div:nth-child(2){animation-delay:.1s}
+.nh-stats>div:nth-child(3){animation-delay:.2s}
+.cards>.nh-card{animation:cardIn .5s ease both}
+.cards>.nh-card:nth-child(2){animation-delay:.06s}
+.cards>.nh-card:nth-child(3){animation-delay:.12s}
+.cards>.nh-card:nth-child(4){animation-delay:.18s}
+.cards>.nh-card:nth-child(5){animation-delay:.24s}
+.cards>.nh-card:nth-child(6){animation-delay:.3s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+}
+@media screen and (prefers-reduced-motion: reduce){
+.route-in,.nh-rays,.nh-sun,.nh-waves,.nh-waves .nw1,.nh-waves .nw3,.nh-hero>*,.nh-stats>div,.cards>.nh-card{animation:none !important}
+.nh-btn,.nh-card{transition:none !important}
+}

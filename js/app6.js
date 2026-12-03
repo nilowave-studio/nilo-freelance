@@ -142,7 +142,7 @@
     function add(key, ic, items) {
       if (items.length) groups.push({ key: key, ic: ic, items: items.slice(0, 6), total: items.length });
     }
-    var pages = [['dashboard', 'dashboard', 'home'], ['documents', 'documents', 'doc'], ['agreements', 'agreements', 'sign'], ['time', 'time', 'clock'],
+    var pages = [['home', 'home', 'sun'], ['dashboard', 'dashboard', 'home'], ['documents', 'documents', 'doc'], ['agreements', 'agreements', 'sign'], ['time', 'time', 'clock'],
       ['money', 'money', 'coins'], ['clients', 'clients', 'users'], ['projects', 'projects', 'folder'], ['tasks', 'tasks', 'board'],
       ['calendar', 'calendar', 'cal'], ['leads', 'leads', 'target'], ['reports', 'reports', 'chart'], ['tools', 'tools', 'calc'],
       ['portfolio', 'portfolio', 'globe'], ['settings', 'settings', 'gear'], ['about', 'about', 'info']].concat(EXTRA_PAGES);
