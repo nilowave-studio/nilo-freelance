@@ -258,6 +258,9 @@
   /* ---------- In-app updates ---------- */
   var refreshing = false;
   var UPDATES_LOG = [
+    { v: '9.6.2', date: '2026-12-03',
+      en: ['Real brand icons for Gumroad, Payhip and Ko-fi in the About page links'],
+      ar: ['أيقونات حقيقية لـ Gumroad وPayhip وKo-fi في روابط صفحة عن التطبيق'] },
     { v: '9.6.1', date: '2026-12-03',
       en: ['About page: Nilowave social links now list only verified Nilowave accounts (YouTube, Instagram, TikTok, Gumroad, Payhip, Ko-fi)'],
       ar: ['صفحة عن التطبيق: روابط Nilowave تعرض الآن الحسابات الرسمية المؤكدة فقط (يوتيوب وإنستجرام وتيك توك والمتاجر)'] },
