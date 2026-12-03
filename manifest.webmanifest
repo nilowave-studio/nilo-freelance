@@ -1,6 +1,6 @@
 {
   "name": "Nilo Freelance",
-  "short_name": "Nilo",
+  "short_name": "Nilo Freelance",
   "description": "Offline freelancer app: clients, proposals, invoices, retainers, time, income and expenses. 12 languages.",
   "start_url": "./index.html",
   "scope": "./",
