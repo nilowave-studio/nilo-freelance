@@ -468,3 +468,7 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .af-legal{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.78rem;line-height:1.6}
 .af-legal a{color:#93a1b8;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35);padding-bottom:1px}
 .af-legal a:hover,.af-legal a:focus-visible{color:#C9A24B;border-color:#C9A24B}
+
+/* Selection colour: keep the browser default blue off the navy/gold identity */
+::selection{background:rgba(201,162,75,.38);color:#0B1220}
+::-moz-selection{background:rgba(201,162,75,.38);color:#0B1220}
