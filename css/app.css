@@ -435,3 +435,14 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 @media (prefers-reduced-motion: reduce){.nh-emb{animation:none}}
 
 .nh-emb svg,.mini-logo,.brand svg,.brand-m svg{opacity:1 !important;visibility:visible !important;display:block;flex:none}
+/* app footer */
+.afoot{--af-base:var(--bg,#0b1220);margin:40px -16px -18px;text-align:center;color:var(--mute,#93a1b8);font-size:.78rem}
+@media(min-width:900px){.afoot{margin:48px -32px -28px}}
+.afoot .af-art{line-height:0}
+.afoot .af-art svg{display:block;width:100%;height:64px}
+.afoot .af-body{padding:14px 16px 4px}
+.afoot .af-brand{display:inline-flex;align-items:center;gap:8px}
+.afoot .af-brand b{font-family:'Cormorant Garamond',Cairo,serif;font-size:1.5rem;font-weight:500;letter-spacing:.04em;color:var(--text,#f5f7fb)}
+.afoot .af-tag{margin:4px 0 8px;color:var(--gold,#c9a24b);font-size:.66rem;letter-spacing:.2em}
+.afoot .af-by{margin:0;font-size:.72rem}
+.afoot .af-by a{color:var(--gold,#c9a24b);text-decoration:none}
