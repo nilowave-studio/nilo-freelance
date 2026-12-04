@@ -5,14 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Nilo Freelance</title>
 <meta name="description" content="Free offline-first app for freelancers worldwide in 12 languages. Clients, projects, quotes, invoices, tasks, time tracking, income and expenses in 40+ currencies. By Nilowave Studio.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Nilowave">
+<meta property="og:title" content="Nilo Freelance — freelancer app, offline first">
+<meta property="og:description" content="Free offline-first app for freelancers worldwide in 12 languages. Clients, projects, quotes, invoices, tasks, time tracking, income and expenses in 40+ currencies. By Nilowave Studio.">
+<meta property="og:url" content="https://nilowave-studio.github.io/nilo-freelance/">
+<meta property="og:image" content="https://nilowave-studio.github.io/nilo-freelance/icons/icon-512.png">
+<meta property="og:image:width" content="512"><meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nilo Freelance — freelancer app, offline first">
+<meta name="twitter:image" content="https://nilowave-studio.github.io/nilo-freelance/icons/icon-512.png">
 <meta name="theme-color" content="#0B1220">
 <meta name="apple-mobile-web-app-title" content="Nilo Freelance">
 <meta name="application-name" content="Nilo Freelance">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css?v=9.9.3">
+<link rel="stylesheet" href="css/theme.css?v=9.9.3">
 </head>
 <body>
 <div id="nilo-boot" aria-hidden="true"><div class="nb-in">
@@ -20,7 +29,7 @@
 <div class="nb-word">Nilo Freelance</div>
 <div class="nb-tag" id="nb-tag">من أرض النيل إلى العالم</div>
 </div></div>
-<script>(function(){var b=document.getElementById('nilo-boot'),t=document.getElementById('nb-tag');try{var r=localStorage.getItem('nilo-freelance-state')||localStorage.getItem('nilo-freelance'),s=JSON.parse(r||'{}'),l=(s&&s.settings&&s.settings.lang)||(s&&s.lang)||'ar';if(l==='en'){t.textContent='From the land of the Nile to the world';t.dir='ltr'}}catch(e){}
+<script>(function(){var b=document.getElementById('nilo-boot'),t=document.getElementById('nb-tag');try{var r=localStorage.getItem('nilo-freelance-state')||localStorage.getItem('nilo-freelance'),s=JSON.parse(r||'{}'),l=(s&&s.settings&&s.settings.lang)||(s&&s.lang)||'ar';document.documentElement.lang=l;document.documentElement.dir=(l==='ar'||l==='ur')?'rtl':'ltr';if(l==='en'){t.textContent='From the land of the Nile to the world';t.dir='ltr'}}catch(e){}
 window.__niloBootDone=function(){if(!b||b.classList.contains('is-gone'))return;b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},420)};
 window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)});setTimeout(window.__niloBootDone,4200);})();</script>
 <div id="app"></div>
