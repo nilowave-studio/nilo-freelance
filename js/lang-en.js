@@ -90,3 +90,15 @@ NiloI18n.add('en', {
 });
 
 NiloI18n.add('en', { source: "Acquisition channel", srcUnknown: "Not set", srcReferral: "Referral", srcSocial: "Social media", srcPlatform: "Freelance platform", srcOutreach: "Direct outreach", srcReturning: "Returning client", srcOther: "Other", byChannel: "Income by acquisition channel" });
+
+/* How-to page (v9.9.5) */
+NiloI18n.add('en', {
+  howto: 'How to use',
+  howtoSub: 'A short silent demo: from a new invoice to saving it and seeing it in your list. Under half a minute.',
+  howtoStepsH: 'Four steps',
+  howtoS1: 'Open Documents and tap Invoice to start a new one.',
+  howtoS2: 'Type the description, quantity and price; the line total works itself out.',
+  howtoS3: 'Tap Save and the invoice shows up in your list with its status.',
+  howtoS4: 'Money shows what is due and what is paid, and everything stays on your device.',
+  vidNoSupport: 'Your browser cannot play this video.'
+});

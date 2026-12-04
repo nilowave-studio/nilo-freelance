@@ -472,3 +472,9 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 /* Selection colour: keep the browser default blue off the navy/gold identity */
 ::selection{background:rgba(201,162,75,.38);color:#0B1220}
 ::-moz-selection{background:rgba(201,162,75,.38);color:#0B1220}
+
+/* How-to page */
+.ht-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ht-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0B1220}
+.ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
+.ht-steps li::marker{color:#c9a24b;font-weight:700}

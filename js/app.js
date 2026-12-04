@@ -89,7 +89,7 @@ var LOGO = NILO_MARK(30);
     ['subs', 'coins'], ['savings', 'coins'],
     ['focus', 'clock'], ['deadlines', 'cal'], ['sources', 'target'], ['raise', 'coins'], ['samples', 'globe'], ['lessons', 'doc'], ['vacation', 'sun'],
     ['team', 'users'],
-    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['settings', 'gear'], ['about', 'info']
+    ['reports', 'chart'], ['tools', 'calc'], ['portfolio', 'globe'], ['howto', 'info'], ['settings', 'gear'], ['about', 'info']
   ];
   var MOBILE_NAV = ['documents', 'time', 'home', 'money']; /* v7.1: Home sits in the middle of the 5-tab bar */
   /* v5: sections of the app, used by the sidebar, the mobile drawer and search pages. */
@@ -99,7 +99,7 @@ var LOGO = NILO_MARK(30);
     ['grpMoney', ['money', 'subs', 'savings', 'raise', 'reports']],
     ['clients', ['clients', 'projects', 'leads', 'briefs', 'dormant', 'sources']],
     ['more', ['tools', 'team', 'portfolio', 'samples', 'lessons', 'vacation']],
-    ['', ['settings', 'about']]
+    ['', ['howto', 'settings', 'about']]
   ];
   function navGrouped(route, cls) {
     return NAV_GROUPS.map(function (g) {
@@ -664,6 +664,18 @@ var LOGO = NILO_MARK(30);
     var r = C.monthlyReport(st(), month), s = st().settings, lang = DT.LOCALES[s.docLang] ? s.docLang : 'ar';
     var html = '<div class="paper report tpl-modern" style="--acc:' + esc(s.accent || '#C9A24B') + '" dir="' + (isRtl(lang) ? 'rtl' : 'ltr') + '" lang="' + lang + '" data-lang="' + lang + '"><div class="p-head"><div class="p-id">' + (s.logo ? '<img class="p-logo" src="' + esc(s.logo) + '" alt="">' : '') + '<div class="p-from"><b>' + esc(s.businessName) + '</b></div></div><div class="p-title"><h1>' + I.t('reportTitle', lang) + '</h1><div class="p-num">' + monthName(month, lang) + '</div></div></div>' + reportBody(r, lang) + '<div class="p-foot">Nilo Freelance · Nilowave</div></div>';
     return printShell(html, '#/reports');
+  };
+
+  /* How-to page: one short silent demo per language + four written steps */
+  views.howto = function () {
+    var code = L() === 'ar' ? 'ar' : 'en';
+    var steps = [t('howtoS1'), t('howtoS2'), t('howtoS3'), t('howtoS4')].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    var h = '<div class="page-h"><h1>' + esc(t('howto')) + '</h1></div>' +
+      '<div class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg">' +
+      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' + esc(t('vidNoSupport')) + '</video></div>' +
+      '<p class="muted">' + esc(t('howtoSub')) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('howtoStepsH')) + '</h3><ol class="ht-steps">' + steps + '</ol></div>';
+    return shell('howto', h);
   };
 
   /* More + Settings */
