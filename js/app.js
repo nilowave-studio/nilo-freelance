@@ -134,6 +134,7 @@ var LOGO = NILO_MARK(30);
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/tools/hieroglyph-name" target="_blank" rel="noopener">' + icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'اكتب اسمك بالهيروغليفي' : 'Write your name in hieroglyphs') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'أداة مجانية' : 'Free tool') + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
@@ -149,6 +150,7 @@ var LOGO = NILO_MARK(30);
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
+        '<a class="sf-link" href="https://nilowave.pages.dev/tools/hieroglyph-name" target="_blank" rel="noopener">' + icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'اكتب اسمك بالهيروغليفي' : 'Write your name in hieroglyphs') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'أداة مجانية' : 'Free tool') + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave-studio.github.io/nilo-cars/" target="_blank" rel="noopener">' + icon('car') + '<span><b>Nilo Cars</b><small>' + (document.documentElement.lang === 'ar' ? 'تطبيق شامل لصاحب السيارة' : 'All-in-one car owner app') + '</small></span></a>' +
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside></div></div>';
   }
