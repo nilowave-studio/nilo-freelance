@@ -446,3 +446,17 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .afoot .af-tag{margin:4px 0 8px;color:var(--gold,#c9a24b);font-size:.66rem;letter-spacing:.2em}
 .afoot .af-by{margin:0;font-size:.72rem}
 .afoot .af-by a{color:var(--gold,#c9a24b);text-decoration:none}
+
+/* Nilo boot overlay (preview) */
+#nilo-boot{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0B1220;transition:opacity .32s ease}
+#nilo-boot.is-gone{opacity:0;pointer-events:none}
+.nb-in{display:flex;flex-direction:column;align-items:center;gap:13px}
+.nb-mark{width:92px;height:92px;display:block}
+.nb-ring-bg{fill:none;stroke:rgba(201,162,75,.16);stroke-width:3}
+.nb-ring{fill:none;stroke:#C9A24B;stroke-width:3;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;animation:nbRing 1.15s cubic-bezier(.4,0,.2,1) forwards}
+.nb-brief{opacity:0;animation:nbFade .5s .3s ease forwards}
+.nb-word{font-family:"Cormorant Garamond",Georgia,serif;color:#F3E6C8;font-size:22px;letter-spacing:.04em;opacity:0;animation:nbFade .5s .12s ease forwards;font-variant-numeric:lining-nums}
+.nb-tag{font-family:Inter,system-ui,sans-serif;color:#C9A24B;font-size:11px;letter-spacing:.08em;opacity:0;animation:nbFade .5s .68s ease forwards}
+@keyframes nbRing{to{stroke-dashoffset:0}}
+@keyframes nbFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.nb-ring{animation:none;stroke-dashoffset:0}.nb-brief,.nb-word,.nb-tag{animation:none;opacity:1}#nilo-boot{transition:none}}

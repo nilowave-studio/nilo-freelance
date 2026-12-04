@@ -15,6 +15,14 @@
 <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
+<div id="nilo-boot" aria-hidden="true"><div class="nb-in">
+<svg class="nb-mark" viewBox="0 0 120 120" role="presentation"><circle class="nb-ring-bg" cx="60" cy="60" r="52"/><circle class="nb-ring" cx="60" cy="60" r="52"/><g class="nb-brief"><rect x="36" y="50" width="48" height="32" rx="5" fill="none" stroke="#C9A24B" stroke-width="3"/><path d="M51 50v-6a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v6" fill="none" stroke="#C9A24B" stroke-width="3"/></g></svg>
+<div class="nb-word">Nilo Freelance</div>
+<div class="nb-tag" id="nb-tag">من أرض النيل إلى العالم</div>
+</div></div>
+<script>(function(){var b=document.getElementById('nilo-boot'),t=document.getElementById('nb-tag');try{var r=localStorage.getItem('nilo-freelance-state')||localStorage.getItem('nilo-freelance'),s=JSON.parse(r||'{}'),l=(s&&s.settings&&s.settings.lang)||(s&&s.lang)||'ar';if(l==='en'){t.textContent='From the land of the Nile to the world';t.dir='ltr'}}catch(e){}
+window.__niloBootDone=function(){if(!b||b.classList.contains('is-gone'))return;b.classList.add('is-gone');setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b)},420)};
+window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)});setTimeout(window.__niloBootDone,4200);})();</script>
 <div id="app"></div>
 <div id="modal" class="modal"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
