@@ -1,6 +1,6 @@
 /* Static data: currencies, default exchange rates, tax presets, languages. No network. */
 (function (root) {
-  var VERSION = '9.9.6';
+  var VERSION = '9.9.7';
   'use strict';
   var LANGS = [
     ['ar', 'العربية', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'],
@@ -45,3 +45,17 @@
   root.NiloData = { VERSION: VERSION, LANGS: LANGS, LOCALES: LOCALES, RATES: RATES, SYMBOLS: SYMBOLS, AR_SYMBOLS: AR_SYMBOLS, DECIMALS: DECIMALS, TAX: TAX, PAY_TYPES: PAY_TYPES, PAY_NAMES: PAY_NAMES, CURRENCIES: Object.keys(RATES), FEE_PRESETS: FEE_PRESETS, THEMES: THEMES, PROFESSIONS: PROFESSIONS, JURISDICTIONS: JURISDICTIONS };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.NiloData;
 })(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));
+
+/* Version drift guard: the number the UI shows must match the build stamp in index.html.
+   Silent when they agree, never throws, never blocks. */
+(function () {
+  try {
+    var el = document.querySelector('script[src*="js/app.js"], script[src*="js/shell.js"], script[src*="js/main.js"]');
+    if (!el) return;
+    var m = /[?&]v=([0-9][0-9.]*)/.exec(el.getAttribute('src') || '');
+    var shown = window.NILO_VERSION || window.NF_VERSION || (window.NiloData && window.NiloData.VERSION) || '';
+    if (m && shown && m[1] !== String(shown)) {
+      console.warn('[Nilowave] version drift: build ' + m[1] + ' but app version ' + shown + ' - bump js/data.js with the cache-busters');
+    }
+  } catch (e) {}
+})();
