@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nilowave-studio.github.io/nilo-freelance/sitemap.xml
