@@ -1,6 +1,6 @@
 /* Static data: currencies, default exchange rates, tax presets, languages. No network. */
 (function (root) {
-  var VERSION = '9.9.7';
+  var VERSION = '9.9.8';
   'use strict';
   var LANGS = [
     ['ar', 'العربية', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'],
@@ -49,13 +49,19 @@
 /* Version drift guard: the number the UI shows must match the build stamp in index.html.
    Silent when they agree, never throws, never blocks. */
 (function () {
+  function check() {
+    try {
+      var el = document.querySelector('script[src*="js/app.js"], script[src*="js/shell.js"], script[src*="js/main.js"]');
+      if (!el) return;
+      var m = /[?&]v=([0-9][0-9.]*)/.exec(el.getAttribute('src') || '');
+      var shown = window.NILO_VERSION || window.NF_VERSION || (window.NiloData && window.NiloData.VERSION) || '';
+      if (m && shown && m[1] !== String(shown)) {
+        console.warn('[Nilowave] version drift: build ' + m[1] + ' but app version ' + shown + ' - bump js/data.js with the cache-busters');
+      }
+    } catch (e) {}
+  }
   try {
-    var el = document.querySelector('script[src*="js/app.js"], script[src*="js/shell.js"], script[src*="js/main.js"]');
-    if (!el) return;
-    var m = /[?&]v=([0-9][0-9.]*)/.exec(el.getAttribute('src') || '');
-    var shown = window.NILO_VERSION || window.NF_VERSION || (window.NiloData && window.NiloData.VERSION) || '';
-    if (m && shown && m[1] !== String(shown)) {
-      console.warn('[Nilowave] version drift: build ' + m[1] + ' but app version ' + shown + ' - bump js/data.js with the cache-busters');
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check);
+    else check();
   } catch (e) {}
 })();
