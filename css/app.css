@@ -493,4 +493,4 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .af-policy a{color:#93a1b8;font-size:.78rem;text-decoration:none}
 .af-policy a:hover{color:#c9a24b}
 .af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
-.afoot{padding-bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+.afoot{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
