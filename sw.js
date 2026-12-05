@@ -1,5 +1,5 @@
 /* Offline cache: app shell only. No data ever leaves the device. */
-const CACHE = 'nilo-freelance-v9.9.9';
+const CACHE = 'nilo-freelance-v9.9.10';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'css/theme.css', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js', 'js/bundle.min.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable.svg', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
   'fonts/cairo-arabic-400-normal.woff2', 'fonts/cairo-arabic-600-normal.woff2', 'fonts/cairo-arabic-700-normal.woff2',
