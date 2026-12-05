@@ -1,5 +1,6 @@
 /* English strings added in v2 (the base set lives in i18n.js). */
 NiloI18n.add('en', {
+  fileTooBig: 'That file is larger than the allowed limit', fileType: 'That file type is not supported', tooManyRows: 'That file has more rows than the importer accepts',
   goal: 'Monthly goal', needsReminder: 'Needs a reminder', daysLate: 'days late', remind: 'Remind', followUpsDue: 'Follow-ups due', tasksSoon: 'Tasks due soon',
   creditNote: 'Credit note', creditTitle: 'CREDIT NOTE', forInvoice: 'For invoice', taxName: 'Tax name', withholding: 'Withholding tax %', amountPayable: 'Amount payable',
   lateFee: 'Late fee', lateFeeValue: 'Late fee value', recurring: 'Recurring invoice', repeatEvery: 'Repeat every', every_week: 'Week', every_biweekly: '2 weeks', every_month: 'Month', every_quarter: 'Quarter', every_year: 'Year',

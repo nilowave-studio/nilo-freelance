@@ -257,6 +257,7 @@
   function csvEscape(v) { v = v == null ? '' : String(v); return /[",;\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   function toCSV(rows) { return '\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n'); }
   function parseCSV(text) {
+    parseCSV.truncated = false;
     text = String(text || '').replace(/^\uFEFF/, '');
     var first = text.split(/\r?\n/)[0] || '', delim = ',';
     var counts = { ',': 0, ';': 0, '\t': 0 }; var q = false;
@@ -272,6 +273,7 @@
       else cell += c;
     }
     row.push(cell); if (row.length > 1 || row[0] !== '') rows.push(row);
+    if (rows.length > 20000) { rows.length = 20000; parseCSV.truncated = true; }
     return rows;
   }
   var SYN = {

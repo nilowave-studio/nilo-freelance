@@ -842,9 +842,12 @@ var LOGO = NILO_MARK(30);
   });
 
   function importFile(file, kind) {
+  var _bad = window.NiloUI.checkFile(file, 'csv');
+  if (_bad) { toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var rows = C.parseCSV(rd.result), n = 0;
+      if (C.parseCSV.truncated) toast(t('tooManyRows'));
       if (kind === 'clients') {
         C.importClients(rows).forEach(function (c) { if (!c.currency) c.currency = st().settings.baseCurrency; S.upsert('clients', c); n++; });
       } else {
@@ -856,6 +859,8 @@ var LOGO = NILO_MARK(30);
   }
 
   function readLogo(file) {
+  var _bad = window.NiloUI.checkFile(file, 'image');
+  if (_bad) { toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var img = new Image(), url = URL.createObjectURL(file);
     img.onload = function () {
       var max = 400, r = Math.min(1, max / Math.max(img.width, img.height));
@@ -871,6 +876,8 @@ var LOGO = NILO_MARK(30);
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function restoreFile(file) {
+  var _bad = window.NiloUI.checkFile(file, 'json');
+  if (_bad) { toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var rd = new FileReader();
     rd.onload = function () {
       try {

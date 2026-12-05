@@ -451,6 +451,8 @@
   });
   document.addEventListener('change', function (e) {
     if (e.target && e.target.id === 'logo2-file' && e.target.files[0]) {
+      var _bad = U.checkFile(e.target.files[0], 'image');
+      if (_bad) { U.toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
       var img = new Image(), url = URL.createObjectURL(e.target.files[0]);
       img.onload = function () {
         var max = 400, r = Math.min(1, max / Math.max(img.width, img.height));

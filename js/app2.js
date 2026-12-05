@@ -14,7 +14,21 @@
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
   }
+  U.FILE_LIMITS = { image: 8 * 1024 * 1024, csv: 4 * 1024 * 1024, json: 16 * 1024 * 1024, csvRows: 20000 };
+  U.checkFile = function (file, kind) {
+    if (!file) return 'type';
+    var name = String(file.name || '').toLowerCase(), type = String(file.type || '').toLowerCase();
+    if (/\.svgz?$/.test(name) || type === 'image/svg+xml') return 'type';
+    if (kind === 'image' && !/^image\/(png|jpe?g|webp)$/.test(type)) return 'type';
+    if (kind === 'csv' && type && !/^(text\/csv|application\/csv|text\/plain|application\/vnd\.ms-excel|text\/tab-separated-values)$/.test(type)) return 'type';
+    if (kind === 'json' && type && !/^(application\/json|text\/plain|application\/octet-stream)$/.test(type)) return 'type';
+    var limit = U.FILE_LIMITS[kind] || 0;
+    if (limit && file.size > limit) return 'big';
+    return '';
+  };
   U.compressImage = function (file, cb) {
+  var _bad = U.checkFile(file, 'image');
+  if (_bad) { U.toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var img = new Image(), url = URL.createObjectURL(file);
     img.onload = function () {
       var max = 1000, r = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement('canvas');

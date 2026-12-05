@@ -61,6 +61,8 @@
     });
   };
   function restoreEnc(file) {
+  var _bad = U.checkFile(file, 'json');
+  if (_bad) { U.toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var payload; try { payload = JSON.parse(rd.result); } catch (e) { U.toast(t('restoreBad')); return; }
@@ -362,9 +364,12 @@
 
   /* ---------- Import presets ---------- */
   function importPreset(file, preset) {
+  var _bad = U.checkFile(file, 'csv');
+  if (_bad) { U.toast(t(_bad === 'big' ? 'fileTooBig' : 'fileType')); return; }
     var rd = new FileReader();
     rd.onload = function () {
       var rows = C.parseCSV(rd.result), out = C.importWithPreset(preset, rows, st().settings.baseCurrency), n = 0;
+      if (C.parseCSV.truncated) U.toast(t('tooManyRows'));
       (out.clients || []).forEach(function (c) { S.upsert('clients', c); n++; });
       (out.transactions || []).forEach(function (x) { S.upsert('transactions', x); n++; });
       (out.timeEntries || []).forEach(function (e) { S.upsert('timeEntries', e); n++; });
