@@ -22,7 +22,7 @@ NiloI18n.add('zh', {
   defaultNotes: '默认备注', theme: '主题', dark: '深色', light: '浅色', data: '你的数据', dataNote: '你的所有数据只保存在这台设备上。没有服务器,无需账号。请定期备份。',
   backup: '备份(JSON)', restore: '恢复备份', restoreOk: '备份已恢复', restoreBad: '文件无效', restoreConfirm: '这将替换当前所有数据。继续吗?', sampleData: '加载示例数据',
   sampleConfirm: '这将用示例数据替换你当前的数据。继续吗?', wipe: '清除所有数据', wipeConfirm: '这将永久清除所有内容。继续吗?', saved: '已保存', about: '关于',
-  aboutText: '由 Nilowave Studio 为自由职业者打造的开源(MIT)应用。离线可用,不向任何地方发送数据。', installHint: '通过浏览器菜单安装(添加到主屏幕)。', offlineReady: '已可离线使用',
+  aboutText: '由 Nilowave Studio 为自由职业者打造的免费应用，依据 Nilowave Studio 许可证使用。离线可用，不向任何地方发送数据。', installHint: '通过浏览器菜单安装(添加到主屏幕)。', offlineReady: '已可离线使用',
   welcomeTitle: '欢迎使用 Nilo Freelance', welcomeText: '先在设置中填写你的业务信息,然后添加客户。或试试示例数据。', goSettings: '打开设置', duplicate: '复制', print: '打印', back: '返回',
   view: '查看', invoiceTitle: '发票', quoteTitle: '报价单', reportTitle: '月度报表', balance: '未结余额', billedTotal: '已开票总额', hrs: '小时', linkedInvoice: '关联发票', fromInvoice: '来自发票', goal: '月度目标',
   needsReminder: '需要提醒', daysLate: '天逾期', remind: '提醒', followUpsDue: '待跟进', tasksSoon: '临近截止的任务', creditNote: '贷记单', creditTitle: '贷记单', forInvoice: '对应发票',

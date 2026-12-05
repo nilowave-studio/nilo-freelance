@@ -22,7 +22,7 @@ NiloI18n.add('de', {
   theme: 'Design', dark: 'Dunkel', light: 'Hell', data: 'Ihre Daten', dataNote: 'Alle Daten bleiben nur auf diesem Gerät. Kein Server, kein Konto. Sichern Sie regelmäßig.',
   backup: 'Sicherung (JSON)', restore: 'Sicherung wiederherstellen', restoreOk: 'Sicherung wiederhergestellt', restoreBad: 'Ungültige Datei', restoreConfirm: 'Alle aktuellen Daten werden ersetzt. Fortfahren?',
   sampleData: 'Beispieldaten laden', sampleConfirm: 'Ihre aktuellen Daten werden durch Beispieldaten ersetzt. Fortfahren?', wipe: 'Alle Daten löschen', wipeConfirm: 'Dadurch wird alles endgültig gelöscht. Fortfahren?',
-  saved: 'Gespeichert', about: 'Über die App', aboutText: 'Open-Source-App (MIT) von Nilowave Studio für Freelancer weltweit. Funktioniert offline und sendet keine Daten.', installHint: 'Installieren Sie sie über das Browsermenü (Zum Startbildschirm hinzufügen).',
+  saved: 'Gespeichert', about: 'Über die App', aboutText: 'App von Nilowave Studio für Freelancer weltweit, kostenlos nutzbar unter der Nilowave-Studio-Lizenz. Funktioniert offline und sendet keine Daten.', installHint: 'Installieren Sie sie über das Browsermenü (Zum Startbildschirm hinzufügen).',
   offlineReady: 'Bereit für den Offline-Betrieb', welcomeTitle: 'Willkommen bei Nilo Freelance', welcomeText: 'Tragen Sie zuerst Ihre Firmendaten in den Einstellungen ein und legen Sie dann einen Kunden an. Oder probieren Sie die Beispieldaten.', goSettings: 'Einstellungen öffnen',
   duplicate: 'Duplizieren', print: 'Drucken', back: 'Zurück', view: 'Ansehen', invoiceTitle: 'RECHNUNG', quoteTitle: 'ANGEBOT', reportTitle: 'Monatsbericht', balance: 'Ausstehend', billedTotal: 'Gesamt berechnet', hrs: 'Std', linkedInvoice: 'Verknüpfte Rechnung', fromInvoice: 'Aus Rechnung',
 

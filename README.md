@@ -109,11 +109,13 @@ npm i puppeteer-core && node test/e2e.js && node test/e2e-v2.js   # drive the re
 
 ## Contributing
 
-Issues and pull requests are welcome, especially translation fixes, new currencies and invoice template ideas. Keep the app dependency-free and offline.
+Issues are welcome: translation fixes, new currencies and invoice template ideas. Please do not send pull requests; the licence does not allow modified versions to circulate, but every report is read.
 
 ## License
 
-MIT. The Cairo font is under the SIL Open Font License 1.1 (see `fonts/OFL-Cairo.txt`).
+Licensed under the Nilowave Studio Licence 1.0: free to use, no modification or redistribution without written permission. See [LICENSE](LICENSE).
+
+The Cairo font is under the SIL Open Font License 1.1 (see `fonts/OFL-Cairo.txt`).
 
 ---
 

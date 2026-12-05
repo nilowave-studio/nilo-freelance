@@ -22,7 +22,7 @@ NiloI18n.add('es', {
   theme: 'Tema', dark: 'Oscuro', light: 'Claro', data: 'Tus datos', dataNote: 'Todos tus datos se guardan solo en este dispositivo. Sin servidor ni cuenta. Haz copias de seguridad con regularidad.',
   backup: 'Copia de seguridad (JSON)', restore: 'Restaurar copia', restoreOk: 'Copia restaurada', restoreBad: 'Archivo no válido', restoreConfirm: 'Esto reemplaza todos los datos actuales. ¿Continuar?',
   sampleData: 'Cargar datos de ejemplo', sampleConfirm: 'Esto reemplaza tus datos actuales por datos de ejemplo. ¿Continuar?', wipe: 'Borrar todos los datos', wipeConfirm: 'Esto lo borra todo de forma permanente. ¿Continuar?',
-  saved: 'Guardado', about: 'Acerca de', aboutText: 'App de código abierto (MIT) de Nilowave Studio para freelancers de todo el mundo. Funciona sin conexión y no envía datos a ningún sitio.', installHint: 'Instálala desde el menú del navegador (Añadir a pantalla de inicio).',
+  saved: 'Guardado', about: 'Acerca de', aboutText: 'App de Nilowave Studio para freelancers de todo el mundo, de uso gratuito bajo la Licencia Nilowave Studio. Funciona sin conexión y no envía datos a ningún sitio.', installHint: 'Instálala desde el menú del navegador (Añadir a pantalla de inicio).',
   offlineReady: 'Lista para funcionar sin conexión', welcomeTitle: 'Bienvenido a Nilo Freelance', welcomeText: 'Empieza con los datos de tu negocio en Ajustes y añade un cliente. O prueba los datos de ejemplo.', goSettings: 'Abrir Ajustes',
   duplicate: 'Duplicar', print: 'Imprimir', back: 'Volver', view: 'Ver', invoiceTitle: 'FACTURA', quoteTitle: 'PRESUPUESTO', reportTitle: 'Informe mensual', balance: 'Pendiente de cobro', billedTotal: 'Total facturado', hrs: 'h', linkedInvoice: 'Factura vinculada', fromInvoice: 'De la factura',
 

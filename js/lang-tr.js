@@ -22,7 +22,7 @@ NiloI18n.add('tr', {
   theme: 'Tema', dark: 'Koyu', light: 'Açık', data: 'Verileriniz', dataNote: 'Tüm verileriniz yalnızca bu cihazda saklanır. Sunucu yok, hesap yok. Düzenli yedek alın.',
   backup: 'Yedek (JSON)', restore: 'Yedeği geri yükle', restoreOk: 'Yedek geri yüklendi', restoreBad: 'Geçersiz dosya', restoreConfirm: 'Bu, mevcut tüm verilerin yerine geçer. Devam edilsin mi?',
   sampleData: 'Örnek verileri yükle', sampleConfirm: 'Mevcut verileriniz örnek verilerle değiştirilecek. Devam edilsin mi?', wipe: 'Tüm verileri sil', wipeConfirm: 'Bu işlem her şeyi kalıcı olarak siler. Devam edilsin mi?',
-  saved: 'Kaydedildi', about: 'Hakkında', aboutText: 'Nilowave Studio tarafından dünyadaki serbest çalışanlar için hazırlanmış açık kaynaklı (MIT) uygulama. Çevrimdışı çalışır, hiçbir veri göndermez.', installHint: 'Tarayıcı menüsünden yükleyin (Ana ekrana ekle).',
+  saved: 'Kaydedildi', about: 'Hakkında', aboutText: 'Nilowave Studio tarafından serbest çalışanlar için hazırlanan uygulama, Nilowave Studio Lisansı ile ücretsizdir. Çevrimdışı çalışır ve hiçbir yere veri göndermez.', installHint: 'Tarayıcı menüsünden yükleyin (Ana ekrana ekle).',
   offlineReady: 'Çevrimdışı çalışmaya hazır', welcomeTitle: "Nilo Freelance'e hoş geldiniz", welcomeText: "Önce Ayarlar'da işletme bilgilerinizi girin, sonra bir müşteri ekleyin. Ya da örnek verileri deneyin.", goSettings: 'Ayarları aç',
   duplicate: 'Çoğalt', print: 'Yazdır', back: 'Geri', view: 'Göster', invoiceTitle: 'FATURA', quoteTitle: 'TEKLİF', reportTitle: 'Aylık rapor', balance: 'Bekleyen', billedTotal: 'Toplam faturalanan', hrs: 'sa', linkedInvoice: 'Bağlı fatura', fromInvoice: 'Faturadan',
 

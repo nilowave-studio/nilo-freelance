@@ -69,7 +69,7 @@
     sampleData: ['تحميل بيانات تجريبية', 'Load sample data'], sampleConfirm: ['سيتم استبدال بياناتك الحالية ببيانات تجريبية. متابعة؟', 'This replaces your current data with sample data. Continue?'],
     wipe: ['مسح كل البيانات', 'Erase all data'], wipeConfirm: ['سيتم مسح كل شيء نهائياً. متابعة؟', 'This erases everything permanently. Continue?'],
     saved: ['تم الحفظ', 'Saved'], about: ['عن التطبيق', 'About'],
-    aboutText: ['تطبيق مفتوح المصدر (MIT) من Nilowave Studio للمستقلين الناطقين بالعربية. يعمل بدون إنترنت ولا يرسل أي بيانات.', 'Open-source (MIT) app by Nilowave Studio for Arabic-speaking freelancers. Works offline and sends no data anywhere.'],
+    aboutText: ['تطبيق من Nilowave Studio للمستقلين الناطقين بالعربية، مجاني للاستخدام بموجب رخصة نايلو ويف ستوديو. يعمل بدون إنترنت ولا يرسل أي بيانات.', 'App by Nilowave Studio for Arabic-speaking freelancers, free to use under the Nilowave Studio Licence. Works offline and sends no data anywhere.'],
     installHint: ['يمكنك تثبيته من قائمة المتصفح (إضافة إلى الشاشة الرئيسية).', 'Install it from your browser menu (Add to Home Screen).'],
     offlineReady: ['جاهز للعمل بدون إنترنت', 'Ready to work offline'],
     welcomeTitle: ['أهلاً بك في Nilo Freelance', 'Welcome to Nilo Freelance'],
