@@ -45,16 +45,6 @@ window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)}
 <script defer src="js/i18n.js"></script>
 <script defer src="js/lang-ar.js"></script>
 <script defer src="js/lang-en.js"></script>
-<script defer src="js/lang-fr.js"></script>
-<script defer src="js/lang-es.js"></script>
-<script defer src="js/lang-de.js"></script>
-<script defer src="js/lang-tr.js"></script>
-<script defer src="js/lang-hi.js"></script>
-<script defer src="js/lang-ur.js"></script>
-<script defer src="js/lang-pt.js"></script>
-<script defer src="js/lang-it.js"></script>
-<script defer src="js/lang-ru.js"></script>
-<script defer src="js/lang-zh.js"></script>
 <script defer src="js/templates.js"></script>
 <script defer src="js/store.js"></script>
 <script defer src="js/sample.js"></script>
@@ -79,5 +69,6 @@ window.addEventListener('load',function(){setTimeout(window.__niloBootDone,900)}
 <script defer src="js/main.js"></script>
 <canvas id="nilo-fx" aria-hidden="true"></canvas>
 <script src="js/fx-coins.js?v=9.9.2" defer></script>
+<script>window.addEventListener("load",function(){var q=["lang-fr.js","lang-es.js","lang-de.js","lang-tr.js","lang-hi.js","lang-ur.js","lang-pt.js","lang-it.js","lang-ru.js","lang-zh.js"];function n(){var f=q.shift();if(!f)return;var e=document.createElement("script");e.src="js/"+f;e.defer=true;e.onload=n;e.onerror=n;document.head.appendChild(e);}(window.requestIdleCallback||function(c){setTimeout(c,1200)})(n);});</script>
 </body>
 </html>
