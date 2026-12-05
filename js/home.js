@@ -192,6 +192,7 @@ function niloEmblem(kind) {
       '<p class="nh-end-txt">' + esc(t('homeEnd')) + '</p>' +
       '<div class="nh-links">' +
       '<a class="nh-link" href="https://nilowave.pages.dev" target="_blank" rel="noopener">' + U.icon('globe') + '<span><b>' + esc(t('homeVisit')) + '</b><small>nilowave.pages.dev</small></span><i class="nh-arr" aria-hidden="true">\u2197</i></a>' +
+      '<a class="nh-link" href="https://nilowave.pages.dev/tools/egypt-map/" target="_blank" rel="noopener">' + U.icon('sun') + '<span><b>' + (document.documentElement.lang === 'ar' ? 'مصر عبر العصور' : 'Egypt Through the Ages') + '</b><small>' + (document.documentElement.lang === 'ar' ? 'خريطة تفاعلية مجانية' : 'Free interactive map') + '</small></span><i class="nh-arr" aria-hidden="true">\u2197</i></a>' +
       '<a class="nh-link" href="#/about">' + U.icon('info') + '<span><b>' + esc(t('homeAbout')) + '</b><small>Nilo Freelance ' + esc(D.VERSION) + '</small></span><i class="nh-arr" aria-hidden="true">\u203A</i></a>' +
       '</div></footer>';
     return U.shell('home', h);
