@@ -94,24 +94,6 @@
     devBadge: 'زیرِ ترقی'
   });
 
-  /* ---------- Under-development badge: top bar + About page ---------- */
-  function addBadges(viewName) {
-    var top = document.querySelector('.top .brand-m');
-    if (top && !top.querySelector('.dev-badge')) {
-      var b = document.createElement('span');
-      b.className = 'dev-badge'; b.textContent = t('devBadge');
-      top.appendChild(b);
-    }
-    if (viewName === 'about') {
-      var card = document.querySelector('.about-card');
-      if (card && !card.querySelector('.dev-badge')) {
-        var b2 = document.createElement('span');
-        b2.className = 'dev-badge dev-badge-lg'; b2.textContent = t('devBadge');
-        card.insertBefore(b2, card.firstChild);
-      }
-    }
-  }
-
   /* ---------- Install prompt ---------- */
   var DISMISS_KEY = 'nilo-install-dismissed', INSTALLED_KEY = 'nilo-installed';
   var deferred = null, nativeSeen = false;
@@ -124,13 +106,26 @@
     } catch (e) {}
     return false;
   }
-  function isDismissed() { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; } }
+  var DISMISS_DAYS = 60;
+  function isDismissed() {
+    try {
+      var v = localStorage.getItem(DISMISS_KEY);
+      if (!v) return false;
+      if (v === '1') return true;
+      var ts = parseInt(v, 10);
+      if (!isFinite(ts)) return false;
+      return (Date.now() - ts) < DISMISS_DAYS * 864e5;
+    } catch (e) { return false; }
+  }
   function isIOS() {
     var ua = navigator.userAgent || '';
     return /iPad|iPhone|iPod/.test(ua) || (ua.indexOf('Macintosh') > 0 && 'ontouchend' in document);
   }
 
-  function hideBanner() { var b = document.getElementById('install-banner'); if (b) b.remove(); }
+  function hideBanner() {
+    var b = document.getElementById('install-banner'); if (b) b.remove();
+    document.body.classList.remove('has-install');
+  }
 
   function showBanner() {
     if (/^#\/(pview|portal|brief|print)\//.test(location.hash)) return false; /* v9.1: never on shared/print pages */
@@ -145,11 +140,12 @@
       '<button type="button" class="btn primary small" data-act="install-now">' + esc(t('installNow')) + '</button>' +
       '<button type="button" class="ib-x" data-act="install-dismiss" aria-label="close">×</button>';
     document.body.appendChild(b);
+    document.body.classList.add('has-install');
     return true;
   }
 
   acts['install-dismiss'] = function () {
-    try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) {}
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
     hideBanner();
   };
 
@@ -209,11 +205,10 @@
     });
   }
 
-  /* Hook renders: badge after each render; banner shortly after first load so the app opens first. */
+  /* Hook renders: banner shortly after first load so the app opens first. */
   var prevAfter = U.afterRender;
   U.afterRender = function (name, parts) {
     if (prevAfter) prevAfter(name, parts);
-    addBadges(name);
     animateStats();
   };
   setTimeout(showBanner, 1800);

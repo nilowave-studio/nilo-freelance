@@ -289,8 +289,10 @@ body:has(.upd-banner) #app{padding-top:46px}
 .install-banner .ib-text small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .install-banner .btn{flex:none}
 .install-banner .ib-x{flex:none;background:none;border:0;color:var(--mute);font-size:20px;line-height:1;padding:6px;cursor:pointer}
+/* v9.9.11: while the install banner is up, reserve its height so it never covers content */
+body.has-install .main{padding-bottom:calc(164px + env(safe-area-inset-bottom,0px))}
 .ib-steps{margin:0;padding-inline-start:20px;display:grid;gap:8px}
-@media(min-width:900px){.install-banner{left:auto;right:20px;bottom:20px;width:400px}}
+@media(min-width:900px){.install-banner{left:auto;right:20px;bottom:20px;width:400px}body.has-install .main{padding-bottom:30px}}
 .dev-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;line-height:1.5;padding:1px 8px;border-radius:999px;border:1px solid rgba(201,162,75,.45);color:var(--gold2);vertical-align:middle;margin-inline-start:8px;white-space:nowrap}
 @media(max-width:480px){.top .dev-badge{font-size:9px;padding:0 6px;margin-inline-start:6px;letter-spacing:.03em}
 .top .brand-m{flex-wrap:nowrap;min-width:0}
