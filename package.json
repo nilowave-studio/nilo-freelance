@@ -7,9 +7,14 @@
   "test": "node test/core.test.js",
   "test:e2e": "node test/e2e.js",
   "serve": "python3 -m http.server 8080",
-  "build": "node scripts/preflight.mjs"
+  "build": "node scripts/build-bundle.mjs && node scripts/preflight.mjs",
+  "build:bundle": "node scripts/build-bundle.mjs",
+  "test:smoke": "node test/smoke.mjs",
+  "test:vault": "node test/seal.test.js",
+  "test:vault:e2e": "node test/e2e-seal.mjs"
  },
  "devDependencies": {
-  "puppeteer-core": "^24.0.0"
+  "puppeteer-core": "^24.0.0",
+  "terser": "^5.31.0"
  }
 }
