@@ -1,0 +1,6 @@
+#!/bin/sh
+# Blocks a push that would publish a build the preflight rejects.
+node scripts/preflight.mjs || {
+  echo "push blocked: run npm run build and fix what it reports"
+  exit 1
+}

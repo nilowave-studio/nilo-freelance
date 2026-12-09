@@ -8,9 +8,9 @@
 العملاء والمشاريع والمهام، عروض الأسعار والفواتير بصيغة PDF، تتبع الوقت، الدخل والمصروفات، الضرائب، العقود وموقع أعمال. بالعربية والإنجليزية والفرنسية والإسبانية والألمانية والتركية والهندية والأردية.
 بدون خادم. بدون حساب. بياناتك تبقى على جهازك.
 
-*من أرض النيل إلى العالم* · من [Nilowave Studio](https://nilowave-studio.github.io/)
+*من أرض النيل إلى العالم* · من [Nilowave Studio](https://nilowave.pages.dev/)
 
-[**افتح التطبيق**](https://nilowave-studio.github.io/nilo-freelance/) · [English](README.md) · [فيديو شرح](docs/nilo-freelance-demo-ar.mp4) · [دليل الاستخدام (PDF)](docs/Nilo-Freelance-Guide-AR.pdf)
+[**افتح التطبيق**](https://nilowave.pages.dev/nilo-freelance/) · [English](README.md) · [فيديو شرح](docs/nilo-freelance-demo-ar.mp4) · [دليل الاستخدام (PDF)](docs/Nilo-Freelance-Guide-AR.pdf)
 
 </div>
 
@@ -80,7 +80,7 @@
 
 ## طريقة الاستخدام
 
-**الطريقة الأولى: الرابط (الأسهل).** افتح <https://nilowave-studio.github.io/nilo-freelance/> وثبّته: في كروم أو إيدج اختر *Install app*، وفي سفاري على الآيفون اختر *مشاركة ثم إضافة إلى الشاشة الرئيسية*. بعد أول تحميل يشتغل بدون إنترنت.
+**الطريقة الأولى: الرابط (الأسهل).** افتح <https://nilowave.pages.dev/nilo-freelance/> وثبّته: في كروم أو إيدج اختر *Install app*، وفي سفاري على الآيفون اختر *مشاركة ثم إضافة إلى الشاشة الرئيسية*. بعد أول تحميل يشتغل بدون إنترنت.
 
 **الطريقة الثانية: تحميل.** نزّل `nilo-freelance-v1.0.0.zip` من [Releases](https://github.com/nilowave-studio/nilo-freelance/releases)، فك الضغط، وافتح `index.html` في أي متصفح حديث. بدون تثبيت وبدون خادم.
 

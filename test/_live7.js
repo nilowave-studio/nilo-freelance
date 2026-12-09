@@ -4,7 +4,7 @@ let passed = 0;
 function ok(m) { passed++; console.log('ok ' + m); }
 function assert(c, m) { if (!c) { console.error('FAIL: ' + m); process.exit(1); } }
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const LIVE = 'https://nilowave-studio.github.io/nilo-freelance/index.html';
+const LIVE = 'https://nilowave.pages.dev/nilo-freelance/index.html';
 
 (async () => {
   const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'], headless: 'new' });
@@ -20,7 +20,7 @@ const LIVE = 'https://nilowave-studio.github.io/nilo-freelance/index.html';
 
   // 0. Live files are v7
   const swp = await browser.newPage();
-  const swSrc = await swp.goto('https://nilowave-studio.github.io/nilo-freelance/sw.js?v=7').then(r => r.text());
+  const swSrc = await swp.goto('https://nilowave.pages.dev/nilo-freelance/sw.js?v=7').then(r => r.text());
   assert(swSrc.includes('nilo-freelance-v7.2.0') && swSrc.includes('home.js'), 'live sw still old');
   ok('live service worker is v7.2.0 and caches js/home.js');
   await swp.close();

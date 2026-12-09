@@ -6,9 +6,9 @@
 Clients, projects, tasks, quotes and invoices as PDF, time tracking, income and expenses, taxes, contracts and a portfolio site. Arabic, English, French, Spanish, German, Turkish, Hindi and Urdu.
 No server. No account. Your data stays on your device.
 
-*From the land of the Nile to the world.* · by [Nilowave Studio](https://nilowave-studio.github.io/)
+*From the land of the Nile to the world.* · by [Nilowave Studio](https://nilowave.pages.dev/)
 
-[**Open the app**](https://nilowave-studio.github.io/nilo-freelance/) · [العربية](README.ar.md) · [Demo video](docs/nilo-freelance-demo-en.mp4) · [Guide (PDF)](docs/Nilo-Freelance-Guide-EN.pdf) · [دليل الاستخدام](docs/Nilo-Freelance-Guide-AR.pdf)
+[**Open the app**](https://nilowave.pages.dev/nilo-freelance/) · [العربية](README.ar.md) · [Demo video](docs/nilo-freelance-demo-en.mp4) · [Guide (PDF)](docs/Nilo-Freelance-Guide-EN.pdf) · [دليل الاستخدام](docs/Nilo-Freelance-Guide-AR.pdf)
 
 </div>
 
@@ -75,7 +75,7 @@ Version 4:
 
 ## Use it
 
-**Option 1, online link (easiest).** Open <https://nilowave-studio.github.io/nilo-freelance/> and install it: in Chrome or Edge choose *Install app*, on iPhone Safari choose *Share, Add to Home Screen*. After the first load it works with no internet.
+**Option 1, online link (easiest).** Open <https://nilowave.pages.dev/nilo-freelance/> and install it: in Chrome or Edge choose *Install app*, on iPhone Safari choose *Share, Add to Home Screen*. After the first load it works with no internet.
 
 **Option 2, download.** Get `nilo-freelance-v1.0.0.zip` from [Releases](https://github.com/nilowave-studio/nilo-freelance/releases), unzip, and open `index.html` in any modern browser. No install, no server.
 
@@ -119,4 +119,4 @@ The Cairo font is under the SIL Open Font License 1.1 (see `fonts/OFL-Cairo.txt`
 
 ---
 
-Made by [Nilowave Studio](https://nilowave-studio.github.io/) · [Gumroad](https://nilowave.gumroad.com/) · [YouTube](https://www.youtube.com/@Nilowave)
+Made by [Nilowave Studio](https://nilowave.pages.dev/) · [Gumroad](https://nilowave.gumroad.com/) · [YouTube](https://www.youtube.com/@Nilowave)

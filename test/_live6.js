@@ -4,7 +4,7 @@ let passed = 0;
 function ok(m) { passed++; console.log('ok ' + m); }
 function assert(c, m) { if (!c) { console.error('FAIL: ' + m); process.exit(1); } }
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const LIVE = 'https://nilowave-studio.github.io/nilo-freelance/index.html';
+const LIVE = 'https://nilowave.pages.dev/nilo-freelance/index.html';
 const click = (p, sel) => p.evaluate(s => { const el = document.querySelector(s); if (!el) throw new Error('no ' + s); el.click(); }, sel);
 
 (async () => {
@@ -100,10 +100,10 @@ const click = (p, sel) => p.evaluate(s => { const el = document.querySelector(s)
   assert(d === 15, 'drawer ' + d); ok('live drawer: 15 sections');
 
   // 8. SW + static assets on live
-  const swSrc = await (await fetch('https://nilowave-studio.github.io/nilo-freelance/sw.js')).text();
+  const swSrc = await (await fetch('https://nilowave.pages.dev/nilo-freelance/sw.js')).text();
   assert(swSrc.includes('nilo-freelance-v6.0.0') && swSrc.includes('theme.css') && swSrc.includes('app7.js') && swSrc.includes('cormorant-garamond'), 'sw');
   ok('live service worker: v6.0.0 cache incl. theme, app7, serif fonts');
-  const f = await (await fetch('https://nilowave-studio.github.io/nilo-freelance/fonts/cormorant-garamond-latin-500-normal.woff2')).status;
+  const f = await (await fetch('https://nilowave.pages.dev/nilo-freelance/fonts/cormorant-garamond-latin-500-normal.woff2')).status;
   assert(f === 200, 'font ' + f); ok('live serif font file served (200)');
 
   assert(errors.length === 0, 'page errors: ' + errors.join(' | ')); ok('no page errors on live');
