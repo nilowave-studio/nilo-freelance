@@ -26,6 +26,7 @@ for (const f of files) {
   s = s.replace(/(Nilo Freelance\s)\d+(?:\.\d+)+(?:[0-9A-Za-z.+-]*)/g, `$1${V}`);     // "Nilo Freelance x.y.z"
   s = s.replace(/(NF_VERSION\s*=\s*')[^']*'/g, `$1${V}'`);
   s = s.replace(/(var VERSION\s*=\s*')[^']*'/g, `$1${V}'`);
+  s = s.replace(/(VERSION\s*:\s*")[^"]*"/g, `$1${V}"`);   // bundled data object (minified)
   s = s.replace(/const CACHE = '[^']*'/g, `const CACHE = '${pkg.name}-v${V}'`);
   if (s !== before) { writeFileSync(f, s); const n = (before.match(/[0-9]+\.[0-9]+\.[0-9]+/g) || []).length; total++; console.log('patched', f); }
 }
