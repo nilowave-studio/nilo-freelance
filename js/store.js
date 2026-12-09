@@ -25,6 +25,15 @@
       tasks: [], leads: [], agreements: [], testimonials: [], portfolio: [], recurring: [], proposals: [], briefs: [], subs: [], pomos: {}, team: [], savings: [], samples: [], lessons: []
     };
   }
+  /* A stored value that looks like a plaintext state dump (any key, any name). */
+  function looksLikeDump(v) {
+    if (!v || typeof v !== 'string' || v.length < 40) return false;
+    try {
+      var o = JSON.parse(v);
+      return !!(o && typeof o === 'object' && (o.clients || o.invoices || o.settings || o.transactions || o.projects));
+    } catch (e) { return false; }
+  }
+
   /* Bring an older backup (v1.x / v2.x) up to the current shape without losing anything. */
   function migrate(v) {
     var base = defaultSettings(), old = v.settings || {};
@@ -124,6 +133,9 @@
         try { root.localStorage.setItem(LS_KEY, JSON.stringify(snapshot)); } catch (e) {}
       });
     },
+    /* Any plaintext dump this app can reach: a state JSON under another key, a
+       leftover snapshot, a session copy. Used to spot one before we call the
+       vault sealed. */
     /* First seal: write the encrypted record, then remove every plaintext copy
        this app ever made on the device. */
     sealNow: function () {
@@ -133,6 +145,47 @@
         self.locked = false;
         return true;
       });
+    },
+    /* Remove every plaintext copy on this device: the fallback key, any other
+       key holding a state dump, session copies and the cache. The encrypted
+       record itself is kept, including when IndexedDB failed and the sealed
+       record is the localStorage fallback. */
+    purgePlaintext: function () {
+      var gone = [];
+      try {
+        var ls = root.localStorage;
+        for (var i = ls.length - 1; i >= 0; i--) {
+          var k = ls.key(i);
+          if (!k) continue;
+          var v = ls.getItem(k) || '';
+          if (k === LS_KEY) {
+            if (v.indexOf('"seal":1') === -1 && v.indexOf('"seal": 1') === -1) { ls.removeItem(k); gone.push('localStorage:' + k); }
+            continue;
+          }
+          if (looksLikeDump(v)) { ls.removeItem(k); gone.push('localStorage:' + k); }
+        }
+      } catch (e) {}
+      try { if (root.sessionStorage) { root.sessionStorage.clear(); gone.push('sessionStorage'); } } catch (e) {}
+      var cache = Promise.resolve();
+      if (root.caches && root.caches.keys) {
+        cache = root.caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return root.caches.delete(k); }));
+        }).catch(function () {});
+      }
+      return cache.then(function () { return gone; });
+    },
+    /* Read the storage back and look for anything the user typed in the clear. */
+    findPlaintext: function (markers) {
+      var hits = [];
+      var ms = (markers || []).filter(function (m) { return m && String(m).length >= 4; });
+      function scan(label, text) {
+        if (!text || !ms.length) return;
+        for (var i = 0; i < ms.length; i++) if (String(text).indexOf(ms[i]) !== -1) { hits.push(label + ' ' + ms[i]); return; }
+      }
+      try { var ls = root.localStorage; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); scan('localStorage:' + k, ls.getItem(k)); } } catch (e) {}
+      try { var ss = root.sessionStorage; for (var j = 0; j < ss.length; j++) { var k2 = ss.key(j); scan('sessionStorage:' + k2, ss.getItem(k2)); } } catch (e) {}
+      return idbGet().then(function (rec) { scan('indexeddb', rec ? JSON.stringify(rec) : ''); return hits; })
+        .catch(function () { return hits; });
     },
     /* Erase: drop the IndexedDB record, the fallback copy and the cache. */
     erase: function () {

@@ -73,6 +73,11 @@ const positions = await page.evaluate(() => Array.from(document.querySelectorAll
 const inputs = await page.$$('.seal-chars input');
 for (let i = 0; i < positions.length; i++) await inputs[i].type(key.charAt(positions[i] - 1));
 await shot('4-confirm');
+// plant an old plaintext backup under a file-like key, the way an export would sit
+await page.evaluate(() => {
+  localStorage.setItem('nilo-9.9.0.json', JSON.stringify(NiloStore.state));
+  localStorage.setItem('old-dump', JSON.stringify({ clients: NiloStore.state.clients, settings: {} }));
+});
 await page.evaluate(() => document.querySelector('[data-act="seal-do"]').click());
 await wait(2500);
 const sealedHeading = await page.$eval('.seal-h1', (el) => el.textContent.trim());
@@ -88,6 +93,17 @@ const disk = await page.evaluate(() => new Promise((resolve) => {
   };
 }));
 check(disk.record && disk.record.seal === 1, 'stored record is sealed');
+const leftovers = await page.evaluate(() => {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i), v = localStorage.getItem(k) || '';
+    if (k !== 'nilo-freelance-state' && v.length > 40) out.push(k);
+  }
+  return out;
+});
+check(leftovers.length === 0, 'no plaintext dump left in localStorage (' + (leftovers.join(',') || 'none') + ')');
+const hints = await page.$$('.seal-page .seal-hint');
+check(hints.length === 0, 'sealed screen carries no grey warning paragraph');
 check(!!disk.record.data && !!disk.record.iv, 'ciphertext and iv are present');
 check(!JSON.stringify(disk.record).includes('Acme'), 'no client name in the stored record');
 check(disk.ls === null, 'plaintext localStorage copy removed');

@@ -511,7 +511,6 @@
         '<span class="seal-glow"></span>' + sealMark('big ok') + '</div>' +
       '<h1 class="seal-h1 rise">' + esc(t('sealSealed')) + '</h1>' +
       '<p class="seal-sub">' + esc(t('sealSealedNote')) + '</p>' +
-      '<p class="seal-hint">' + esc(t('sealOldBackups')) + '</p>' +
       '<a class="seal-btn" href="#/home">' + esc(t('sealOpenApp')) + '</a>',
       3
     );
@@ -605,6 +604,17 @@
 
   acts['seal-card'] = function () { location.hash = '#/print/sealcard'; };
 
+  /* Strings the user typed that must never sit in storage in the clear. */
+  function plainMarkers(st) {
+    var out = [];
+    try {
+      (st.clients || []).slice(0, 3).forEach(function (c) { if (c && c.name) out.push(String(c.name)); });
+      (st.invoices || []).slice(0, 2).forEach(function (i) { if (i && i.number) out.push(String(i.number)); });
+      if (st.settings && st.settings.businessName) out.push(String(st.settings.businessName));
+    } catch (e) {}
+    return out;
+  }
+
   acts['seal-do'] = function () {
     if (wiz.busy) return;
     var ok = true;
@@ -615,6 +625,7 @@
     });
     if (!ok) { wiz.err = t('sealConfirmWrong'); U.render(); return; }
     wiz.err = ''; wiz.busy = true;
+    var markers = plainMarkers(S.state);
     var btn = document.querySelector('[data-act="seal-do"]');
     if (btn) { btn.disabled = true; btn.textContent = t('sealSealing'); }
     api.setup(wiz.pass, wiz.recovery).then(function (res) {
@@ -630,6 +641,11 @@
       return api.auditAppend(st, 'seal.on', 'vault', '', { kdf: res.header.kdf.iter }).then(function () {
         return S.sealNow();
       }).then(function () {
+        /* No plaintext copy may survive the seal. Delete every one this app can
+           reach, then read the storage back and prove it before saying "sealed". */
+        return S.purgePlaintext().then(function () { return S.findPlaintext(markers); });
+      }).then(function (hits) {
+        if (hits && hits.length) throw new Error(t('sealSealedVerifyFailed'));
         wiz.busy = false; wiz.step = 3; wiz.pass = '';
         U.render();
       });
