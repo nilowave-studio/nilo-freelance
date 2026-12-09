@@ -715,7 +715,9 @@
     if (mode !== 'arabic') return str;
     return String(str).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace(/\./g, '٫').replace(/,/g, '٬');
   }
+  var VEIL = false;
   function formatMoney(amount, currency, lang, digits) {
+    if (VEIL) return '•••';
     var dec = D.DECIMALS && D.DECIMALS[currency] !== undefined ? D.DECIMALS[currency] : 2;
     var n = dec === 0 ? Math.round(Number(amount) || 0) : round2(amount);
     if (lang === 'ar' || lang === 'ur') {
@@ -743,7 +745,7 @@
     generateRecurring: generateRecurring, generateRecurringExpenses: generateRecurringExpenses, monthlyReport: monthlyReport, yearSeries: yearSeries, quarterSummary: quarterSummary, taxEstimate: taxEstimate,
     clientProfit: clientProfit, forecast: forecast, rateCalc: rateCalc, projectPrice: projectPrice, mileageAmount: mileageAmount, calendarEvents: calendarEvents,
     toCSV: toCSV, parseCSV: parseCSV, importClients: importClients, importTransactions: importTransactions, buildXlsx: buildXlsx, crc32: crc32,
-    fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, formatHours: formatHours, validateState: validateState,
+    fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, setVeil: function (v) { VEIL = !!v; }, isVeil: function () { return VEIL; }, formatHours: formatHours, validateState: validateState,
     txFee: txFee, txNet: txNet, profitDetail: profitDetail, budgetStatus: budgetStatus, workStreak: workStreak, clientPunctuality: clientPunctuality,
     hoursReport: hoursReport, buildICS: buildICS, fxSnapshot: fxSnapshot, fxAt: fxAt, payQr: payQr, portalBuild: portalBuild, portalEncode: portalEncode, portalDecode: portalDecode,
     importWithPreset: importWithPreset, parseRates: parseRates, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON,

@@ -211,6 +211,7 @@
     netAttempts: function () { return { count: net.attempts.length, list: net.attempts.slice() }; },
     isSealed: function () { return V.sealed; },
     isLocked: function () { return V.sealed && !V.unlocked; },
+    lock: function () { lockNow(); },
     key: function () { return V.key; },
     header: function () { return V.header; }
   };

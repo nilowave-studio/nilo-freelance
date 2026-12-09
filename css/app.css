@@ -682,3 +682,13 @@ body.seal-route .toast,body.seal-route .install-banner,body.seal-route .upd-bann
 .pv-th.ok::before{content:"✓";color:#6fbf8b;margin-inline-end:8px}
 .pv-th.no::before{content:"✕";color:#c06a5a;margin-inline-end:8px}
 @media (max-width:520px){.pv-th{padding:9px 10px;font-size:12.5px;line-height:1.4}.pv-th-h{padding:8px 10px;font-size:12px}.pv-zero b{font-size:32px}}
+
+/* ---------- Panic veil ---------- */
+.veil-note{margin:0;padding:12px 18px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--text);font-size:14px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+html.veiled .content{filter:blur(9px) saturate(.15);pointer-events:none;user-select:none}
+html.veiled .tabbar,html.veiled .side,html.veiled .drawer{filter:blur(4px) saturate(.2)}
+html.veiled .panic-btn{color:var(--gold)}
+@media print{html.veiled .content{filter:none}}
+
+.side-panic{margin-inline-start:auto;color:var(--muted)}
+.side-panic:hover{color:var(--gold)}

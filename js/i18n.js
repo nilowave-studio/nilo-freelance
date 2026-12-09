@@ -155,7 +155,9 @@
     pvN5: ['ملف PDF صدّرته ونت مسحت الجهاز', 'A PDF you exported and then erased the device'],
     pvDanger: ['منطقة الخطر', 'Danger zone'],
     pvWipeAll: ['امسح كل حاجة', 'Erase everything'],
-    pvDash: ['—', '—']
+    pvDash: ['—', '—'],
+    panicLabel: ['زر الخصوصية الفوري: اخفي كل حاجة', 'Panic: hide everything now'],
+    panicVeiled: ['الشاشة متعمّية. اضغط نفس الزرار أو Ctrl+Shift+L عشان ترجّعها.', 'The screen is hidden. Press the same button or Ctrl+Shift+L to bring it back.']
   };
   /* Extra dictionaries (v2 keys for every language, plus fr/es/de/tr/hi/ur for the older keys). */
   var X = {};
