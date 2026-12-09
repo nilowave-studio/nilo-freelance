@@ -693,3 +693,7 @@ html.veiled .panic-btn{color:var(--gold)}
 
 .side-panic{margin-inline-start:auto;color:var(--muted)}
 .side-panic:hover{color:var(--gold)}
+
+/* ---------- Client vault card ---------- */
+.sc-chip{display:inline-flex;align-items:center;gap:6px}
+.sc-card .sc-danger{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,rgba(255,255,255,.08))}
