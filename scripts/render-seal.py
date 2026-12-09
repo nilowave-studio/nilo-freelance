@@ -14,10 +14,10 @@ HDRI = '/tmp/nf/art/hdri/studio2.hdr'
 
 # base colour in linear: dark gold, not brass paint
 GOLD = (0.45, 0.29, 0.06, 1.0)
-WAVE_GOLD = {'matte': GOLD, 'glossy': GOLD, 'aged': (0.16, 0.10, 0.03, 1.0), 'final': (0.16, 0.10, 0.03, 1.0)}[VARIANT]
-BASE = {'matte': GOLD, 'glossy': GOLD, 'aged': (0.24, 0.15, 0.04, 1.0), 'final': GOLD}[VARIANT]
-FACE_ROUGH = {'matte': (0.18, 0.24), 'glossy': (0.08, 0.11), 'aged': (0.16, 0.26), 'final': (0.19, 0.232)}[VARIANT]
-GROOVE_ROUGH = {'matte': 0.42, 'glossy': 0.30, 'aged': 0.58, 'final': 0.58}[VARIANT]
+WAVE_GOLD = {'matte': GOLD, 'glossy': GOLD, 'aged': (0.16, 0.10, 0.03, 1.0), 'final': (0.16, 0.10, 0.03, 1.0), 'icon': (0.09, 0.055, 0.015, 1.0)}[VARIANT]
+BASE = {'matte': GOLD, 'glossy': GOLD, 'aged': (0.24, 0.15, 0.04, 1.0), 'final': GOLD, 'icon': GOLD}[VARIANT]
+FACE_ROUGH = {'matte': (0.18, 0.24), 'glossy': (0.08, 0.11), 'aged': (0.16, 0.26), 'final': (0.19, 0.232), 'icon': (0.19, 0.232)}[VARIANT]
+GROOVE_ROUGH = {'matte': 0.42, 'glossy': 0.30, 'aged': 0.58, 'final': 0.58, 'icon': 0.68}[VARIANT]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
