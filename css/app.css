@@ -57,6 +57,7 @@ a.sf-link small{display:block;font-size:11px;color:var(--mute)}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.cards .card{margin:0}
 .linkcard{display:flex;align-items:center;gap:12px;color:var(--text)}.linkcard h3{margin:0}
+.linkcard .seal-ic{width:24px;height:24px;flex:none;object-fit:contain;-webkit-user-drag:none;user-select:none}
 .grid2{display:grid;gap:14px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
