@@ -687,6 +687,7 @@ body.seal-route .toast,body.seal-route .install-banner,body.seal-route .upd-bann
 .veil-note{margin:0;padding:12px 18px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--text);font-size:14px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
 html.veiled .content{filter:blur(9px) saturate(.15);pointer-events:none;user-select:none}
 html.veiled .tabbar,html.veiled .side,html.veiled .drawer{filter:blur(4px) saturate(.2)}
+html.veiled #install-banner,html.veiled #toast,html.veiled .toast,html.veiled .banner{filter:blur(7px);pointer-events:none}
 html.veiled .panic-btn{color:var(--gold)}
 @media print{html.veiled .content{filter:none}}
 
