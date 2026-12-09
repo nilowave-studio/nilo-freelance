@@ -703,3 +703,10 @@ html.veiled .panic-btn{color:var(--gold)}
 .dpa-csp{display:inline-block;font-size:10px;line-height:1.5;word-break:break-all;opacity:.8}
 .dpa-sign{display:inline-block;border-bottom:1px solid currentColor;min-width:180px;padding-bottom:2px}
 .p-lead{margin:0 0 14px;opacity:.85}
+
+/* ---------- Export watermark ---------- */
+.wm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;opacity:.16;z-index:1}
+.wm-row{display:flex;gap:60px;transform:rotate(-24deg) translateX(-40px);white-space:nowrap}
+.wm-row span{font-size:22px;font-weight:700;letter-spacing:.06em;color:#0b1220}
+.paper{position:relative}
+.redact-prices .p-tbl .n b,.redact-prices .p-tot b,.redact-prices .p-totals b{visibility:hidden}

@@ -218,3 +218,76 @@
     return h.indexOf('</div></main>') >= 0 ? h.replace('</div></main>', card + '</div></main>') : h + card;
   };
 })();
+
+/* ---------- Export sheet: recipient + watermark before any print ---------- */
+(function () {
+  'use strict';
+  var U = NiloUI, S = NiloStore, I = NiloI18n;
+  var views = U.views, acts = U.acts, t = U.t, esc = U.esc;
+  var KEY = 'nilo.export';
+
+  I.add('ar', {
+    exTitle: 'التصدير', exTo: 'إلى', exToPh: 'اسم المستلم',
+    exWm: 'علامة مائية باسم المستلم', exPrices: 'إخفاء أسعارك',
+    exGo: 'طباعة / PDF', exNote: 'العلامة المائية مقفولة على الفواتير والعروض، ومفتوحة على التقارير والكشوف.',
+    exCard: 'تصدير مع علامة مائية'
+  });
+  I.add('en', {
+    exTitle: 'Export', exTo: 'To', exToPh: 'Recipient name',
+    exWm: 'Watermark with the recipient name', exPrices: 'Hide your prices',
+    exGo: 'Print / PDF', exNote: 'The watermark is on by default for invoices and quotes, off for reports and statements.',
+    exCard: 'Export with a watermark'
+  });
+
+  function readOpts() {
+    try { var v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  }
+  function writeOpts(o) { try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+
+  function watermarkHtml(text) {
+    var cell = '<span>' + esc(text) + '</span>';
+    var rows = '';
+    for (var i = 0; i < 6; i++) rows += '<div class="wm-row">' + cell + cell + cell + '</div>';
+    return '<div class="wm-layer" aria-hidden="true">' + rows + '</div>';
+  }
+
+  var prevPrint = views.printdoc;
+  if (typeof prevPrint === 'function') views.printdoc = function (id) {
+    var h = prevPrint.apply(this, arguments);
+    var o = readOpts();
+    if (!o) return h;
+    if (o.wm && o.to) {
+      var wm = watermarkHtml(o.to);
+      h = h.indexOf('</div></div>') >= 0 ? h.replace('</div></div>', wm + '</div></div>') : h + wm;
+    }
+    if (o.hidePrices) h = h.replace(/class="paper /, 'class="paper redact-prices ');
+    return h;
+  };
+
+  acts['ex-go'] = function (el) {
+    var id = el.dataset.id;
+    var to = (document.getElementById('ex-to') || {}).value || '';
+    var wm = !!(document.getElementById('ex-wm') || {}).checked;
+    var hp = !!(document.getElementById('ex-prices') || {}).checked;
+    writeOpts({ to: to.trim(), wm: wm, hidePrices: hp });
+    location.hash = '#/print/doc/' + id;
+  };
+
+  var prevDoc = views.doc;
+  if (typeof prevDoc === 'function') views.doc = function (id) {
+    var h = prevDoc.apply(this, arguments);
+    var d = S.find('documents', id);
+    if (!d) return h;
+    var cl = d.clientId ? S.find('clients', d.clientId) : null;
+    var isInv = d.type === 'invoice' || d.type === 'quote';
+    var card = '<div class="card ex-card"><div class="card-h"><h3>' + esc(t('exCard')) + '</h3></div>' +
+      '<div class="two"><label class="fld"><span>' + esc(t('exTo')) + '</span>' +
+      '<input id="ex-to" value="' + esc((cl && cl.name) || '') + '" placeholder="' + esc(t('exToPh')) + '"></label>' +
+      '<label class="fld"><span>' + esc(t('exWm')) + '</span>' +
+      '<input id="ex-wm" type="checkbox"' + (isInv ? ' checked' : '') + '></label></div>' +
+      '<label class="fld"><span>' + esc(t('exPrices')) + '</span><input id="ex-prices" type="checkbox"></label>' +
+      '<p class="muted">' + esc(t('exNote')) + '</p>' +
+      '<div class="row"><button type="button" class="btn primary" data-act="ex-go" data-id="' + esc(id) + '">' + esc(t('exGo')) + '</button></div></div>';
+    return h.indexOf('</div></main>') >= 0 ? h.replace('</div></main>', card + '</div></main>') : h + card;
+  };
+})();
