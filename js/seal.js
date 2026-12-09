@@ -248,13 +248,8 @@
      Sun over the Nile inside a seal ring: the studio mark, stamped. Drawn here
      rather than reused from the icon set so the vault has one heavier mark. */
   function sealMark(cls) {
-    return '<svg class="seal-sigil ' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true">' +
-      '<circle class="dot" cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 6.5" opacity=".65"/>' +
-      '<circle class="dr" pathLength="1" style="--d:.04s" cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".9"/>' +
-      '<circle class="sun" style="--d:.55s" cx="60" cy="43" r="8.5" fill="currentColor"/>' +
-      '<path class="dr" pathLength="1" style="--d:.22s" d="M20 72c9-8 18-8 27 0s18 8 27 0 18-8 26 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>' +
-      '<path class="dr" pathLength="1" style="--d:.38s" d="M20 85c9-8 18-8 27 0s18 8 27 0 18-8 26 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".5"/>' +
-      '</svg>';
+    return '<img class="seal-sigil ' + (cls || '') + '" src="img/seal-mark.webp" width="512" height="512"' +
+      ' alt="" decoding="async" draggable="false">';
   }
 
   /* The mark split in two halves, so it can come apart when the vault opens. */
@@ -306,7 +301,7 @@
       '<span class="seal-input">' +
         '<input id="' + id + '" type="' + (opts.type || 'password') + '" autocomplete="' + (opts.autocomplete || 'off') + '" spellcheck="false"' +
           (opts.dir ? ' dir="' + opts.dir + '"' : '') + (opts.placeholder ? ' placeholder="' + esc(opts.placeholder) + '"' : '') + '>' +
-        (opts.eye ? '<button type="button" class="seal-eye" id="' + id + '-eye" data-act="seal-show" aria-label="' + esc(t('sealShow')) + '">' + eyeIcon(false) + '</button>' : '') +
+        (opts.eye ? '<button type="button" class="seal-eye" id="' + id + '-eye" data-act="seal-show" aria-label="' + esc(t('sealShow')) + '">' + esc(t('sealShow')) + '</button>' : '') +
       '</span></label>';
   }
 
@@ -325,9 +320,9 @@
     var d = document.createElement('div');
     d.id = 'seal-lock'; d.className = 'seal-ov';
     d.innerHTML = sealPage(
-      '<div class="draw">' + sealSplit() + '</div>' +
+      '<div class="reveal">' + sealSplit() + '</div>' +
       '<h1 class="seal-h1">' + esc(tl('sealLockedTitle')) + '</h1>' +
-      '<i class="seal-rule"></i>' +
+      '<i class="seal-diamond"></i>' +
       '<p class="seal-sub">' + esc(tl('sealNoteNoSync')) + '</p>' +
       field('seal-unlock-pass', tl('sealPass'), { autocomplete: 'current-password' }) +
       '<p class="seal-err" id="seal-unlock-err"></p>' +
@@ -572,7 +567,7 @@
     if (!el) return;
     var showing = el.type === 'text';
     el.type = showing ? 'password' : 'text';
-    if (b) { b.innerHTML = eyeIcon(!showing); b.setAttribute('aria-label', showing ? t('sealShow') : t('sealHide')); }
+    if (b) { b.textContent = showing ? t('sealShow') : t('sealHide'); b.setAttribute('aria-label', showing ? t('sealShow') : t('sealHide')); }
   };
 
   acts['seal-next'] = function () {
