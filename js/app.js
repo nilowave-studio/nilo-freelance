@@ -702,7 +702,9 @@ var LOGO = NILO_MARK(30);
 
   /* More + Settings */
   views.more = function () {
-    var h = '<h1>' + t('more') + '</h1><div class="cards">' + NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
+    var h = '<h1>' + t('more') + '</h1><div class="cards">' +
+      '<a class="card click linkcard" href="#/seal">' + icon('sign') + '<h3>' + t('sealInMore') + '</h3></a>' +
+      NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="card click linkcard" href="#/' + k + '">' + icon(n[1]) + '<h3>' + t(k) + '</h3></a>';
     }).join('') + '</div>';
@@ -771,6 +773,9 @@ var LOGO = NILO_MARK(30);
 
   /* ---------- Router ---------- */
   function render() {
+    /* Sealed and locked: the lock screen owns the window, and the app content
+       is destroyed rather than hidden behind it. */
+    if (window.NiloSeal && window.NiloSeal.gate()) return;
     applyLang();
     var h = location.hash || '#/home';
     var parts = h.replace(/^#\//, '').split('/'), name = parts[0] || 'home', html;
@@ -993,6 +998,7 @@ var LOGO = NILO_MARK(30);
   }
   NiloUI.start = function () {
     S.load().then(function () {
+      if (S.locked && window.NiloSeal && window.NiloSeal.bootGate()) return;
       var q = /[?&]sample=(\w\w)/.exec(location.search);
       if (q) { var sm = NiloSample.build(q[1]); if (/theme=light/.test(location.search)) sm.settings.theme = 'light'; S.replace(sm); }
       var made = C.generateRecurring(S.state, C.todayISO());
