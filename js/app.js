@@ -772,6 +772,36 @@ var LOGO = NILO_MARK(30);
     return shell('settings', h);
   };
 
+  /* ---------- Privacy screen (#/privacy) ---------- */
+  views.privacy = function () {
+    var seal = window.NiloSeal || null;
+    var sealed = !!(seal && seal.isSealed && seal.isSealed());
+    var locked = !!(seal && seal.isLocked && seal.isLocked());
+    var net = (seal && seal.netAttempts) ? seal.netAttempts().count : 0;
+    var h = '<h1>' + t('pvTitle') + '</h1>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvStateTitle') + '</h3></div><div class="row wrap">' +
+      (sealed ? '<span class="pill">' + (locked ? t('sealLockedShort') : t('sealOpen')) + '</span><a class="btn ghost small" href="#/seal">' + t('sealLockNow') + '</a>'
+              : '<a class="btn ghost small" href="#/seal">' + t('sealInMore') + '</a>') +
+      '</div></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvNetTitle') + '</h3></div>' +
+      '<p class="pv-zero"><b id="pv-net">' + net + '</b> <span>' + esc(t('pvNetCount')) + '</span></p>' +
+      '<p class="muted">' + esc(t('pvNetNote')) + '</p><p class="muted">' + esc(t('pvNetTwo')) + '</p>' +
+      '<div class="pv-verify"><b>' + esc(t('pvVerifyTitle')) + '</b><p class="muted">' + esc(t('pvVerifySteps')) + '</p></div>' +
+      '<div class="row wrap"><button type="button" class="btn ghost small" data-act="pv-csp">' + esc(t('pvCopyCsp')) + '</button></div></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvDataTitle') + '</h3></div>' +
+      '<p class="muted">' + esc(t('pvDataNote')) + '</p>' +
+      '<p class="muted">' + esc(t('pvSize')) + ': <b id="pv-size">' + esc(t('pvDash')) + '</b></p>' +
+      '<div class="row wrap"><button type="button" class="btn ghost small" data-act="backup">' + esc(t('pvExportBackup')) + '</button></div></div>';
+    var pairs = [['pvT1', 'pvN1'], ['pvT2', 'pvN2'], ['pvT3', 'pvN3'], ['pvT4', 'pvN4'], ['pvT5', 'pvN5']];
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvThreatsTitle') + '</h3></div><div class="pv-threats">' +
+      '<div class="pv-th-h">' + esc(t('pvProtects')) + '</div><div class="pv-th-h">' + esc(t('pvNoProtect')) + '</div>' +
+      pairs.map(function (r) { return '<div class="pv-th ok">' + esc(t(r[0])) + '</div><div class="pv-th no">' + esc(t(r[1])) + '</div>'; }).join('') +
+      '</div></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + esc(t('pvDanger')) + '</h3></div><div class="row wrap">' +
+      '<button type="button" class="btn danger" data-act="wipe">' + esc(t('pvWipeAll')) + '</button></div></div>';
+    return shell('privacy', h);
+  };
+
   /* ---------- Router ---------- */
   function render() {
     /* Sealed and locked: the lock screen owns the window, and the app content
@@ -792,6 +822,15 @@ var LOGO = NILO_MARK(30);
     }
     if (name !== 'doc' && name !== 'print') draftDoc = null;
     if (NiloUI.afterRender) NiloUI.afterRender(name, parts);
+    if (name === 'privacy') {
+      var sizeEl = document.getElementById('pv-size');
+      if (sizeEl && navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) {
+          var b = e.usage || 0;
+          sizeEl.textContent = b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+        }, function () {});
+      }
+    }
   }
 
   function refreshDocTotals() {
@@ -908,6 +947,13 @@ var LOGO = NILO_MARK(30);
     if (!el) { var go = e.target.closest('[data-go]'); if (go) location.hash = go.dataset.go; return; }
     var act = el.dataset.act, id = el.dataset.id, s = st();
     switch (act) {
+      case 'pv-csp': (function () {
+        var m = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+        var txt = m ? m.getAttribute('content') : '';
+        var done = function () { toast(t('pvCopied')); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, done);
+        else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); }
+      })(); break;
       case 'new-client': modal(t('newClient'), clientForm(), saveClient()); break;
       case 'edit-client': var c = S.find('clients', id); modal(t('editClient'), clientForm(c), saveClient(c), { onDelete: function () { S.remove('clients', id); render(); } }); break;
       case 'new-project': modal(t('newProject'), projectForm(), saveProject()); break;

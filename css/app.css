@@ -669,3 +669,16 @@ body.seal-route .toast,body.seal-route .install-banner,body.seal-route .upd-bann
   .seal-unlocking .seal-split .ha,.seal-unlocking .seal-split .hb{opacity:1;transform:none}
   .seal-input::after,.seal-input:focus-within{box-shadow:none}
 }
+
+/* ---------- Privacy screen ---------- */
+.pv-zero{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.pv-zero b{font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.pv-zero span{color:var(--muted)}
+.pv-verify{border-inline-start:2px solid color-mix(in srgb,var(--gold) 45%,transparent);padding-inline-start:14px;margin:14px 0}
+.pv-verify p{margin:6px 0 0}
+.pv-threats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line,rgba(255,255,255,.08));border-radius:10px;overflow:hidden}
+.pv-th{padding:11px 13px;background:var(--card,rgba(255,255,255,.02));font-size:14px;line-height:1.45}
+.pv-th-h{padding:10px 13px;background:color-mix(in srgb,var(--gold) 12%,transparent);font-weight:700;font-size:13px;letter-spacing:.02em}
+.pv-th.ok::before{content:"✓";color:#6fbf8b;margin-inline-end:8px}
+.pv-th.no::before{content:"✕";color:#c06a5a;margin-inline-end:8px}
+@media (max-width:520px){.pv-th{padding:9px 10px;font-size:12.5px;line-height:1.4}.pv-th-h{padding:8px 10px;font-size:12px}.pv-zero b{font-size:32px}}
