@@ -2,8 +2,8 @@
    over, and a one-press erase that leaves an audit line. */
 (function () {
   'use strict';
-  var U = NiloUI, C = NiloCore, S = NiloStore, I = NiloI18n;
-  var views = U.views, acts = U.acts, t = U.t, esc = U.esc, nd = U.nd, toast = U.toast;
+  var U = NiloUI, C = NiloCore, S = NiloStore, I = NiloI18n, DT = NiloData;
+  var views = U.views, acts = U.acts, t = U.t, esc = U.esc, nd = U.nd, toast = U.toast, fmtDate = U.fmtDate;
   function st() { return S.state; }
 
   I.add('ar', {
@@ -119,6 +119,81 @@
     location.hash = '#/clients';
   };
 
+
+  /* ---------- Data handling statement (#/print/dpa/:clientId) ---------- */
+  I.add('ar', {
+    dpaTitle: 'ورقة سياسة البيانات',
+    dpaLead: 'دي ورقة بتوصف بالحرف إيه اللي بيتخزن فين وإيه اللي مش موجود. مش شهادة، ومفيش جهة بتشهد عليها.',
+    dpaFreelancer: 'الفريلانسر', dpaClient: 'العميل',
+    dpaStored: 'إيه البيانات المحفوظة',
+    dpaStoredVal: 'بيانات العميل، المستندات والفواتير والعروض، المدفوعات، المشاريع، ساعات الشغل، والملاحظات اللي بتكتبها.',
+    dpaWhere: 'فين متخزنة', dpaWhereVal: 'على جهاز الفريلانسر نفسه (IndexedDB في المتصفح). مفيش سيرفر، ومفيش نسخة عند أي مزوّد.',
+    dpaProtect: 'الحماية', dpaProtectVal: 'تشفير AES-256-GCM بمفتاح مشتق من كلمة سر الخزنة (PBKDF2-SHA256). قفل تلقائي بعد فترة خمول.',
+    dpaSub: 'مزوّدون من الباطن', dpaNone: 'لا شيء',
+    dpaAI: 'ذكاء اصطناعي', dpaAINo: 'لا. مفيش أي بيانات بتتبعت لأي نموذج.',
+    dpaRetention: 'مدة الاحتفاظ', dpaRetentionVal: 'مفيش حذف تلقائي. البيانات بتفضل لحد ما الفريلانسر يمسحها، أو العميل يطلب فيتمسح بضغطة.',
+    dpaDelete: 'الحذف عند الطلب', dpaDeleteVal: 'بيتمسح من الجهاز بضغطة، ومفيش نسخة تانية تمسحها.',
+    dpaContact: 'للتواصل',
+    dpaVersion: 'إصدار التطبيق وبصمة البناء',
+    dpaCsp: 'سطر الحماية (CSP)',
+    dpaCspNote: 'المتصفح بيمنع التطبيق من أي اتصال شبكي بجهة تانية، بالسطر ده نفسه.',
+    dpaDate: 'التاريخ', dpaSign: 'التوقيع',
+    dpaAttach: 'أرفق ورقة البيانات'
+  });
+  I.add('en', {
+    dpaTitle: 'Data handling statement',
+    dpaLead: 'This sheet states, in plain words, what is stored, where, and what does not exist. It is not a certificate, and no authority certifies it.',
+    dpaFreelancer: 'Freelancer', dpaClient: 'Client',
+    dpaStored: 'What is stored',
+    dpaStoredVal: 'Client details, documents and invoices and proposals, payments, projects, hours logged, and the notes you write.',
+    dpaWhere: 'Where it is stored', dpaWhereVal: "On the freelancer's own device (IndexedDB in the browser). No server, and no copy with any provider.",
+    dpaProtect: 'Protection', dpaProtectVal: 'AES-256-GCM with a key derived from the vault passphrase (PBKDF2-SHA256). Auto-lock after idle.',
+    dpaSub: 'Sub-processors', dpaNone: 'None',
+    dpaAI: 'Artificial intelligence', dpaAINo: 'No. No data is sent to any model.',
+    dpaRetention: 'Retention', dpaRetentionVal: 'No automatic deletion. Data stays until the freelancer erases it, or the client asks and it is erased in one press.',
+    dpaDelete: 'Deletion on request', dpaDeleteVal: 'Erased from the device in one press, and there is no other copy to erase.',
+    dpaContact: 'Contact',
+    dpaVersion: 'App version and build fingerprint',
+    dpaCsp: 'Protection line (CSP)',
+    dpaCspNote: 'The browser stops the app from making any network connection to another party, by this line itself.',
+    dpaDate: 'Date', dpaSign: 'Signature',
+    dpaAttach: 'Attach the data sheet'
+  });
+
+  views.printdpa = function (clientId) {
+    var s = st(), set = s.settings, cl = S.find('clients', clientId);
+    if (!cl) return '<p>—</p>';
+    var lang = DT.LOCALES[set.docLang] ? set.docLang : 'en';
+    var T = function (k) { return I.t(k, lang); };
+    var rtl = I.isRTL(lang), E = rtl ? U.bi : esc;
+    var cspMeta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    var csp = cspMeta ? cspMeta.getAttribute('content') : '';
+    var sw = 'nilo-freelance-v9.9.17';
+    var row = function (k, v) { return '<tr><th>' + esc(T(k)) + '</th><td>' + v + '</td></tr>'; };
+    var html = '<div class="paper tpl-modern" style="--acc:' + esc(set.accent || '#C9A24B') + '" dir="' + (rtl ? 'rtl' : 'ltr') + '" lang="' + lang + '">' +
+      '<div class="p-head"><div class="p-id">' + (set.logo ? '<img class="p-logo" src="' + esc(set.logo) + '" alt="">' : '') +
+      '<div class="p-from"><b>' + E(set.businessName || '') + '</b>' + (set.email ? '<br>' + esc(set.email) : '') + '</div></div>' +
+      '<div class="p-title"><h1>' + esc(T('dpaTitle')) + '</h1><div class="p-num">' + fmtDate(C.todayISO(), lang) + '</div></div></div>' +
+      '<p class="p-lead">' + esc(T('dpaLead')) + '</p>' +
+      '<table class="p-tbl dpa-tbl"><tbody>' +
+      row('dpaFreelancer', '<b>' + E(set.businessName || '—') + '</b>' + (set.address ? '<br>' + E(set.address) : '')) +
+      row('dpaClient', '<b>' + E(cl.name || '—') + '</b>' + (cl.company ? '<br>' + E(cl.company) : '')) +
+      row('dpaStored', esc(T('dpaStoredVal'))) +
+      row('dpaWhere', esc(T('dpaWhereVal'))) +
+      row('dpaProtect', esc(T('dpaProtectVal'))) +
+      row('dpaSub', '<b>' + esc(T('dpaNone')) + '</b>') +
+      row('dpaAI', '<b>' + esc(T('dpaAINo')) + '</b>') +
+      row('dpaRetention', esc(T('dpaRetentionVal'))) +
+      row('dpaDelete', esc(T('dpaDeleteVal'))) +
+      row('dpaContact', esc(set.email || set.phone || '—')) +
+      row('dpaVersion', '<bdi dir="ltr">' + esc('app v' + (DT.VERSION || '')) + ' · ' + esc(sw) + '</bdi>') +
+      row('dpaCsp', '<code class="dpa-csp" dir="ltr">' + esc(csp) + '</code><br><small>' + esc(T('dpaCspNote')) + '</small>') +
+      row('dpaDate', fmtDate(C.todayISO(), lang)) +
+      row('dpaSign', '<span class="dpa-sign">' + E(set.businessName || '') + '</span>') +
+      '</tbody></table></div>';
+    return U.printShell(html, '#/client/' + clientId);
+  };
+
   var prevClient = views.client;
   if (typeof prevClient === 'function') views.client = function () {
     var h = prevClient.apply(this, arguments);
@@ -137,6 +212,7 @@
       '<div class="row wrap"><button type="button" class="btn primary" data-act="sc-export" data-id="' + esc(id) + '">' + esc(t('scExport')) + '</button>' +
       '<span class="muted">' + nd(count) + ' ' + esc(t('scParts')) + '</span></div>' +
       '<p class="muted">' + esc(t('scExportNote')) + '</p>' +
+      '<div class="row wrap"><a class="btn ghost small" href="#/print/dpa/' + esc(id) + '">' + esc(t('dpaAttach')) + '</a></div>' +
       '<div class="sc-danger"><p class="muted">' + esc(t('scEraseNote')) + '</p>' +
       '<button type="button" class="btn ghost" data-act="sc-erase" data-id="' + esc(id) + '">' + esc(t('scErase')) + '</button></div></div>';
     return h.indexOf('</div></main>') >= 0 ? h.replace('</div></main>', card + '</div></main>') : h + card;

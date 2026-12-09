@@ -697,3 +697,9 @@ html.veiled .panic-btn{color:var(--gold)}
 /* ---------- Client vault card ---------- */
 .sc-chip{display:inline-flex;align-items:center;gap:6px}
 .sc-card .sc-danger{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,rgba(255,255,255,.08))}
+
+.dpa-tbl th{width:34%;text-align:start;vertical-align:top;font-weight:600;background:transparent;color:inherit;border-bottom:1px solid #e6e1d3}
+.dpa-tbl td{background:transparent;color:inherit}
+.dpa-csp{display:inline-block;font-size:10px;line-height:1.5;word-break:break-all;opacity:.8}
+.dpa-sign{display:inline-block;border-bottom:1px solid currentColor;min-width:180px;padding-bottom:2px}
+.p-lead{margin:0 0 14px;opacity:.85}
