@@ -116,7 +116,7 @@ var LOGO = NILO_MARK(30);
     document.documentElement.dir = isRtl(s.lang) ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
-    document.title = 'Nilo Freelance';
+    document.title = 'Nilo Freelance | تطبيق المستقلين: عملاء وفواتير وعروض أسعار';
   }
 
   function niloFooterRows(ar) {
