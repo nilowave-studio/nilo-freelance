@@ -43,7 +43,8 @@
     var s = d.toLocaleDateString((DT.LOCALES[lang || L()] || 'en-US') + '-u-nu-latn', { month: 'long', year: 'numeric' });
     return dl(lang || L(), s);
   }
-  function clientName(id) { var c = S.find('clients', id); return c ? c.name : '—'; }
+  var REDACT_CLIENTS = false;
+  function clientName(id) { var c = S.find('clients', id); if (REDACT_CLIENTS) return c ? '•••' : '—'; return c ? c.name : '—'; }
   function projectName(id) { var p = S.find('projects', id); return p ? p.name : '—'; }
   function catLabel(k) { return I.S['cat_' + k] ? t('cat_' + k) : k; }
   function toast(msg) {
@@ -1075,7 +1076,7 @@ var LOGO = NILO_MARK(30);
   window.NiloUI = NiloUI_ref();
   function NiloUI_ref() {
     return { views: views, acts: {}, shell: shell, modal: modal, f: f, inp: inp, sel: sel, esc: esc, bi: bi, t: t, L: L, isRtl: isRtl, dl: dl, money: money, nd: nd, fmtDate: fmtDate, monthName: monthName,
-      toast: toast, icon: icon, render: render, st: st, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell, dashHooks: dashHooks,
+      toast: toast, icon: icon, render: render, st: st, setRedactClients: function (v) { REDACT_CLIENTS = !!v; }, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell, dashHooks: dashHooks,
       langOpts: langOpts, typeLabel: typeLabel, catLabel: catLabel, CATS: function () { return CATS; }, yearChart: yearChart, reportBody: reportBody, clientForm: clientForm, saveClient: saveClient, getDraft: function () { return draftDoc; }, setDraft: function (d) { draftDoc = d; } };
   }
   NiloUI.start = function () {

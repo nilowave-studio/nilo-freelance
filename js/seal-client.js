@@ -228,13 +228,13 @@
 
   I.add('ar', {
     exTitle: 'التصدير', exTo: 'إلى', exToPh: 'اسم المستلم',
-    exWm: 'علامة مائية باسم المستلم', exPrices: 'إخفاء أسعارك',
+    exWm: 'علامة مائية باسم المستلم', exPrices: 'إخفاء أسعارك', exClients: 'إخفاء أسماء العملاء التانيين',
     exGo: 'طباعة / PDF', exNote: 'العلامة المائية مقفولة على الفواتير والعروض، ومفتوحة على التقارير والكشوف.',
     exCard: 'تصدير مع علامة مائية'
   });
   I.add('en', {
     exTitle: 'Export', exTo: 'To', exToPh: 'Recipient name',
-    exWm: 'Watermark with the recipient name', exPrices: 'Hide your prices',
+    exWm: 'Watermark with the recipient name', exPrices: 'Hide your prices', exClients: 'Hide other clients names',
     exGo: 'Print / PDF', exNote: 'The watermark is on by default for invoices and quotes, off for reports and statements.',
     exCard: 'Export with a watermark'
   });
@@ -269,7 +269,8 @@
     var to = (document.getElementById('ex-to') || {}).value || '';
     var wm = !!(document.getElementById('ex-wm') || {}).checked;
     var hp = !!(document.getElementById('ex-prices') || {}).checked;
-    writeOpts({ to: to.trim(), wm: wm, hidePrices: hp });
+    var hc = !!(document.getElementById('ex-clients') || {}).checked;
+    writeOpts({ to: to.trim(), wm: wm, hidePrices: hp, hideClients: hc });
     location.hash = '#/print/doc/' + id;
   };
 
@@ -285,9 +286,29 @@
       '<input id="ex-to" value="' + esc((cl && cl.name) || '') + '" placeholder="' + esc(t('exToPh')) + '"></label>' +
       '<label class="fld"><span>' + esc(t('exWm')) + '</span>' +
       '<input id="ex-wm" type="checkbox"' + (isInv ? ' checked' : '') + '></label></div>' +
-      '<label class="fld"><span>' + esc(t('exPrices')) + '</span><input id="ex-prices" type="checkbox"></label>' +
+      '<div class="two"><label class="fld"><span>' + esc(t('exPrices')) + '</span><input id="ex-prices" type="checkbox"></label>' +
+      '<label class="fld"><span>' + esc(t('exClients')) + '</span><input id="ex-clients" type="checkbox"></label></div>' +
       '<p class="muted">' + esc(t('exNote')) + '</p>' +
-      '<div class="row"><button type="button" class="btn primary" data-act="ex-go" data-id="' + esc(id) + '">' + esc(t('exGo')) + '</button></div></div>';
+      '<div class="row wrap"><button type="button" class="btn primary" data-act="ex-go" data-id="' + esc(id) + '">' + esc(t('exGo')) + '</button>' +
+      (d.clientId ? '<a class="btn ghost small" href="#/print/dpa/' + esc(d.clientId) + '">' + esc(t('dpaAttach')) + '</a>' : '') + '</div></div>';
     return h.indexOf('</div></main>') >= 0 ? h.replace('</div></main>', card + '</div></main>') : h + card;
   };
+})();
+
+/* ---------- redact other client names in printed reports ---------- */
+(function () {
+  'use strict';
+  var U = NiloUI, views = U.views;
+  var KEY = 'nilo.export';
+  function opts() { try { var v = sessionStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  ['printreport', 'printyear', 'printweek', 'printmonth'].forEach(function (name) {
+    var prev = views[name];
+    if (typeof prev !== 'function') return;
+    views[name] = function () {
+      var o = opts();
+      if (!o || !o.hideClients) return prev.apply(this, arguments);
+      U.setRedactClients(true);
+      try { return prev.apply(this, arguments); } finally { U.setRedactClients(false); }
+    };
+  });
 })();
