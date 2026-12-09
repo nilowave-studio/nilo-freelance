@@ -64,7 +64,7 @@ await page.evaluate(() => { document.getElementById('seal-pass').value = ''; });
 await page.type('#seal-pass', PASS);
 await page.evaluate(() => document.querySelector('[data-act="seal-next"]').click());
 await wait(300);
-const key = await page.evaluate(() => Array.from(document.querySelectorAll('.seal-key b')).map((b) => b.textContent).join(''));
+const key = await page.evaluate(() => Array.from(document.querySelectorAll('.seal-cert-key b')).map((b) => b.textContent).join(''));
 check(/^[A-Z2-9]{24}$/.test(key), 'recovery key shown once: ' + key.slice(0, 4) + '…');
 await shot('3-recovery-key');
 
@@ -75,7 +75,7 @@ for (let i = 0; i < positions.length; i++) await inputs[i].type(key.charAt(posit
 await shot('4-confirm');
 await page.evaluate(() => document.querySelector('[data-act="seal-do"]').click());
 await wait(2500);
-const sealedHeading = await page.$eval('.seal-card h2', (el) => el.textContent.trim());
+const sealedHeading = await page.$eval('.seal-h1', (el) => el.textContent.trim());
 check(/sealed/i.test(sealedHeading), 'vault reports sealed: ' + sealedHeading);
 await shot('5-sealed');
 

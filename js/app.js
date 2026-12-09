@@ -117,6 +117,7 @@ var LOGO = NILO_MARK(30);
     document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
     document.title = 'Nilo Freelance | تطبيق المستقلين: عملاء وفواتير وعروض أسعار';
+    if (NiloUI.refreshInstallBanner) NiloUI.refreshInstallBanner();
   }
 
   function niloFooterRows(ar) {
@@ -757,7 +758,7 @@ var LOGO = NILO_MARK(30);
       f(t('baseCurrency'), curSel('baseCurrency', base, true)) +
       '<details class="rates"><summary>' + t('exchangeRates') + '</summary><p class="muted">' + t('ratesNote') + (s.ratesDate ? ' ' + t('ratesUpdated') + ': ' + esc(s.ratesDate) : '') + '</p><div class="rate-grid">' + DT.CURRENCIES.filter(function (c) { return c !== 'USD'; }).map(function (c) {
         return '<label class="rate"><span><bdi dir="ltr">1 USD =</bdi> ' + c + '</span><input name="rate_' + c + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(s.rates[c] || '') + '"></label>';
-      }).join('') + '</div><button type="button" class="btn ghost small" data-act="rates-live">' + t('updateRates') + '</button></details>' +
+      }).join('') + '</div><button type="button" class="btn ghost small" data-act="rates-paste">' + t('ratesPaste') + '</button></details>' +
       '<div class="card-h"><h3>' + t('goalsTax') + '</h3></div>' +
       '<div class="three">' + f(t('goalMonthly') + ' (' + base + ')', inp('goalMonthly', s.goalMonthly || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('taxEstRate'), inp('taxEstRate', s.taxEstRate, 'number', 'min="0" max="90" step="any" inputmode="decimal"')) + f(t('mileageRate') + ' (' + base + '/km)', inp('mileageRate', s.mileageRate || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       '<div class="card-h"><h3>' + t('language') + '</h3></div>' +
@@ -973,13 +974,19 @@ var LOGO = NILO_MARK(30);
       case 'sample': if ((!s.clients.length && !s.documents.length) || confirm(t('sampleConfirm'))) { var smp = NiloSample.build(L()); smp.settings.theme = s.settings.theme; S.replace(smp); render(); } break;
       case 'pm-add': var fm = document.getElementById('settings-form'); if (fm) collectSettings(fm); s.settings.payMethods.push({ type: 'bank', value: '' }); S.save(); render(); break;
       case 'pm-del': var fm2 = document.getElementById('settings-form'); if (fm2) collectSettings(fm2); s.settings.payMethods.splice(Number(el.dataset.i), 1); S.save(); render(); break;
-      case 'rates-live':
+      case 'rates-paste':
         var fm3 = document.getElementById('settings-form'); if (fm3) collectSettings(fm3);
-        fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
-          if (!j || !j.rates) throw new Error('bad');
-          DT.CURRENCIES.forEach(function (c) { if (j.rates[c] > 0) s.settings.rates[c] = Number(j.rates[c].toPrecision(6)); });
-          s.settings.ratesDate = C.todayISO(); s.settings.usdRate = s.settings.rates.EGP; S.save(); render(); toast(t('ratesOk'));
-        }).catch(function () { toast(t('ratesFail')); }); break;
+        modal(t('ratesPasteTitle'), '<p class="muted">' + esc(t('ratesPasteLead')) + '</p>' +
+          '<div class="fld"><span>' + esc(t('ratesPasteLabel')) + '</span><textarea name="rates" rows="7" dir="ltr" spellcheck="false" placeholder="' + esc(t('ratesPastePh')) + '"></textarea></div>', function (v) {
+          var got = C.parseRates(v.rates), n = 0;
+          Object.keys(got).forEach(function (c) {
+            if (DT.CURRENCIES.indexOf(c) >= 0 && got[c] > 0) { s.settings.rates[c] = Number(got[c].toPrecision(6)); n++; }
+          });
+          if (!n) return t('ratesPasteBad');
+          s.settings.rates.USD = 1;
+          if (s.settings.rates.EGP) s.settings.usdRate = s.settings.rates.EGP;
+          s.settings.ratesDate = C.todayISO(); S.save(); render(); toast(t('ratesPasteOk') + ': ' + nd(n));
+        }); break;
       case 'add-milestone': draftDoc.schedule = draftDoc.schedule || []; draftDoc.schedule.push({ label: '', percent: draftDoc.schedule.length ? 0 : 30 }); render(); break;
       case 'del-milestone': draftDoc.schedule.splice(Number(el.dataset.i), 1); render(); break;
       case 'wipe': if (confirm(t('wipeConfirm'))) { var e0 = S.emptyState(); e0.settings.lang = s.settings.lang; S.replace(e0); render(); } break;

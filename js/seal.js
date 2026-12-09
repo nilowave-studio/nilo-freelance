@@ -137,6 +137,44 @@
     return Math.min(3, score);
   }
 
+  /* ---------- network attempts ----------
+     The app is built to make none after the shell has loaded. Counting the
+     calls the page can make turns that claim into something a user can see, and
+     says so out loud if a library ever tries. */
+  var net = { attempts: [], installed: false };
+  function countNet(kind, url) { net.attempts.push({ kind: kind, url: String(url || ''), ts: Date.now() }); }
+  function installNetCounter() {
+    if (net.installed || !root.fetch) return;
+    net.installed = true;
+    var origFetch = root.fetch;
+    root.fetch = function (input) {
+      countNet('fetch', input && input.url ? input.url : input);
+      return origFetch.apply(root, arguments);
+    };
+    if (root.XMLHttpRequest && root.XMLHttpRequest.prototype) {
+      var open = root.XMLHttpRequest.prototype.open;
+      root.XMLHttpRequest.prototype.open = function (m, u) { countNet('xhr', u); return open.apply(this, arguments); };
+    }
+    if (root.navigator && root.navigator.sendBeacon) {
+      var beacon = root.navigator.sendBeacon.bind(root.navigator);
+      root.navigator.sendBeacon = function (u) { countNet('beacon', u); return beacon.apply(null, arguments); };
+    }
+    if (root.EventSource) {
+      var ES = root.EventSource;
+      var ESWrap = function (u) { countNet('eventsource', u); return new ES(u); };
+      ESWrap.prototype = ES.prototype;
+      root.EventSource = ESWrap;
+    }
+    if (root.WebSocket) {
+      var WS = root.WebSocket;
+      var WSWrap = function (u) { countNet('websocket', u); return new WS(u); };
+      WSWrap.prototype = WS.prototype;
+      WSWrap.OPEN = WS.OPEN; WSWrap.CLOSED = WS.CLOSED; WSWrap.CLOSING = WS.CLOSING; WSWrap.CONNECTING = WS.CONNECTING;
+      root.WebSocket = WSWrap;
+    }
+  }
+  installNetCounter();
+
   /* ---------- audit log: append-only hash chain ---------- */
   function auditAppend(state, action, entity, entityId, meta) {
     if (!state.audit) state.audit = [];
@@ -170,6 +208,7 @@
     setup: setup, unwrapDataKey: unwrapDataKey, headerOf: headerOf,
     encryptState: encryptState, decryptState: decryptState,
     auditAppend: auditAppend, auditVerify: auditVerify,
+    netAttempts: function () { return { count: net.attempts.length, list: net.attempts.slice() }; },
     isSealed: function () { return V.sealed; },
     isLocked: function () { return V.sealed && !V.unlocked; },
     key: function () { return V.key; },
@@ -205,30 +244,103 @@
     return out.sort(function (a, b) { return a - b; });
   }
 
-  /* ---------- lock overlay ---------- */
+  /* ---------- the mark ----------
+     Sun over the Nile inside a seal ring: the studio mark, stamped. Drawn here
+     rather than reused from the icon set so the vault has one heavier mark. */
+  function sealMark(cls) {
+    return '<svg class="seal-sigil ' + (cls || '') + '" viewBox="0 0 120 120" aria-hidden="true">' +
+      '<circle class="dot" cx="60" cy="60" r="57" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.5 6.5" opacity=".65"/>' +
+      '<circle class="dr" pathLength="1" style="--d:.04s" cx="60" cy="60" r="48" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".9"/>' +
+      '<circle class="sun" style="--d:.55s" cx="60" cy="43" r="8.5" fill="currentColor"/>' +
+      '<path class="dr" pathLength="1" style="--d:.22s" d="M20 72c9-8 18-8 27 0s18 8 27 0 18-8 26 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path class="dr" pathLength="1" style="--d:.38s" d="M20 85c9-8 18-8 27 0s18 8 27 0 18-8 26 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".5"/>' +
+      '</svg>';
+  }
+
+  /* The mark split in two halves, so it can come apart when the vault opens. */
+  function sealSplit() {
+    return '<div class="seal-hero seal-split"><span class="ha">' + sealMark('big') + '</span>' +
+      '<span class="hb">' + sealMark('big') + '</span></div>';
+  }
+
+  function waveArt(cls) {
+    function rows(o) {
+      return '<path d="M' + o + ' 62C' + (o + 180) + ' 40 ' + (o + 300) + ' 84 ' + (o + 480) + ' 66S' + (o + 780) + ' 42 ' + (o + 960) + ' 64S' + (o + 1260) + ' 88 ' + (o + 1440) + ' 58V120H' + o + 'Z" fill="#3f7d8c" opacity=".18"/>' +
+        '<path d="M' + o + ' 80C' + (o + 160) + ' 60 ' + (o + 320) + ' 96 ' + (o + 500) + ' 80S' + (o + 820) + ' 58 ' + (o + 1000) + ' 78S' + (o + 1300) + ' 98 ' + (o + 1440) + ' 74V120H' + o + 'Z" fill="#3f7d8c" opacity=".3"/>' +
+        '<path d="M' + o + ' 96C' + (o + 200) + ' 80 ' + (o + 360) + ' 108 ' + (o + 560) + ' 96S' + (o + 900) + ' 78 ' + (o + 1100) + ' 94S' + (o + 1340) + ' 108 ' + (o + 1440) + ' 92V120H' + o + 'Z" fill="#c9a24b" opacity=".22"/>';
+    }
+    /* Two copies side by side inside a double-width viewBox; the group drifts by
+       one copy and repeats, so the Nile moves without a visible seam. */
+    return '<svg class="seal-waves ' + (cls || '') + '" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">' +
+      '<g class="wv">' + rows(0) + rows(1440) + '</g></svg>';
+  }
+
+  function eyeIcon(open) {
+    return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (open
+        ? '<path d="M3 3l18 18"/><path d="M10.6 10.7a2 2 0 002.8 2.8"/><path d="M9.9 5.2A9.7 9.7 0 0112 5c5 0 8.5 4 9.5 7-.4 1.3-1.2 2.7-2.4 3.9M6.2 6.4C4.3 7.7 3.1 9.4 2.5 12c1 3 4.5 7 9.5 7 1.5 0 2.9-.4 4.1-1"/>'
+        : '<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/>') +
+      '</svg>';
+  }
+
+  function stepsHtml(step) {
+    var out = '<div class="seal-steps" aria-hidden="true">';
+    for (var i = 1; i <= 3; i++) out += '<i class="' + (i < step ? 'done' : i === step ? 'on' : '') + '"></i>';
+    return out + '</div>';
+  }
+
+  /* One full-bleed page: brand line, optional step rail, the stage, the Nile. */
+  function sealPage(inner, step) {
+    return '<div class="seal-page">' +
+      '<div class="seal-top"><span class="seal-brand">Nilowave</span></div>' +
+      (step ? stepsHtml(step) : '') +
+      '<div class="seal-stage">' + inner + '</div>' +
+      waveArt() +
+      '</div>';
+  }
+
+  function field(id, label, opts) {
+    opts = opts || {};
+    return '<label class="seal-field" for="' + id + '">' +
+      '<span class="seal-label">' + esc(label) + '</span>' +
+      '<span class="seal-input">' +
+        '<input id="' + id + '" type="' + (opts.type || 'password') + '" autocomplete="' + (opts.autocomplete || 'off') + '" spellcheck="false"' +
+          (opts.dir ? ' dir="' + opts.dir + '"' : '') + (opts.placeholder ? ' placeholder="' + esc(opts.placeholder) + '"' : '') + '>' +
+        (opts.eye ? '<button type="button" class="seal-eye" id="' + id + '-eye" data-act="seal-show" aria-label="' + esc(t('sealShow')) + '">' + eyeIcon(false) + '</button>' : '') +
+      '</span></label>';
+  }
+
+  function strengthBar(pass) {
+    var sc = api.strength(pass), pct = ((sc + 1) / 4) * 100;
+    var labels = [t('sealWeak'), t('sealFair'), t('sealGood'), t('sealStrong')];
+    return '<div class="seal-meter" data-score="' + sc + '"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="seal-meter-word" id="seal-meter-word">' + esc(labels[sc]) + '</span>';
+  }
+
+  /* ---------- lock ---------- */
   function paintLock() {
     if (V.lockEl && document.body.contains(V.lockEl)) return;
     var app = document.getElementById('app');
     if (app) app.innerHTML = '';
     var d = document.createElement('div');
     d.id = 'seal-lock'; d.className = 'seal-ov';
-    d.innerHTML =
-      '<div class="seal-card seal-lock">' +
-        '<div class="seal-mark">' + icon('sign') + '</div>' +
-        '<h2>' + esc(tl('sealLockedTitle')) + '</h2>' +
-        '<p class="muted">' + esc(tl('sealNoteNoSync')) + '</p>' +
-        '<div class="fld"><span>' + esc(tl('sealPass')) + '</span>' +
-          '<input id="seal-unlock-pass" type="password" autocomplete="current-password" spellcheck="false"></div>' +
-        '<p class="seal-err" id="seal-unlock-err"></p>' +
-        '<button type="button" class="btn primary" id="seal-unlock-go">' + esc(tl('sealUnlock')) + '</button>' +
-        '<button type="button" class="btn ghost small" id="seal-forgot">' + esc(tl('sealForgot')) + '</button>' +
+    d.innerHTML = sealPage(
+      '<div class="draw">' + sealSplit() + '</div>' +
+      '<h1 class="seal-h1">' + esc(tl('sealLockedTitle')) + '</h1>' +
+      '<i class="seal-rule"></i>' +
+      '<p class="seal-sub">' + esc(tl('sealNoteNoSync')) + '</p>' +
+      field('seal-unlock-pass', tl('sealPass'), { autocomplete: 'current-password' }) +
+      '<p class="seal-err" id="seal-unlock-err"></p>' +
+      '<button type="button" class="seal-btn" id="seal-unlock-go">' + esc(tl('sealUnlock')) + '</button>' +
+      '<div class="seal-quiet">' +
+        '<button type="button" class="seal-link" id="seal-forgot">' + esc(tl('sealForgot')) + '</button>' +
         '<div class="seal-rec" id="seal-rec" hidden>' +
-          '<div class="fld"><span>' + esc(tl('sealRecoveryTitle')) + '</span>' +
-            '<input id="seal-unlock-rec" dir="ltr" autocomplete="off" spellcheck="false" placeholder="' + esc(tl('sealRecoveryPh')) + '"></div>' +
-          '<button type="button" class="btn primary" id="seal-unlock-rec-go">' + esc(tl('sealUseRecovery')) + '</button>' +
+          field('seal-unlock-rec', tl('sealRecoveryTitle'), { dir: 'ltr', placeholder: tl('sealRecoveryPh') }) +
+          '<button type="button" class="seal-btn ghost" id="seal-unlock-rec-go">' + esc(tl('sealUseRecovery')) + '</button>' +
         '</div>' +
-        '<button type="button" class="seal-wipe-link" id="seal-wipe-link">' + esc(tl('sealWipeLink')) + '</button>' +
-      '</div>';
+        '<button type="button" class="seal-link faint" id="seal-wipe-link">' + esc(tl('sealWipeLink')) + '</button>' +
+      '</div>'
+    );
     document.body.appendChild(d);
     V.lockEl = d;
     var passEl = d.querySelector('#seal-unlock-pass');
@@ -251,11 +363,11 @@
   function lockError(d, msg) {
     var el = d.querySelector('#seal-unlock-err');
     if (el) el.textContent = msg;
-    var card = d.querySelector('.seal-lock');
-    if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    var stage = d.querySelector('.seal-stage');
+    if (stage) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
   }
   function submitUnlock(secret, which, d) {
-    if (!supported()) { lockError(d, t('sealUnsupported')); return; }
+    if (!supported()) { lockError(d, tl('sealUnsupported')); return; }
     var now = Date.now();
     if (V.waitUntil > now) {
       lockError(d, tl('sealWait').replace('{n}', Math.ceil((V.waitUntil - now) / 1000)));
@@ -263,7 +375,7 @@
     }
     if (!String(secret || '').trim()) { lockError(d, which === 'r' ? tl('sealRecoveryWrong') : tl('sealWrong')); return; }
     var rec = S.lockedRecord;
-    if (!rec) { lockError(d, t('sealWrong')); return; }
+    if (!rec) { lockError(d, tl('sealWrong')); return; }
     var btn = d.querySelector(which === 'r' ? '#seal-unlock-rec-go' : '#seal-unlock-go');
     if (btn) btn.disabled = true;
     api.unwrapDataKey(secret, rec, which).then(function (key) {
@@ -279,9 +391,11 @@
         if (isNaN(V.idleMin)) V.idleMin = 5;
         return api.auditAppend(S.state, 'unlock', 'vault', '', { via: which === 'r' ? 'recovery' : 'passphrase' }).then(function () {
           S.save();
-          hideLock();
-          armIdle();
-          U.render();
+          unlockFx(d, function () {
+            hideLock();
+            armIdle();
+            U.render();
+          });
         });
       });
     }).catch(function () {
@@ -295,23 +409,27 @@
     });
   }
 
+  /* Opening: the seal comes apart, one gold line crosses the screen, then the
+     app returns. Reduced motion gets the app back straight away. */
+  function unlockFx(d, done) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !d) { done(); return; }
+    d.classList.add('seal-unlocking');
+    var sweep = document.createElement('div');
+    sweep.className = 'seal-sweep';
+    d.appendChild(sweep);
+    setTimeout(done, 620);
+  }
+
   function lockNow() {
     if (!V.sealed || !V.unlocked) return;
-    var key = V.key, header = V.header;
     try { S.flush(); } catch (e) {}
-    /* Keep the newest sealed record: reopening needs its iv and ciphertext, and
-       the next unlock happens without a reload. */
     S.lockedRecord = S.lastRecord || S.lockedRecord;
     V.key = null; V.unlocked = false;
     S.locked = true; S.seal = null;
     S.state = S.emptyState();
     clearTimeout(V.timer);
     paintLock();
-    if (V.lockEl) {
-      var el = V.lockEl.querySelector('#seal-unlock-pass');
-      if (el) el.value = '';
-    }
-    void key; void header;
   }
 
   function wipePrompt() {
@@ -335,116 +453,127 @@
     if (V.hiddenAt && Date.now() - V.hiddenAt > 30000) lockNow();
   });
 
-  /* ---------- setup screen ---------- */
-  function strengthBar(pass) {
-    var s = api.strength(pass), labels = [t('sealWeak'), t('sealFair'), t('sealGood'), t('sealStrong')];
-    var on = s + 1;
-    return '<div class="seal-strength" data-score="' + s + '"><i></i><i></i><i></i><i></i></div>' +
-      '<span class="seal-strength-label">' + esc(t('sealStrength')) + ': ' + esc(labels[s]) + '</span>';
+  /* ---------- setup: three full-screen steps ---------- */
+  function stepPass() {
+    return sealPage(
+      '<div class="seal-hero">' + sealMark('big') + '</div>' +
+      '<h1 class="seal-h1">' + esc(t('sealTitle')) + '</h1>' +
+      '<p class="seal-sub">' + esc(t('sealLead')) + '</p>' +
+      field('seal-pass', t('sealPass'), { eye: true, autocomplete: 'new-password' }) +
+      '<div class="seal-meter-row"><div id="seal-meter">' + strengthBar('') + '</div></div>' +
+      '<p class="seal-hint">' + esc(t('sealPassHint')) + '</p>' +
+      '<p class="seal-err" id="seal-wiz-err">' + esc(wiz.err) + '</p>' +
+      '<button type="button" class="seal-btn" data-act="seal-next">' + esc(t('sealNext')) + '</button>',
+      1
+    );
   }
 
-  function stepPass() {
-    return '<div class="seal-card">' +
-      '<div class="seal-mark">' + icon('sign') + '</div>' +
-      '<h2>' + esc(t('sealTitle')) + '</h2>' +
-      '<p class="seal-lead">' + esc(t('sealLead')) + '</p>' +
-      '<div class="fld"><span>' + esc(tl('sealPass')) + '</span>' +
-        '<div class="seal-pass"><input id="seal-pass" type="password" autocomplete="new-password" spellcheck="false">' +
-        '<button type="button" class="btn ghost small" id="seal-show">' + esc(t('sealShow')) + '</button></div></div>' +
-      '<div id="seal-meter">' + strengthBar('') + '</div>' +
-      '<p class="muted">' + esc(t('sealPassHint')) + '</p>' +
-      '<p class="seal-err" id="seal-wiz-err">' + esc(wiz.err) + '</p>' +
-      '<button type="button" class="btn primary" data-act="seal-next">' + esc(t('sealNext')) + '</button>' +
+  function certHtml(key, cls) {
+    var groups = formatRecovery(key).split('-');
+    return '<div class="seal-cert ' + (cls || '') + '">' +
+      '<div class="seal-cert-top">' + sealMark('small') + '</div>' +
+      '<div class="seal-cert-title">' + esc(t('sealRecoveryTitle')) + '</div>' +
+      '<div class="seal-cert-key">' + groups.map(function (g, gi) {
+        return '<b>' + g.split('').map(function (ch, ci) {
+          return '<i style="--i:' + (gi * 5 + ci) + '">' + esc(ch) + '</i>';
+        }).join('') + '</b>';
+      }).join('') + '</div>' +
+      '<div class="seal-cert-rule"></div>' +
+      '<div class="seal-cert-foot"><span>NILOWAVE</span><span dir="ltr">' + esc(C.todayISO()) + '</span></div>' +
       '</div>';
   }
 
   function stepRecovery() {
-    var groups = formatRecovery(wiz.recovery).split('-');
-    var cells = groups.map(function (g) { return '<b>' + esc(g) + '</b>'; }).join('');
     var inputs = wiz.positions.map(function (p, i) {
-      return '<label class="seal-char"><span>' + (p + 1) + '</span><input maxlength="1" data-i="' + i + '" dir="ltr" autocomplete="off"></label>';
+      return '<label class="seal-char"><span>' + (p + 1) + '</span><input maxlength="1" data-i="' + i + '" dir="ltr" autocomplete="off" aria-label="' + (p + 1) + '"></label>';
     }).join('');
-    return '<div class="seal-card">' +
-      '<div class="seal-mark">' + icon('sign') + '</div>' +
-      '<h2>' + esc(tl('sealRecoveryTitle')) + '</h2>' +
-      '<p class="seal-lead">' + esc(t('sealRecoveryLead')) + '</p>' +
-      '<div class="seal-key" id="seal-key">' + cells + '</div>' +
-      '<div class="row wrap">' +
-        '<button type="button" class="btn ghost small" data-act="seal-copy">' + esc(t('sealCopy')) + '</button>' +
-        '<button type="button" class="btn ghost small" data-act="seal-card">' + esc(t('sealCard')) + '</button>' +
+    return sealPage(
+      '<h1 class="seal-h1 sm">' + esc(t('sealRecoveryTitle')) + '</h1>' +
+      '<p class="seal-sub">' + esc(t('sealRecoveryLead')) + '</p>' +
+      certHtml(wiz.recovery) +
+      '<div class="seal-cert-actions">' +
+        '<button type="button" class="seal-link" data-act="seal-copy" id="seal-copy">' + esc(t('sealCopy')) + '</button>' +
+        '<button type="button" class="seal-link" data-act="seal-card">' + esc(t('sealCard')) + '</button>' +
       '</div>' +
       '<p class="seal-warn">' + esc(t('sealRecoveryWarn')) + '</p>' +
-      '<div class="seal-confirm"><h3>' + esc(t('sealConfirmTitle')) + '</h3>' +
-        '<p class="muted">' + esc(t('sealConfirmLead')) + '</p><div class="seal-chars">' + inputs + '</div></div>' +
+      '<div class="seal-confirm"><span class="seal-label">' + esc(t('sealConfirmTitle')) + '</span>' +
+        '<p class="seal-hint">' + esc(t('sealConfirmLead')) + '</p><div class="seal-chars">' + inputs + '</div></div>' +
       '<p class="seal-err" id="seal-wiz-err">' + esc(wiz.err) + '</p>' +
-      '<div class="row wrap"><button type="button" class="btn ghost" data-act="seal-back">' + esc(t('sealBack')) + '</button>' +
-      '<button type="button" class="btn primary" data-act="seal-do">' + esc(t('sealSealBtn')) + '</button></div>' +
-      '</div>';
+      '<div class="seal-row"><button type="button" class="seal-btn ghost" data-act="seal-back">' + esc(t('sealBack')) + '</button>' +
+      '<button type="button" class="seal-btn" data-act="seal-do">' + esc(t('sealSealBtn')) + '</button></div>',
+      2
+    );
   }
 
   function stepDone() {
-    return '<div class="seal-card">' +
-      '<div class="seal-mark ok">' + icon('sign') + '</div>' +
-      '<h2>' + esc(t('sealSealed')) + '</h2>' +
-      '<p class="seal-lead">' + esc(t('sealSealedNote')) + '</p>' +
-      '<p class="muted">' + esc(t('sealOldBackups')) + '</p>' +
-      '<a class="btn primary" href="#/home">' + esc(t('sealOpenApp')) + '</a>' +
-      '</div>';
+    return sealPage(
+      '<div class="seal-hero stamp"><span class="seal-ripple"></span><span class="seal-ripple d2"></span>' +
+        '<span class="seal-glow"></span>' + sealMark('big ok') + '</div>' +
+      '<h1 class="seal-h1 rise">' + esc(t('sealSealed')) + '</h1>' +
+      '<p class="seal-sub">' + esc(t('sealSealedNote')) + '</p>' +
+      '<p class="seal-hint">' + esc(t('sealOldBackups')) + '</p>' +
+      '<a class="seal-btn" href="#/home">' + esc(t('sealOpenApp')) + '</a>',
+      3
+    );
   }
 
-  function statusCard() {
+  function statusScreen() {
     var set = S.state.settings.seal || {};
     var mins = [1, 5, 15, 0], labels = { 1: t('sealMin1'), 5: t('sealMin5'), 15: t('sealMin15'), 0: t('sealOff') };
     var cur = Number(set.autoLockMin); if (isNaN(cur)) cur = 5;
-    return '<div class="seal-card">' +
-      '<div class="seal-mark ok">' + icon('sign') + '</div>' +
-      '<h2>' + esc(t('sealTitle')) + '</h2>' +
-      '<p class="seal-lead">' + esc(t('sealAlready')) + '</p>' +
-      '<div class="kv"><span>' + esc(t('sealStatus')) + '</span><b>' + esc(V.unlocked ? t('sealOpen') : t('sealLockedShort')) + '</b></div>' +
-      '<div class="kv"><span>' + esc(t('sealLastUnlock')) + '</span><b dir="ltr">' + esc(set.lastUnlock ? set.lastUnlock.replace('T', ' ').slice(0, 16) : '—') + '</b></div>' +
-      '<div class="fld"><span>' + esc(t('sealAutoLock')) + '</span><select id="seal-autolock">' +
-        mins.map(function (m) { return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>' + esc(labels[m]) + '</option>'; }).join('') +
-      '</select></div>' +
-      '<div class="row wrap"><button type="button" class="btn primary" data-act="seal-locknow">' + esc(t('sealLockNow')) + '</button>' +
-      '<button type="button" class="btn ghost" data-act="seal-card2">' + esc(t('sealCard')) + '</button></div>' +
-      '<p class="muted">' + esc(tl('sealNoteNoSync')) + '</p>' +
-      '</div>';
+    return sealPage(
+      '<div class="seal-hero">' + sealMark('big ok') + '</div>' +
+      '<h1 class="seal-h1">' + esc(t('sealTitle')) + '</h1>' +
+      '<p class="seal-sub">' + esc(t('sealAlready')) + '</p>' +
+      '<div class="seal-facts">' +
+        '<div><span>' + esc(t('sealStatus')) + '</span><b>' + esc(V.unlocked ? t('sealOpen') : t('sealLockedShort')) + '</b></div>' +
+        '<div><span>' + esc(t('sealLastUnlock')) + '</span><b dir="ltr">' + esc(set.lastUnlock ? set.lastUnlock.replace('T', ' ').slice(0, 16) : '—') + '</b></div>' +
+      '</div>' +
+      '<label class="seal-field"><span class="seal-label">' + esc(t('sealAutoLock')) + '</span>' +
+        '<span class="seal-input"><select id="seal-autolock">' +
+          mins.map(function (m) { return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>' + esc(labels[m]) + '</option>'; }).join('') +
+        '</select></span></label>' +
+      '<div class="seal-row"><button type="button" class="seal-btn" data-act="seal-locknow">' + esc(t('sealLockNow')) + '</button></div>' +
+      '<p class="seal-hint">' + esc(t('sealNoteNoSync')) + '</p>'
+    );
   }
 
   views.seal = function () {
     var body;
-    if (!api.supported()) body = '<div class="seal-card"><h2>' + esc(t('sealTitle')) + '</h2><p class="muted">' + esc(t('sealUnsupported')) + '</p></div>';
-    else if (V.sealed && wiz.step !== 3) body = statusCard();
+    if (!api.supported()) {
+      body = sealPage('<h1 class="seal-h1 sm">' + esc(t('sealTitle')) + '</h1><p class="seal-sub">' + esc(t('sealUnsupported')) + '</p>');
+    } else if (V.sealed && wiz.step !== 3) body = statusScreen();
     else if (wiz.step === 1) body = stepPass();
     else if (wiz.step === 2) body = stepRecovery();
     else body = stepDone();
-    return U.shell('seal', '<div class="seal-wrap">' + body + '</div>');
+    /* No sidebar, no footer, no install banner: the vault takes the screen. */
+    var banner = document.getElementById('install-banner');
+    if (banner) banner.remove();
+    document.body.classList.add('seal-route');
+    return body;
   };
 
   views.printsealcard = function () {
     var key = wiz.recovery || '';
     if (!key) return U.printShell('<div class="paper"><p>—</p></div>', '#/seal');
-    var groups = formatRecovery(key).split('-');
     var biz = (S.state.settings.businessName || '');
     var html = '<div class="paper seal-print" dir="ltr">' +
-      '<div class="p-head"><div class="p-id"><b>Nilo Freelance</b><small>Nilowave</small></div>' +
-      '<div class="p-title"><h1>' + esc(t('sealCardTitle')) + '</h1><div class="p-num">' + esc(C.todayISO()) + '</div></div></div>' +
-      '<p>' + esc(t('sealRecoveryLead')) + '</p>' +
-      '<div class="seal-key print">' + groups.map(function (g) { return '<b>' + esc(g) + '</b>'; }).join('') + '</div>' +
-      '<p><b>' + esc(t('sealRecoveryWarn')) + '</b></p>' +
-      '<p class="muted">' + esc(t('sealCardNote')) + '</p>' +
+      certHtml(key, 'print') +
+      '<p class="muted" style="margin-top:18px">' + esc(t('sealCardNote')) + '</p>' +
+      '<p class="muted">' + esc(t('sealRecoveryWarn')) + '</p>' +
       (biz ? '<p class="muted">' + esc(biz) + '</p>' : '') +
-      '<div class="p-foot">Nilo Freelance · Nilowave</div></div>';
+      '</div>';
     return U.printShell(html, '#/seal');
   };
 
   /* ---------- acts ---------- */
   acts['seal-show'] = function () {
-    var el = document.getElementById('seal-pass'), b = document.getElementById('seal-show');
+    var el = document.getElementById('seal-pass');
+    var b = document.getElementById('seal-pass-eye');
     if (!el) return;
     var showing = el.type === 'text';
     el.type = showing ? 'password' : 'text';
-    if (b) b.textContent = showing ? t('sealShow') : t('sealHide');
+    if (b) { b.innerHTML = eyeIcon(!showing); b.setAttribute('aria-label', showing ? t('sealShow') : t('sealHide')); }
   };
 
   acts['seal-next'] = function () {
@@ -461,7 +590,13 @@
 
   acts['seal-copy'] = function () {
     var text = formatRecovery(wiz.recovery);
-    function done() { U.toast(t('sealCopied')); }
+    var btn = document.getElementById('seal-copy');
+    function done() {
+      if (!btn) return;
+      var was = btn.textContent;
+      btn.textContent = t('sealCopied');
+      setTimeout(function () { btn.textContent = was; }, 1600);
+    }
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done).catch(done); return; }
     var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); } catch (e) {}
@@ -469,16 +604,14 @@
   };
 
   acts['seal-card'] = function () { location.hash = '#/print/sealcard'; };
-  acts['seal-card2'] = function () { U.toast(t('sealCardGone')); };
 
   acts['seal-do'] = function () {
     if (wiz.busy) return;
-    var typed = [], ok = true;
+    var ok = true;
     wiz.positions.forEach(function (p, i) {
       var el = document.querySelector('.seal-chars input[data-i="' + i + '"]');
       var v = el ? String(el.value || '').toUpperCase() : '';
       if (!v || v !== wiz.recovery.charAt(p)) ok = false;
-      typed.push(v);
     });
     if (!ok) { wiz.err = t('sealConfirmWrong'); U.render(); return; }
     wiz.err = ''; wiz.busy = true;
@@ -514,7 +647,6 @@
     if (!S.state.settings.seal) S.state.settings.seal = {};
     S.state.settings.seal.autoLockMin = v;
     V.idleMin = v; armIdle(); S.save();
-    U.toast(t('saved'));
   });
 
   document.addEventListener('input', function (e) {
@@ -531,12 +663,15 @@
     }
   });
 
+  /* The vault route is full-bleed: drop the class as soon as the route changes. */
+  window.addEventListener('hashchange', function () {
+    if ((location.hash || '').indexOf('#/seal') !== 0) document.body.classList.remove('seal-route');
+  });
+
   /* Boot: if the stored record is sealed, paint the lock instead of the app. */
   api.bootGate = function () {
     if (!S.locked || !S.lockedRecord) return false;
     V.sealed = true; V.unlocked = false;
-    /* The passphrase is not available yet, but the record says which language
-       the lock screen should speak. */
     var lang = S.lockedRecord.lang;
     if (lang && I && I.t) {
       document.documentElement.lang = lang;
