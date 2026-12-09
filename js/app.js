@@ -705,6 +705,7 @@ var LOGO = NILO_MARK(30);
   views.more = function () {
     var h = '<h1>' + t('more') + '</h1><div class="cards">' +
       '<a class="card click linkcard" href="#/seal"><img class="seal-ic" src="img/seal-icon.webp" width="24" height="24" alt="">' + '<h3>' + t('sealInMore') + '</h3></a>' +
+      '<a class="card click linkcard" href="#/privacy">' + icon('info') + '<h3>' + t('pvTitle') + '</h3></a>' +
       NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="card click linkcard" href="#/' + k + '">' + icon(n[1]) + '<h3>' + t(k) + '</h3></a>';
