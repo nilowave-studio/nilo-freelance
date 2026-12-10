@@ -708,6 +708,8 @@ html.veiled .panic-btn{color:var(--gold)}
 .wm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;opacity:.13;z-index:-1}
 .wm-row{display:flex;gap:60px;transform:rotate(-24deg) translateX(-40px);white-space:nowrap}
 .wm-row span{font-size:22px;font-weight:700;letter-spacing:.06em;color:#0b1220}
+/* a phone screen scales the sheet down, so the mark has to shrink with it */
+@media(max-width:520px){.wm-row span{font-size:14px;letter-spacing:.05em}.wm-row{gap:34px}}
 .paper{position:relative;isolation:isolate}
 .redact-prices .p-tbl .n b,.redact-prices .p-tot b,.redact-prices .p-totals b{visibility:hidden}
 
