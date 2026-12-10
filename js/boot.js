@@ -7,7 +7,8 @@
   try {
     var r = localStorage.getItem('nilo-freelance-state') || localStorage.getItem('nilo-freelance');
     var s = JSON.parse(r || '{}');
-    var l = (s && s.settings && s.settings.lang) || (s && s.lang) || 'ar';
+    var l = (s && s.settings && s.settings.lang) || (s && s.lang);
+    if (!l) { try { l = /^ar([-_]|$)/i.test(String(navigator.language || '')) ? 'ar' : 'en'; } catch (e) { l = 'en'; } }
     document.documentElement.lang = l;
     document.documentElement.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
     if (l === 'en') { t.textContent = 'From the land of the Nile to the world'; t.dir = 'ltr'; }

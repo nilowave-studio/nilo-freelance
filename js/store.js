@@ -3,13 +3,24 @@
   var C = root.NiloCore;
   var DB_NAME = 'nilo-freelance', STORE = 'kv', KEY = 'state', LS_KEY = 'nilo-freelance-state';
 
+  /* First run only: the app speaks the language the browser speaks. An Arabic
+     browser gets Arabic + EGP, anything else English + USD. Read locally from
+     navigator.language, so this still costs zero network requests, and a saved
+     state never comes through here, so an existing user is never switched. */
+  function firstRun() {
+    var l = '';
+    try { l = String((navigator && navigator.language) || ''); } catch (e) {}
+    var ar = /^ar\b/i.test(l) || /^ar[-_]/i.test(l);
+    return ar ? { lang: 'ar', baseCurrency: 'EGP' } : { lang: 'en', baseCurrency: 'USD' };
+  }
   function defaultSettings() {
+    var f = firstRun();
     return {
-      lang: 'ar', theme: 'dark', digits: 'latin', businessName: '', email: '', phone: '', address: '', taxId: '', website: '',
-      logo: '', baseCurrency: 'EGP', usdRate: 50, rates: Object.assign({}, root.NiloData.RATES), ratesDate: '',
+      lang: f.lang, theme: 'dark', digits: 'latin', businessName: '', email: '', phone: '', address: '', taxId: '', website: '',
+      logo: '', baseCurrency: f.baseCurrency, usdRate: 50, rates: Object.assign({}, root.NiloData.RATES), ratesDate: '',
       defaultTax: 0, defaultTaxName: '', taxPreset: 'none', defaultWithholding: 0, defaultDueDays: 14,
       lateFeeType: 'percent', lateFeeValue: 0,
-      invoicePrefix: 'INV', quotePrefix: 'QT', defaultNotes: '', paymentDetails: '', payMethods: [], docLang: 'ar',
+      invoicePrefix: 'INV', quotePrefix: 'QT', defaultNotes: '', paymentDetails: '', payMethods: [], docLang: f.lang,
       template: 'modern', accent: '#C9A24B',
       goalMonthly: 0, taxEstRate: 20, mileageRate: 0, bio: '', services: '', portfolioLang: 'en',
       goalYearly: 0, savingsMonthly: 0, budgetItems: [], budgetDaily: 0, profession: '', notify: false, lock: null, logoSize: 'md',

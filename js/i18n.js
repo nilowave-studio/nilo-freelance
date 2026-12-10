@@ -2,6 +2,7 @@
 (function (root) {
   var S = {
     appName: ['Nilo Freelance', 'Nilo Freelance'],
+    pageTitle: ['Nilo Freelance | تطبيق المستقلين: عملاء وفواتير وعروض أسعار', 'Nilo Freelance | Clients, projects, quotes and invoices, offline'],
     tagline: ['من أرض النيل إلى العالم', 'From the land of the Nile to the world'],
     dashboard: ['الرئيسية', 'Dashboard'], clients: ['العملاء', 'Clients'], projects: ['المشاريع', 'Projects'],
     documents: ['الفواتير والعروض', 'Quotes & Invoices'], time: ['الوقت', 'Time'], money: ['الدخل والمصروفات', 'Income & Expenses'],
