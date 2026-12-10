@@ -2,7 +2,7 @@
  "name": "nilo-freelance",
  "version": "9.9.20",
  "description": "Offline-first freelancer app in Arabic and English. By Nilowave Studio.",
- "license": "MIT",
+ "license": "SEE LICENSE IN LICENSE",
  "scripts": {
   "test": "node test/core.test.js",
   "test:e2e": "node test/e2e.js",
