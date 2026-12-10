@@ -768,3 +768,20 @@ input[type=checkbox]:disabled:checked{background:var(--gold);border-color:var(--
   .nh-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .nh-feat,.nh-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* How-to section: silent demo with on-screen captions + chapters that seek.
+   Drop-in block, same file for all four apps (class names are prefixed ht-). */
+.ht-card{display:grid;gap:12px}
+.ht-vid{position:relative;max-width:400px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ht-vid video{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:contain;background:#0B1220}
+  color:#E8D5A3;font-size:.72rem;letter-spacing:.04em;backdrop-filter:blur(4px)}
+.ht-cap{margin:0;text-align:center;color:#93a1b8;font-size:.86rem;line-height:1.6}
+.ht-chapters{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ht-ch{width:100%;display:flex;align-items:center;gap:10px;text-align:start;background:rgba(201,162,75,.05);
+  border:1px solid rgba(201,162,75,.22);border-radius:12px;padding:9px 12px;color:#F4F1E8;font:inherit;cursor:pointer;
+  transition:border-color .18s,background .18s}
+.ht-ch:hover,.ht-ch:focus-visible{border-color:rgba(201,162,75,.65);background:rgba(201,162,75,.11);outline:none}
+.ht-ch .ht-t{flex:none;font-variant-numeric:tabular-nums;font-size:.76rem;color:#C9A24B;border:1px solid rgba(201,162,75,.35);
+  border-radius:999px;padding:2px 8px;letter-spacing:.04em}
+.ht-steps{margin:0;padding-inline-start:22px;display:grid;gap:10px;line-height:1.65}
+.ht-steps li::marker{color:#c9a24b;font-weight:700}
+@media (max-width:420px){.ht-ch{font-size:.9rem;padding:8px 10px}.ht-cap{font-size:.8rem}}

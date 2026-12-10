@@ -100,12 +100,19 @@ NiloI18n.add('en', { source: "Acquisition channel", srcUnknown: "Not set", srcRe
 /* How-to page (v9.9.5) */
 NiloI18n.add('en', {
   howto: 'How to use',
+  htBadge: 'Captions only, no sound',
+  htCap: 'A 34-second walkthrough recorded from the app itself. Captions are on screen, there is no voice-over.',
+  htChH: 'What you will see',
+  htCh1: 'The home screen',
+  htCh2: 'Add a client',
+  htCh3: 'Fill the invoice',
+  htCh4: 'Saved in your list',
   howtoSub: 'A short silent demo: from a new invoice to saving it and seeing it in your list. Under half a minute.',
   howtoStepsH: 'Four steps',
   howtoS1: 'Open Documents and tap Invoice to start a new one.',
   howtoS2: 'Type the description, quantity and price; the line total works itself out.',
   howtoS3: 'Tap Save and the invoice shows up in your list with its status.',
-  howtoS4: 'Money shows what is due and what is paid, and everything stays on your device.',
+  howtoS4: 'Everything stays on your device: no account, no server, nothing leaves the phone.',
   vidNoSupport: 'Your browser cannot play this video.'
 });
 

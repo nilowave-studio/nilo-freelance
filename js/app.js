@@ -712,17 +712,34 @@ var LOGO = NILO_MARK(30);
     return printShell(html, '#/reports');
   };
 
-  /* How-to page: one short silent demo per language + four written steps */
+  /* How-to page: a short silent demo per language, captions burned in, chapters seek the video */
   views.howto = function () {
     var code = L() === 'ar' ? 'ar' : 'en';
+    var times = code === 'ar' ? [1, 7, 13, 26] : [1, 7, 13, 25];
+    var chs = [t('htCh1'), t('htCh2'), t('htCh3'), t('htCh4')];
+    var chHtml = chs.map(function (x, i) {
+      var m = Math.floor(times[i] / 60), sec = times[i] % 60;
+      var lbl = (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec;
+      return '<li><button class="ht-ch" type="button" data-t="' + times[i] + '"><span class="ht-t">' + lbl + '</span><span>' + esc(x) + '</span></button></li>';
+    }).join('');
     var steps = [t('howtoS1'), t('howtoS2'), t('howtoS3'), t('howtoS4')].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
     var h = '<div class="page-h"><h1>' + esc(t('howto')) + '</h1></div>' +
-      '<div class="card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg">' +
-      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' + esc(t('vidNoSupport')) + '</video></div>' +
-      '<p class="muted">' + esc(t('howtoSub')) + '</p></div>' +
+      '<div class="card ht-card"><div class="ht-vid"><video id="ht-v" controls playsinline preload="none" poster="media/howto-' + code + '.jpg" width="540" height="1168">' +
+      '<source src="media/howto-' + code + '.mp4" type="video/mp4">' + esc(t('vidNoSupport')) + '</video>' +
+      '</div>' +
+      '<p class="ht-cap">' + esc(t('htCap')) + '</p></div>' +
+      '<div class="card"><h3>' + esc(t('htChH')) + '</h3><ol class="ht-chapters">' + chHtml + '</ol></div>' +
       '<div class="card"><h3>' + esc(t('howtoStepsH')) + '</h3><ol class="ht-steps">' + steps + '</ol></div>';
     return shell('howto', h);
   };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.ht-ch');
+    if (!b) return;
+    var v = document.getElementById('ht-v');
+    if (!v) return;
+    v.currentTime = Number(b.getAttribute('data-t')) || 0;
+    if (v.play) { try { v.play(); } catch (err) {} }
+  });
 
   /* More + Settings */
   views.more = function () {
