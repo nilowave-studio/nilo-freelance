@@ -110,7 +110,7 @@ NiloI18n.add('ar', {
 
 /* Home page blocks added after the hero: facts strip, feature cards, privacy, install steps. */
 NiloI18n.add('ar', {
-  factsLangs: 'لغات في الواجهة', factsCur: 'عملة في الفواتير',
+  factsLangs: 'لغة في الواجهة', factsCur: 'عملة في الفواتير',
   factsNoAcc: 'بدون حساب', factsNoAccL: 'تفتح وتشتغل',
   factsOffline: 'أوفلاين', factsOfflineL: 'البيانات على جهازك',
   featKicker: 'إيه اللي بتعمله',

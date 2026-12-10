@@ -128,6 +128,7 @@
   }
 
   function showBanner() {
+    if (!installArmed) { installWanted = true; return false; } /* nothing before the first tap or 15s */
     if (/^#\/(pview|portal|brief|print)\//.test(location.hash)) return false; /* v9.1: never on shared/print pages */
     if (isInstalled() || isDismissed()) return false;
     var m = document.getElementById('modal');
@@ -175,7 +176,23 @@
   };
 
   window.addEventListener('hashchange', function () { if (/^#\/(pview|portal|brief|print)\//.test(location.hash)) hideBanner(); });
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; nativeSeen = true; showBanner(); });
+  /* A banner on the first paint reads as an ad. Wait for one real interaction
+     (a tap or a key) or fifteen seconds, whichever
+     comes first, and only then put it up. */
+  var installArmed = false, installWanted = false;
+  function armInstall() {
+    if (installArmed) return;
+    installArmed = true;
+    if (installWanted) showBanner();
+  }
+  ['pointerdown', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, armInstall, { once: true, passive: true });
+  });
+  setTimeout(armInstall, 15000);
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferred = e; nativeSeen = true; installWanted = true;
+    if (installArmed) showBanner();
+  });
   window.addEventListener('appinstalled', function () {
     deferred = null;
     try { localStorage.setItem(INSTALLED_KEY, '1'); } catch (e) {}
