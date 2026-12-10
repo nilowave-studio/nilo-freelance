@@ -705,10 +705,10 @@ html.veiled .panic-btn{color:var(--gold)}
 .p-lead{margin:0 0 14px;opacity:.85}
 
 /* ---------- Export watermark ---------- */
-.wm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;opacity:.16;z-index:1}
+.wm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;opacity:.13;z-index:-1}
 .wm-row{display:flex;gap:60px;transform:rotate(-24deg) translateX(-40px);white-space:nowrap}
 .wm-row span{font-size:22px;font-weight:700;letter-spacing:.06em;color:#0b1220}
-.paper{position:relative}
+.paper{position:relative;isolation:isolate}
 .redact-prices .p-tbl .n b,.redact-prices .p-tot b,.redact-prices .p-totals b{visibility:hidden}
 
 /* ---------- Internal note on print ---------- */
