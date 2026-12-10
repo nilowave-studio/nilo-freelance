@@ -12,6 +12,21 @@
     document.documentElement.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
     if (l === 'en') { t.textContent = 'From the land of the Nile to the world'; t.dir = 'ltr'; }
   } catch (e) {}
+  function normNum(el) {
+    if (!el || el.tagName !== 'INPUT' || !el.value) return;
+    var m = el.getAttribute('inputmode') || '';
+    if (m !== 'decimal' && m !== 'numeric') return;
+    var v = el.value;
+    var c = v.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
+             .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x6F0); })
+             .replace(/[\u066B]/g, '.').replace(/[\u066C\u060C]/g, '');
+    if (c === v) return;
+    var a = el.selectionStart, b2 = el.selectionEnd;
+    el.value = c;
+    try { el.setSelectionRange(a, b2); } catch (e) {}
+  }
+  document.addEventListener('input', function (e) { normNum(e.target); }, true);
+  document.addEventListener('paste', function (e) { setTimeout(function () { normNum(e.target); }, 0); }, true);
   window.__niloBootDone = function () {
     if (!b || b.classList.contains('is-gone')) return;
     b.classList.add('is-gone');

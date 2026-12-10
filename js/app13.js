@@ -143,7 +143,7 @@
     var rows = dormantRows();
     var h = '<div class="page-h"><h1>' + t('dormant') + '</h1><span class="chip">' + U.nd(rows.length) + '</span></div>';
     h += '<p class="muted">' + t('dormantNote') + '</p>';
-    h += '<form id="dormant-form" class="card form"><div class="two">' + U.f(t('dormantDays'), '<input name="days" type="number" min="7" max="365" value="' + days + '">') + '</div><button class="btn ghost" type="submit">' + t('saveSettings') + '</button></form>';
+    h += '<form id="dormant-form" class="card form"><div class="two">' + U.f(t('dormantDays'), '<input name="days" type="text" inputmode="decimal" min="7" max="365" value="' + days + '">') + '</div><button class="btn ghost" type="submit">' + t('saveSettings') + '</button></form>';
     if (!rows.length) h += U.emptyBox(t('noDormant'));
     else h += '<div class="cards">' + rows.map(function (r) {
       var last = r.last ? U.fmtDate(r.last) : t('never');
@@ -199,8 +199,8 @@
     h += '<div class="stats">' + U.stat(t('savedSoFar'), U.money(total, base), 'in', goal.target > 0 ? U.nd(pctDone) + '% ' + t('ofTarget') : '') +
       (goal.target > 0 ? U.stat(t('goalTarget'), U.money(goal.target, base), '', esc(goal.name)) : '') + '</div>';
     h += '<form id="savings-form" class="card form"><div class="card-h"><h3>' + t('savingsSettings') + '</h3></div>' +
-      '<div class="two">' + U.f(t('goalName'), '<input name="goalName" value="' + esc(goal.name) + '">') + U.f(t('goalTarget') + ' (' + base + ')', '<input name="goalTarget" type="number" min="0" step="any" value="' + goal.target + '">') + '</div>' +
-      '<div class="two">' + U.f(t('savePct'), '<input name="savePct" type="number" min="0" max="100" step="any" value="' + goal.pct + '">') + '</div>' +
+      '<div class="two">' + U.f(t('goalName'), '<input name="goalName" value="' + esc(goal.name) + '">') + U.f(t('goalTarget') + ' (' + base + ')', '<input name="goalTarget" type="text" inputmode="decimal" min="0" step="any" value="' + goal.target + '">') + '</div>' +
+      '<div class="two">' + U.f(t('savePct'), '<input name="savePct" type="text" inputmode="decimal" min="0" max="100" step="any" value="' + goal.pct + '">') + '</div>' +
       '<button class="btn primary" type="submit">' + t('saveSettings') + '</button></form>';
     if (incomes.length && goal.pct > 0) {
       h += '<div class="card"><div class="card-h"><h3>' + t('recentIncome') + '</h3></div><ul class="list">' + incomes.map(function (x) {

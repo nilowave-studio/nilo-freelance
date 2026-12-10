@@ -1,5 +1,5 @@
 /* Offline cache: app shell only. No data ever leaves the device. */
-const CACHE = 'nilo-freelance-v9.9.21+8035640';
+const CACHE = 'nilo-freelance-v9.9.21+adf21f2';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/apple-touch-icon.png', 'css/app.css', 'css/theme.css', 'js/bundle.min.js', 'js/boot.js', 'js/fx-coins.js', 'js/langs.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'fonts/cairo-latin-ext-400-normal.woff2', 'fonts/cairo-latin-ext-600-normal.woff2', 'fonts/cairo-latin-ext-700-normal.woff2', 'fonts/noto-sans-devanagari-devanagari-400-normal.woff2', 'fonts/noto-sans-devanagari-devanagari-700-normal.woff2', 'fonts/cairo-arabic-400-normal.woff2', 'fonts/cairo-arabic-600-normal.woff2', 'fonts/cairo-arabic-700-normal.woff2', 'fonts/cairo-latin-400-normal.woff2', 'fonts/cairo-latin-600-normal.woff2', 'fonts/cairo-latin-700-normal.woff2', 'img/grain.png', 'fonts/cormorant-garamond-latin-500-normal.woff2', 'fonts/cormorant-garamond-latin-ext-500-normal.woff2', 'fonts/cormorant-garamond-latin-500-italic.woff2', 'fonts/cormorant-garamond-latin-ext-500-italic.woff2', 'img/seal-icon.webp', 'img/seal-mark.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)

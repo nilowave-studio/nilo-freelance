@@ -432,16 +432,16 @@ var LOGO = NILO_MARK(30);
     h += '<div class="card"><div class="card-h"><h3>' + t('items') + '</h3>' + (unb.length ? '<button class="btn small ghost" data-act="add-unbilled">' + t('addUnbilled') + ' (' + nd(C.formatHours(unb.reduce(function (a, e) { return a + C.entryHours(e); }, 0))) + ')</button>' : '') + '</div>' +
       '<div class="items">' + d.items.map(function (it, i) {
         return '<div class="item"><input class="i-desc" data-i="' + i + '" data-k="desc" placeholder="' + esc(t('description')) + '" value="' + esc(it.desc) + '">' +
-          '<div class="item-n"><label><span>' + t('qty') + '</span><input data-i="' + i + '" data-k="qty" type="number" min="0" step="any" inputmode="decimal" value="' + esc(it.qty) + '"></label>' +
-          '<label><span>' + t('price') + '</span><input data-i="' + i + '" data-k="price" type="number" min="0" step="any" inputmode="decimal" value="' + esc(it.price) + '"></label>' +
+          '<div class="item-n"><label><span>' + t('qty') + '</span><input data-i="' + i + '" data-k="qty" type="text" min="0" step="any" inputmode="decimal" value="' + esc(it.qty) + '"></label>' +
+          '<label><span>' + t('price') + '</span><input data-i="' + i + '" data-k="price" type="text" min="0" step="any" inputmode="decimal" value="' + esc(it.price) + '"></label>' +
           '<b class="line-total">' + money((Number(it.qty) || 0) * (Number(it.price) || 0), d.currency) + '</b>' +
           '<button class="icon-btn" data-act="del-item" data-i="' + i + '" aria-label="' + esc(t('delete')) + '">' + icon('trash') + '</button></div></div>';
       }).join('') + '</div><button class="btn ghost small" data-act="add-item">' + icon('plus') + t('addItem') + '</button></div>';
     h += '<div class="grid2"><div class="card"><div class="form">' +
-      '<div class="two">' + f(t('discount'), '<input data-d="discountValue" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.discountValue) + '">') +
+      '<div class="two">' + f(t('discount'), '<input data-d="discountValue" type="text" min="0" step="any" inputmode="decimal" value="' + esc(d.discountValue) + '">') +
       f('&nbsp;', '<select data-d="discountType"><option value="percent"' + (d.discountType === 'percent' ? ' selected' : '') + '>' + t('percent') + '</option><option value="fixed"' + (d.discountType === 'fixed' ? ' selected' : '') + '>' + t('fixed') + '</option></select>') + '</div>' +
-      '<div class="three">' + f(t('taxName'), '<input data-d="taxName" value="' + esc(d.taxName || '') + '" placeholder="VAT">') + f(t('taxRate'), '<input data-d="taxRate" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.taxRate) + '">') +
-      f(t('withholding'), '<input data-d="withholdingRate" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.withholdingRate || 0) + '">') + '</div>' +
+      '<div class="three">' + f(t('taxName'), '<input data-d="taxName" value="' + esc(d.taxName || '') + '" placeholder="VAT">') + f(t('taxRate'), '<input data-d="taxRate" type="text" min="0" step="any" inputmode="decimal" value="' + esc(d.taxRate) + '">') +
+      f(t('withholding'), '<input data-d="withholdingRate" type="text" min="0" step="any" inputmode="decimal" value="' + esc(d.withholdingRate || 0) + '">') + '</div>' +
       f(t('terms'), '<textarea data-d="notes" rows="3">' + esc(d.notes) + '</textarea>') + docExtras(d) + '</div></div>' +
       '<div class="card totals" id="totals">' + totalsHtml(d, tt) + '</div></div>';
     if (!d.isNew) {
@@ -465,7 +465,7 @@ var LOGO = NILO_MARK(30);
     var h = '';
     if (d.type === 'invoice') {
       h += '<div class="two">' + f(t('lateFee'), '<select data-d="lateFeeType"><option value="percent"' + (d.lateFeeType !== 'fixed' ? ' selected' : '') + '>' + t('percent') + '</option><option value="fixed"' + (d.lateFeeType === 'fixed' ? ' selected' : '') + '>' + t('fixed') + '</option></select>') +
-        f(t('lateFeeValue'), '<input data-d="lateFeeValue" type="number" min="0" step="any" inputmode="decimal" value="' + esc(d.lateFeeValue || 0) + '">') + '</div>';
+        f(t('lateFeeValue'), '<input data-d="lateFeeValue" type="text" min="0" step="any" inputmode="decimal" value="' + esc(d.lateFeeValue || 0) + '">') + '</div>';
       var r = d.recurring || { active: false, every: 'month', next: '' };
       h += '<label class="chk"><input type="checkbox" data-rec="active"' + (r.active ? ' checked' : '') + '> ' + t('recurring') + '</label>';
       if (r.active) h += '<div class="two">' + f(t('repeatEvery'), '<select data-rec="every">' + ['week', 'biweekly', 'month', 'quarter', 'year'].map(function (x) { return '<option value="' + x + '"' + (r.every === x ? ' selected' : '') + '>' + t('every_' + x) + '</option>'; }).join('') + '</select>') +
@@ -473,7 +473,7 @@ var LOGO = NILO_MARK(30);
     }
     if (d.type === 'invoice' || d.type === 'quote') {
       h += '<div class="fld"><span>' + t('paySchedule') + '</span>' + (d.schedule || []).map(function (m, i) {
-        return '<div class="sch-row"><input data-sch="' + i + '" data-k="label" placeholder="' + esc(t('milestoneName')) + '" value="' + esc(m.label || '') + '"><input data-sch="' + i + '" data-k="percent" type="number" min="0" max="100" step="any" inputmode="decimal" value="' + esc(m.percent || '') + '"><span>%</span>' +
+        return '<div class="sch-row"><input data-sch="' + i + '" data-k="label" placeholder="' + esc(t('milestoneName')) + '" value="' + esc(m.label || '') + '"><input data-sch="' + i + '" data-k="percent" type="text" min="0" max="100" step="any" inputmode="decimal" value="' + esc(m.percent || '') + '"><span>%</span>' +
           (d.type === 'quote' && !d.isNew && !m.invoiceId ? '<button type="button" class="btn small ghost" data-act="milestone-invoice" data-i="' + i + '">' + t('invoiceThis') + '</button>' : m.invoiceId ? '<span class="chip">' + t('invoiced') + '</span>' : '') +
           '<button type="button" class="icon-btn" data-act="del-milestone" data-i="' + i + '" aria-label="' + esc(t('delete')) + '">' + icon('trash') + '</button></div>';
       }).join('') + '<button type="button" class="btn ghost small" data-act="add-milestone">' + icon('plus') + t('addMilestone') + '</button></div>';
@@ -773,7 +773,7 @@ var LOGO = NILO_MARK(30);
       '<div class="card-h"><h3>' + t('currencies') + '</h3></div>' +
       f(t('baseCurrency'), curSel('baseCurrency', base, true)) +
       '<details class="rates"><summary>' + t('exchangeRates') + '</summary><p class="muted">' + t('ratesNote') + (s.ratesDate ? ' ' + t('ratesUpdated') + ': ' + esc(s.ratesDate) : '') + '</p><div class="rate-grid">' + DT.CURRENCIES.filter(function (c) { return c !== 'USD'; }).map(function (c) {
-        return '<label class="rate"><span><bdi dir="ltr">1 USD =</bdi> ' + c + '</span><input name="rate_' + c + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(s.rates[c] || '') + '"></label>';
+        return '<label class="rate"><span><bdi dir="ltr">1 USD =</bdi> ' + c + '</span><input name="rate_' + c + '" type="text" min="0" step="any" inputmode="decimal" value="' + esc(s.rates[c] || '') + '"></label>';
       }).join('') + '</div><button type="button" class="btn ghost small" data-act="rates-paste">' + t('ratesPaste') + '</button></details>' +
       '<div class="card-h"><h3>' + t('goalsTax') + '</h3></div>' +
       '<div class="three">' + f(t('goalMonthly') + ' (' + base + ')', inp('goalMonthly', s.goalMonthly || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('taxEstRate'), inp('taxEstRate', s.taxEstRate, 'number', 'min="0" max="90" step="any" inputmode="decimal"')) + f(t('mileageRate') + ' (' + base + '/km)', inp('mileageRate', s.mileageRate || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +

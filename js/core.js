@@ -715,6 +715,12 @@
     if (mode !== 'arabic') return str;
     return String(str).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace(/\./g, '٫').replace(/,/g, '٬');
   }
+  function ar2en(str) {
+    return String(str == null ? '' : str)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x6F0); })
+      .replace(/[\u066B]/g, '.').replace(/[\u066C\u060C]/g, '');
+  }
   var VEIL = false;
   function formatMoney(amount, currency, lang, digits) {
     if (VEIL) return '•••';
@@ -745,7 +751,7 @@
     generateRecurring: generateRecurring, generateRecurringExpenses: generateRecurringExpenses, monthlyReport: monthlyReport, yearSeries: yearSeries, quarterSummary: quarterSummary, taxEstimate: taxEstimate,
     clientProfit: clientProfit, forecast: forecast, rateCalc: rateCalc, projectPrice: projectPrice, mileageAmount: mileageAmount, calendarEvents: calendarEvents,
     toCSV: toCSV, parseCSV: parseCSV, importClients: importClients, importTransactions: importTransactions, buildXlsx: buildXlsx, crc32: crc32,
-    fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, setVeil: function (v) { VEIL = !!v; }, isVeil: function () { return VEIL; }, formatHours: formatHours, validateState: validateState,
+    fillTemplate: fillTemplate, localizeDigits: localizeDigits, ar2en: ar2en, formatMoney: formatMoney, setVeil: function (v) { VEIL = !!v; }, isVeil: function () { return VEIL; }, formatHours: formatHours, validateState: validateState,
     txFee: txFee, txNet: txNet, profitDetail: profitDetail, budgetStatus: budgetStatus, workStreak: workStreak, clientPunctuality: clientPunctuality,
     hoursReport: hoursReport, buildICS: buildICS, fxSnapshot: fxSnapshot, fxAt: fxAt, payQr: payQr, portalBuild: portalBuild, portalEncode: portalEncode, portalDecode: portalDecode,
     importWithPreset: importWithPreset, parseRates: parseRates, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON,

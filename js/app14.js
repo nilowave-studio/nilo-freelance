@@ -102,7 +102,7 @@
   views.raise = function () {
     var s = st(), set = s.settings, pct = Number(set.raisePct) || 0, date = set.raiseDate || C.addDays(NOW(), 45), rows = raiseRows();
     var h = '<div class="page-h"><h1>' + t('raise') + '</h1></div><p class="muted">' + t('raiseNote') + '</p><p class="muted">' + t('raiseShort') + '</p>';
-    h += '<form id="raise-form" class="card form"><div class="two">' + U.f(t('raisePct'), '<input name="pct" type="number" min="0" max="300" step="any" value="' + pct + '">') + U.f(t('raiseDate'), '<input name="date" type="date" value="' + esc(date) + '">') + '</div><button class="btn primary" type="submit">' + t('raiseSave') + '</button></form>';
+    h += '<form id="raise-form" class="card form"><div class="two">' + U.f(t('raisePct'), '<input name="pct" type="text" inputmode="decimal" min="0" max="300" step="any" value="' + pct + '">') + U.f(t('raiseDate'), '<input name="date" type="date" value="' + esc(date) + '">') + '</div><button class="btn primary" type="submit">' + t('raiseSave') + '</button></form>';
     if (!rows.length) return U.shell('raise', h + U.emptyBox(t('noRaise')));
     h += '<div class="card"><div class="card-h"><h3>' + t('raiseRows') + '</h3></div><ul class="list">' + rows.map(function (r) {
       return '<li><span class="grow"><b>' + esc(r.p.name) + '</b><small>' + esc(r.cl ? r.cl.name : '') + ' · ' + t('raiseOld') + ' ' + U.money(r.old, r.p.currency || s.settings.baseCurrency) + ' → ' + t('raiseNew') + ' ' + U.money(r.nw, r.p.currency || s.settings.baseCurrency) + '</small></span>' +

@@ -134,7 +134,7 @@
         '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
         '<div class="kv"><span>' + t('tbLogged') + '</span><b>' + nd(Math.round(logged * 10) / 10) + ' ' + t('hoursUnit') + (est > 0 ? ' ' + t('tbOf') + ' ' + nd(est) + ' ' + t('hoursUnit') : '') + '</b></div>' +
         (est > 0 ? '<div class="kv"><span>' + (left >= 0 ? t('tbLeft') : t('tbOver')) + '</span><b class="' + (left < 0 ? 'warn' : '') + '">' + nd(Math.abs(left)) + ' ' + t('hoursUnit') + '</b></div>' : '') +
-        '<div class="row"><label class="fld grow"><span>' + t('tbPlanned') + ' (' + t('hoursUnit') + ')</span><input type="number" min="0" step="any" inputmode="decimal" data-tb-in="' + p.id + '" value="' + (est || '') + '"></label>' +
+        '<div class="row"><label class="fld grow"><span>' + t('tbPlanned') + ' (' + t('hoursUnit') + ')</span><input type="text" min="0" step="any" inputmode="decimal" data-tb-in="' + p.id + '" value="' + (est || '') + '"></label>' +
         '<button class="btn primary" data-act="v15-tb-save" data-id="' + p.id + '">' + t('tbSave') + '</button></div></div>';
     });
     return U.shell('reports', h);

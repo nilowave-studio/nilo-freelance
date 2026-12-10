@@ -6,7 +6,7 @@
   function today() { return C.todayISO(); }
 
   /* ---------- Tools: rate calculator, project estimate, mileage, tax ---------- */
-  function numIn(grp, k, label) { return f(label, '<input data-calc="' + grp + '" data-k="' + k + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(ui[grp][k]) + '">'); }
+  function numIn(grp, k, label) { return f(label, '<input data-calc="' + grp + '" data-k="' + k + '" type="text" min="0" step="any" inputmode="decimal" value="' + esc(ui[grp][k]) + '">'); }
   function calcOut() {
     var base = st().settings.baseCurrency, r = C.rateCalc(ui.calc);
     return '<div class="kv"><span>' + t('billableHoursMonth') + '</span><b>' + nd(r.billableHoursMonth) + '</b></div><div class="kv"><span>' + t('grossNeeded') + '</span><b>' + money(r.grossNeeded, base) + '</b></div><div class="kv big"><span>' + t('minHourly') + '</span><b>' + money(r.hourly, base) + '</b></div>';

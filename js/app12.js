@@ -215,7 +215,7 @@
       '<div class="seg">' + LIB.cannedKinds.map(function (k) { return '<button class="' + (wr.kind === k ? 'on' : '') + '" data-act="v12-wr-kind" data-v="' + k + '">' + esc(t('msg_' + k)) + '</button>'; }).join('') + '</div>' +
       '<div class="two">' + U.f(t('client'), '<select data-wr="clientId"><option value="">—</option>' + s.clients.map(function (c) { return '<option value="' + c.id + '"' + (c.id === wr.clientId ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select>') +
       U.f(t('project'), '<select data-wr="projectId"><option value="">—</option>' + s.projects.map(function (p) { return '<option value="' + p.id + '"' + (p.id === wr.projectId ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') + '</select>') + '</div>' +
-      '<div class="three">' + U.f(t('amount'), '<input data-wr="amount" type="number" min="0" step="any" value="' + esc(wr.amount) + '">') + U.f(t('number'), '<input data-wr="number" value="' + esc(wr.number) + '">') + U.f(t('date'), '<input data-wr="date" value="' + esc(wr.date) + '">') + '</div>' +
+      '<div class="three">' + U.f(t('amount'), '<input data-wr="amount" type="text" inputmode="decimal" min="0" step="any" value="' + esc(wr.amount) + '">') + U.f(t('number'), '<input data-wr="number" value="' + esc(wr.number) + '">') + U.f(t('date'), '<input data-wr="date" value="' + esc(wr.date) + '">') + '</div>' +
       '<textarea id="v12-wr-out" rows="6" dir="' + (U.isRtl(lang) ? 'rtl' : 'ltr') + '">' + esc(wrMsg()) + '</textarea>' +
       '<div class="row wrap"><button class="btn ghost" data-act="v12-wr-copy">' + esc(t('copy')) + '</button>' +
       '<button class="btn ghost" data-act="v12-wr-wa">' + esc(t('wrOpenWa')) + '</button>' +
