@@ -1,5 +1,6 @@
 /* Arabic strings added in v2 (the base set lives in i18n.js). */
 NiloI18n.add('ar', {
+  sound: 'صوت الواجهة', soundOn: 'مفعّل', soundOff: 'مكتوم', soundNote: 'نغمة قصيرة عند الحفظ أو الخطأ أو فتح نافذة. مبتشتغلش قبل ما تلمس التطبيق.',
   fileTooBig: 'حجم الملف أكبر من الحد المسموح', fileType: 'نوع الملف غير مدعوم', tooManyRows: 'عدد الصفوف في الملف أكبر من الحد المسموح',
   goal: 'هدف الشهر', needsReminder: 'تحتاج تذكيراً', daysLate: 'يوم تأخير', remind: 'تذكير', followUpsDue: 'متابعات مستحقة', tasksSoon: 'مهام قريبة الموعد',
   creditNote: 'إشعار دائن', creditTitle: 'إشعار دائن', forInvoice: 'للفاتورة', taxName: 'اسم الضريبة', withholding: 'ضريبة الخصم من المنبع %', amountPayable: 'المبلغ المستحق',

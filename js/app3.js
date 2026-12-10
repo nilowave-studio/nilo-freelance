@@ -85,6 +85,13 @@
     var cl = [[t('name'), t('company'), t('email'), t('phone'), t('address'), t('currency'), t('taxId')]]; s.clients.forEach(function (c) { cl.push([c.name, c.company, c.email, c.phone, c.address, c.currency, c.taxId]); });
     return C.buildXlsx([{ name: 'Summary ' + yr, rows: sum }, { name: 'Invoices', rows: inv }, { name: 'Income', rows: txRows('income') }, { name: 'Expenses', rows: txRows('expense') }, { name: 'Time', rows: tm }, { name: 'Clients', rows: cl }]);
   };
+  acts['sound-toggle'] = function () {
+    if (!window.NiloSound) return;
+    var wasMuted = NiloSound.muted();
+    NiloSound.setEnabled(wasMuted); /* turning it on when it was muted */
+    if (wasMuted) NiloSound.play('success');
+    U.render(); U.toast(wasMuted ? t('soundOn') : t('soundOff'));
+  };
   acts['xlsx'] = function () { var yr = reportYear(); U.download('nilo-freelance-' + yr + '.xlsx', U.buildWorkbook(yr), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); };
   acts['print-year'] = function () { location.hash = '#/print/year/' + reportYear(); };
   views.printyear = function (year) {

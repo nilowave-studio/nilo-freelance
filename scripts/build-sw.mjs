@@ -21,6 +21,13 @@ for (const css of readdirSync('css').filter((f) => f.endsWith('.css'))) {
   const text = readFileSync(join('css', css), 'utf8');
   for (const m of text.matchAll(/url\(["']?([^"')]+\.(?:woff2|png|webp|svg|jpg))/g)) files.push(normalize(join('css', m[1])));
 }
+/* interface sounds are loaded by name from js/sound.js: cache them, or the first
+   tap after going offline plays nothing. */
+for (const js of readdirSync('js').filter((f) => f.endsWith('.js'))) {
+  const text = readFileSync(join('js', js), 'utf8');
+  for (const m of text.matchAll(/['"](ui-[a-z-]+\.wav)['"]/g)) files.push('sounds/' + m[1]);
+}
+
 /* images the JS points at (the vault seal, for one) must be cached too, or the
    mark is a broken box offline. */
 for (const js of readdirSync('js').filter((f) => f.endsWith('.js'))) {

@@ -202,8 +202,10 @@ var LOGO = NILO_MARK(30);
       (opts.onDelete ? '<button type="button" class="btn danger" data-del>' + t('delete') + '</button>' : '') +
       '<span class="grow"></span><button type="button" class="btn ghost" data-close>' + t('cancel') + '</button><button type="submit" class="btn primary">' + (opts.submitLabel || t('save')) + '</button></div></form>';
     host.classList.add('open');
+    if (window.NiloSound) NiloSound.play('open');
     var form = host.querySelector('form');
-    function close() { host.classList.remove('open'); host.innerHTML = ''; }
+    var okClose = false;
+    function close() { host.classList.remove('open'); host.innerHTML = ''; if (window.NiloSound && !okClose) NiloSound.play('close'); }
     host.querySelector('.backdrop').onclick = close;
     Array.prototype.forEach.call(host.querySelectorAll('[data-close]'), function (b) { b.onclick = close; });
     if (opts.onDelete) host.querySelector('[data-del]').onclick = function () { if (confirm(t('confirmDelete'))) { opts.onDelete(); close(); } };
@@ -215,7 +217,9 @@ var LOGO = NILO_MARK(30);
         fd[el.name] = el.type === 'checkbox' ? el.checked : el.value;
       });
       var err = onSubmit(fd, form);
-      if (err) { toast(err); return; }
+      if (err) { toast(err); if (window.NiloSound) NiloSound.play('error'); return; }
+      okClose = true;
+      if (window.NiloSound) NiloSound.play('success');
       close();
     };
     var first = form.querySelector('input:not([type=hidden]),select,textarea');
@@ -784,6 +788,7 @@ var LOGO = NILO_MARK(30);
       '<div class="card-h"><h3>' + t('language') + '</h3></div>' +
       '<div class="two">' + f(t('appLanguage'), '<select name="lang">' + langOpts(s.lang) + '</select>') + f(t('docLanguage'), '<select name="docLang">' + langOpts(s.docLang) + '</select>') + '</div>' +
       '<div class="two">' + f(t('digits'), sel('digits', [['latin', '1 2 3'], ['arabic', '١ ٢ ٣']], s.digits)) + f(t('theme'), sel('theme', [['dark', t('dark')], ['light', t('light')]], s.theme)) + '</div>' +
+      '<div class="fld"><span>' + t('sound') + '</span><div class="row"><button type="button" class="btn ghost small" data-act="sound-toggle" aria-pressed="' + (window.NiloSound && !NiloSound.muted() ? 'true' : 'false') + '">' + (window.NiloSound && !NiloSound.muted() ? t('soundOn') : t('soundOff')) + '</button></div><p class="muted">' + t('soundNote') + '</p></div>' +
       '<p class="muted">' + t('digitsNote') + '</p>' +
       '<div class="row"><button class="btn primary" type="submit">' + t('save') + '</button></div></form>';
     h += '<div class="card"><div class="card-h"><h3>' + t('data') + '</h3></div><p class="muted">' + t('dataNote') + '</p><div class="row wrap"><button class="btn ghost" data-act="backup">' + t('backup') + '</button><label class="btn ghost">' + t('restore') + '<input type="file" id="restore-file" accept="application/json,.json" hidden></label><label class="btn ghost">' + t('importClients') + '<input type="file" id="import-clients" accept=".csv,text/csv" hidden></label><label class="btn ghost">' + t('importTx') + '<input type="file" id="import-tx" accept=".csv,text/csv" hidden></label><button class="btn ghost" data-act="sample">' + t('sampleData') + '</button><button class="btn danger" data-act="wipe">' + t('wipe') + '</button></div></div>';
