@@ -53,7 +53,7 @@ NiloI18n.add('en', {
   pinNote: 'Locks the app on this device and encrypts backups with your PIN. If you forget it, the data on this device cannot be recovered.',
   encryptedBackup: 'Encrypted backup', encBackupNote: 'A backup file that only your PIN can open.', backupEncrypted: 'Download encrypted backup', restoreEncrypted: 'Restore encrypted backup',
   unlock: 'Unlock', lockedNote: 'Enter your PIN to open Nilo Freelance.',
-  notifications: 'Notifications', notifyNote: 'Local reminders on this device for overdue invoices, upcoming deadlines and follow-ups. They work while the app is open or installed; there is no server pushing them.',
+  notifications: 'Notifications', notifyNote: 'Local reminders on this device for overdue invoices, upcoming deadlines and follow-ups. They work while the app is open or installed; nothing is pushed to you from outside.',
   notifyOn: 'Notifications on', notifyOff: 'Notifications off', notifyDenied: 'The browser blocked notifications. Allow them in the site settings.', notifyUnsupported: 'This browser does not support notifications.',
   notifOverdue: 'overdue invoice(s)', notifDue: 'deadline(s) this week', notifFollow: 'follow-up(s) due',
   payLink: 'Payment link', payLinkNote: 'Optional link or handle clients can pay through (PayPal.me, Wise link, InstaPay handle). If set, invoices show a QR code for it.',

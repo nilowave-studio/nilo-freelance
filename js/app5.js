@@ -8,7 +8,7 @@
   /* ---------- v4 strings (all 8 languages) ---------- */
   I.add('en', {
     recMadeX: 'Recurring expenses recorded',
-    portalLink: 'Client portal link', portalNote: 'A read-only page with this client\'s invoices and your payment details. The link itself carries the data - no server, nothing uploaded. Anyone with the link can open it.',
+    portalLink: 'Client portal link', portalNote: 'A read-only page with this client\'s invoices and your payment details. The link itself carries the data, and nothing is uploaded anywhere. Anyone with the link can open it.',
     copyLink: 'Copy link', portalTitle: 'Client portal', portalSharedBy: 'Shared by', portalInvoices: 'Invoices', portalPay: 'Payment details',
     portalNone: 'No invoices shared yet.', portalBad: 'This link is invalid or damaged.', portalMade: 'Made with',
     recTitle: 'Recurring expenses', recAdd: 'Recurring expense', recNone: 'No recurring expenses yet. Add fixed costs like internet or software and they will be recorded automatically.',
@@ -20,7 +20,7 @@
   });
   I.add('ar', {
     recMadeX: 'مصروفات متكررة سُجلت',
-    portalLink: 'رابط صفحة العميل', portalNote: 'صفحة للقراءة فقط فيها فواتير هذا العميل وبيانات الدفع الخاصة بك. الرابط نفسه يحمل البيانات - بدون خادم ولا رفع لأي شيء. أي شخص معه الرابط يمكنه فتحها.',
+    portalLink: 'رابط صفحة العميل', portalNote: 'صفحة للقراءة فقط فيها فواتير هذا العميل وبيانات الدفع الخاصة بك. الرابط نفسه يحمل البيانات، ومفيش أي حاجة بتترفع. أي شخص معه الرابط يمكنه فتحها.',
     copyLink: 'نسخ الرابط', portalTitle: 'صفحة العميل', portalSharedBy: 'من طرف', portalInvoices: 'الفواتير', portalPay: 'بيانات الدفع',
     portalNone: 'لا توجد فواتير بعد.', portalBad: 'هذا الرابط غير صالح أو تالف.', portalMade: 'صُنع بواسطة',
     recTitle: 'مصروفات متكررة', recAdd: 'مصروف متكرر', recNone: 'لا توجد مصروفات متكررة بعد. أضف التكاليف الثابتة مثل الإنترنت أو البرامج وستُسجَّل تلقائياً.',
