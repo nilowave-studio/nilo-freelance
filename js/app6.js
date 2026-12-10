@@ -240,7 +240,7 @@
       brandLink('kofi', 'Ko-fi', 'https://ko-fi.com/nilowave') + '</div></div>';
     h += '<footer class="ab-foot"><div class="ab-foot-brand"><svg class="ab-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="10" fill="#C9A24B"/><path d="M6 40c6-6 12-6 18 0s12 6 18 0 12-6 16 0" fill="none" stroke="#C9A24B" stroke-width="3.5" stroke-linecap="round"/></svg><div><b>Nilo Freelance</b><small>by Nilowave Studio</small></div></div>' +
       '<div class="ab-meta"><span class="ab-chip">' + IC_TAG + '<span dir="ltr">v' + esc(NiloData.VERSION) + '</span></span>' +
-      '<span class="ab-chip">' + IC_SCALE + '<span dir="ltr">MIT</span></span>' +
+      '<span class="ab-chip">' + IC_SCALE + '<span dir="ltr">Nilowave Licence</span></span>' +
       '<a class="ab-chip ab-src" href="https://github.com/nilowave-studio/nilo-freelance" target="_blank" rel="noopener">' + brandIc('github') + '<span dir="ltr">nilowave-studio/nilo-freelance</span></a></div>' +
       '<p class="ab-sign">' + esc(t('homeKicker')) + '</p></footer>';
     return U.shell('about', h);
