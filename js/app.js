@@ -223,7 +223,11 @@ var LOGO = NILO_MARK(30);
     return close;
   }
   function f(label, html, cls) { return '<label class="fld ' + (cls || '') + '"><span>' + label + '</span>' + html + '</label>'; }
-  function inp(name, val, type, extra) { return '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '" ' + (extra || '') + '>'; }
+  function inp(name, val, type, extra) {
+    var x = extra || '';
+    if (type === 'number') { type = 'text'; if (!/inputmode=/.test(x)) x += ' inputmode="decimal"'; }
+    return '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(val == null ? '' : val) + '" ' + x + '>';
+  }
   function sel(name, opts, val) {
     return '<select name="' + name + '">' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
   }
