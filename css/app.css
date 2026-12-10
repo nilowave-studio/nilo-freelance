@@ -714,3 +714,30 @@ html.veiled .panic-btn{color:var(--gold)}
 /* ---------- Internal note on print ---------- */
 .p-internal{margin-top:10px;padding:8px 10px;border:1px dashed #b9b09a;border-radius:6px;font-size:9.5pt;color:#3a3327;background:#faf7ef}
 .p-internal small{display:block;font-size:8pt;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+
+/* ---------- Checkboxes ----------
+   One shape for every box in the app: a thin gold edge on the dark surface,
+   filled gold with a dark check when it is on. The base input rule gives every
+   field width:100% and a 42px height, so a checkbox has to take its size back. */
+input[type=checkbox]{
+  -webkit-appearance:none;appearance:none;
+  width:22px;height:22px;min-height:0;flex:none;padding:0;margin:0;
+  display:inline-grid;place-content:center;vertical-align:-5px;
+  border:1.5px solid var(--gold);border-radius:6px;background:transparent;
+  cursor:pointer;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+input[type=checkbox]::before{
+  content:"";width:12px;height:12px;transform:scale(0);transition:transform .14s ease;
+  background:#0B1220;
+  -webkit-clip-path:polygon(14% 46%,0 61%,38% 100%,100% 21%,85% 7%,37% 70%);
+  clip-path:polygon(14% 46%,0 61%,38% 100%,100% 21%,85% 7%,37% 70%);
+}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+input[type=checkbox]:checked::before{transform:scale(1)}
+input[type=checkbox]:hover{border-color:var(--gold2)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+input[type=checkbox]:disabled{opacity:.38;cursor:not-allowed;border-color:var(--line)}
+input[type=checkbox]:disabled:checked{background:var(--gold);border-color:var(--gold);opacity:.45}
+/* labels that carry a box keep their text on the baseline */
+.chk input[type=checkbox],.chip-check input[type=checkbox],.fld.check input[type=checkbox]{margin:0}
+@media (prefers-reduced-motion:reduce){input[type=checkbox],input[type=checkbox]::before{transition:none}}

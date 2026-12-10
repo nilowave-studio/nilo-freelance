@@ -1,0 +1,30 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { extname, join, normalize } from 'node:path';
+import puppeteer from 'puppeteer-core';
+const ROOT='/tmp/sealw2/', PORT=8141;
+const T={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg'};
+const srv=createServer(async(q,r)=>{try{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=join(ROOT,normalize(p));r.writeHead(200,{'content-type':T[extname(f)]||'application/octet-stream'}).end(await readFile(f));}catch{r.writeHead(404).end('nf');}});
+await new Promise(r=>srv.listen(PORT,r));
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars']});
+for (const [w,h,tag] of [[1280,800,'1280'],[390,844,'390']]) {
+  const page=await b.newPage();
+  await page.setViewport({width:w,height:h,deviceScaleFactor:3});
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?sample=ar#/doc/new-invoice`,{waitUntil:'networkidle2'});
+  await new Promise(r=>setTimeout(r,1600));
+  await page.evaluate(()=>{ const c=document.querySelector('input[type=checkbox]'); if(c) c.scrollIntoView({block:'center'}); });
+  await new Promise(r=>setTimeout(r,400));
+  const box2=await page.evaluate(()=>{ const c=document.querySelector('input[type=checkbox]'); const r=c.getBoundingClientRect(); return {x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)}; });
+  const clip={x:Math.max(0,box2.x-150),y:Math.max(0,box2.y-30),width:320,height:90};
+  await page.screenshot({path:`/tmp/chk-${tag}-off.png`,clip});
+  await page.evaluate(()=>{ const c=document.querySelector('input[type=checkbox]'); if(!c.checked) c.click(); });
+  await new Promise(r=>setTimeout(r,350));
+  await page.screenshot({path:`/tmp/chk-${tag}-on.png`,clip});
+  await page.evaluate(()=>{ const c=document.querySelector('input[type=checkbox]'); c.blur(); });
+  await page.keyboard.press('Tab');
+  const foc=await page.evaluate(()=>{ const a=document.activeElement; return a?a.tagName+':'+(a.type||''):'none'; });
+  await page.screenshot({path:`/tmp/chk-${tag}-focus.png`,clip});
+  console.log(tag,'box',JSON.stringify(box2),'active',foc);
+  await page.close();
+}
+await b.close(); srv.close();
