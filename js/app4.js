@@ -18,6 +18,8 @@
   var unlocked = false;
   function lockOverlay() {
     if (unlocked || document.getElementById('lock-ov')) return;
+    /* The sealed vault has its own lock screen; two locks in a row is one too many. */
+    if (window.NiloSeal && window.NiloSeal.isSealed()) return;
     var set = st().settings; if (!set.lock) return;
     var d = document.createElement('div'); d.id = 'lock-ov'; d.className = 'lock-ov';
     d.innerHTML = '<div class="lock-card"><b class="lock-brand">Nilo Freelance</b><p class="muted">' + esc(t('lockedNote')) + '</p>' +

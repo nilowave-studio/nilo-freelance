@@ -57,6 +57,7 @@ a.sf-link small{display:block;font-size:11px;color:var(--mute)}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.cards .card{margin:0}
 .linkcard{display:flex;align-items:center;gap:12px;color:var(--text)}.linkcard h3{margin:0}
+.linkcard .seal-ic{width:24px;height:24px;flex:none;object-fit:contain;-webkit-user-drag:none;user-select:none}
 .grid2{display:grid;gap:14px}@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -496,3 +497,220 @@ body.has-update .tabbar a[href="#/more"]::after,body.has-update .side a[href="#/
 .af-policy a:hover{color:#c9a24b}
 .af-social a:focus-visible,.af-stores a:focus-visible,.af-policy a:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 .afoot{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- v9: sealed vault ---------- */
+/* The vault is the one place in the app that takes the whole screen: no shell,
+   no sidebar, no install banner. Type and colour come from the shared theme
+   (navy ink, gold, Cairo for Arabic, Cormorant for Latin display). */
+body.seal-route .toast,body.seal-route .install-banner,body.seal-route .upd-banner{display:none!important}
+[data-theme=dark] body.seal-route{background:linear-gradient(180deg,#0A0F1A 0%,#070B14 100%);animation:none}
+[data-theme=dark] body.seal-route::after{display:none}
+.seal-page{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;
+  padding:22px 20px 0;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#0A0F1A 0%,#070B14 100%)}
+/* one grain pass over the whole screen: gold flecks, no network request */
+.seal-page::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.55;
+  background-image:url(../img/grain.png);background-size:96px 96px;background-repeat:repeat}
+.seal-top{width:100%;display:flex;justify-content:center;margin-bottom:14px;z-index:2}
+.seal-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+[lang=ar] .seal-brand{font-family:Cairo,sans-serif;letter-spacing:.28em;font-size:12px}
+.seal-steps{display:flex;gap:14px;margin:4px 0 26px;z-index:2}
+.seal-steps i{width:7px;height:7px;transform:rotate(45deg);border-radius:1px;background:color-mix(in srgb,var(--gold) 20%,transparent)}
+.seal-steps i.done{background:color-mix(in srgb,var(--gold) 50%,transparent)}
+.seal-steps i.on{background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 12px color-mix(in srgb,var(--gold) 45%,transparent)}
+.seal-stage{position:relative;z-index:2;width:100%;max-width:420px;margin:auto;padding:8px 0 120px;
+  display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.seal-hero{color:var(--gold);margin-bottom:2px}
+.seal-sigil{width:92px;height:92px;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.seal-sigil.small{width:44px;height:44px}
+.seal-sigil.ok{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gold) 35%,transparent))}
+.seal-page .seal-h1{font-size:34px;line-height:1.15;margin:0;padding:0}
+.seal-page .seal-h1.sm{font-size:28px}
+.seal-page .seal-h1::after{display:none}
+.seal-page a.seal-btn,.seal-page a.seal-btn:hover{color:#0b1220}
+.seal-sub{margin:0;max-width:34ch;color:var(--mute);font-size:15px;line-height:1.6}
+.seal-hint{margin:0;max-width:36ch;color:var(--mute);font-size:12.5px;line-height:1.6}
+.seal-field{display:flex;flex-direction:column;gap:6px;width:100%;text-align:start}
+.seal-label{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+[lang=ar] .seal-label{letter-spacing:.04em;font-size:12.5px;text-transform:none}
+.seal-input{position:relative;display:block;border-bottom:2px solid color-mix(in srgb,var(--gold) 26%,transparent);transition:border-color .25s}
+.seal-input:focus-within{border-color:color-mix(in srgb,var(--gold) 80%,transparent)}
+.seal-input input,.seal-input select{width:100%;background:transparent;border:0;outline:none;color:var(--text);
+  font:inherit;font-size:17px;padding:7px 38px 7px 2px;border-radius:0;min-height:0;box-shadow:none}
+[dir=rtl] .seal-input input,[dir=rtl] .seal-input select{padding:9px 2px 9px 38px}
+.seal-input select{padding-inline-end:24px;appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23C9A24B' stroke-width='1.4' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 2px center;background-size:12px 8px}
+[dir=rtl] .seal-input select{background-position:left 2px center}
+.seal-eye{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:6px 2px;
+  color:var(--gold);cursor:pointer;font:inherit;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+[lang=ar] .seal-eye{letter-spacing:0;text-transform:none;font-size:12.5px}
+.seal-eye:hover{color:var(--gold)}
+.seal-meter-row{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px}
+#seal-meter{display:flex;align-items:center;gap:10px;width:100%}
+.seal-meter{flex:1;height:2px;border-radius:2px;background:color-mix(in srgb,var(--gold) 16%,transparent);overflow:hidden}
+.seal-meter i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 50%,transparent),var(--gold2));transition:width .3s}
+.seal-meter-word{font-size:12px;color:var(--gold);min-width:64px;text-align:end}
+.seal-btn{display:block;width:100%;padding:14px 18px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b1220;text-align:center;text-decoration:none}
+.seal-btn:hover{filter:brightness(1.05)}
+.seal-btn:disabled{opacity:.6;cursor:default}
+.seal-btn.ghost{background:transparent;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--text)}
+.seal-row{display:flex;gap:10px;width:100%}
+.seal-row .seal-btn{flex:1}
+.seal-link{background:none;border:0;padding:4px;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;
+  border-bottom:1px solid transparent}
+.seal-link:hover{color:var(--gold);border-bottom-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.seal-link.faint{color:var(--mute);font-size:12px}
+.seal-quiet{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px;width:100%}
+.seal-rec{display:flex;flex-direction:column;gap:10px;width:100%;border-top:1px solid color-mix(in srgb,var(--gold) 16%,transparent);padding-top:14px}
+.seal-err{min-height:18px;margin:0;font-size:13px;color:var(--warn)}
+.seal-warn{margin:0;font-size:13px;color:var(--warn);max-width:38ch}
+.seal-waves{position:absolute;inset-inline:0;bottom:0;width:100%;height:120px;pointer-events:none;z-index:1}
+.seal-ov{position:fixed;inset:0;z-index:120;background:#070B14;overflow:auto;display:block}
+.seal-ov .seal-page{min-height:100vh;min-height:100dvh;justify-content:center}
+.seal-ov .seal-stage{padding-bottom:40px}
+.seal-ov .seal-waves{height:100px}
+.seal-stage.shake{animation:sealShake .34s ease}
+@keyframes sealShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+/* recovery key as a printed certificate: same block on screen and on paper */
+.seal-cert{width:100%;border-radius:10px;padding:24px 18px 18px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 13%,transparent),color-mix(in srgb,var(--gold) 4%,transparent));
+  box-shadow:0 22px 50px -34px #000, inset 0 1px 0 color-mix(in srgb,var(--gold2) 22%,transparent)}
+.seal-cert-top{color:var(--gold)}
+.seal-cert-title{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+[lang=ar] .seal-cert-title{letter-spacing:.05em;text-transform:none;font-size:12.5px}
+.seal-cert-key{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:ltr}
+.seal-cert-key b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;letter-spacing:.1em;color:var(--gold2)}
+.seal-cert-rule{width:70%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 45%,transparent),transparent)}
+.seal-cert-foot{width:100%;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--gold)}
+.seal-cert-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.seal-confirm{width:100%;display:flex;flex-direction:column;gap:6px;align-items:center}
+.seal-chars{display:flex;gap:18px;direction:ltr;margin-top:4px;padding-top:16px}
+.seal-char{position:relative;display:block;width:44px}
+.seal-char span{position:absolute;top:-15px;inset-inline-start:1px;font-size:10.5px;line-height:1;color:var(--mute)}
+.seal-char input{width:44px;height:28px;background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  border-radius:0;min-height:0;text-align:center;font:inherit;font-size:21px;color:var(--gold2);padding:0 0 2px;outline:none;
+  text-transform:uppercase;box-shadow:none}
+.seal-char input:focus{border-color:var(--gold)}
+.seal-facts{width:100%;display:flex;flex-direction:column;gap:8px;border-block:1px solid color-mix(in srgb,var(--gold) 16%,transparent);padding:12px 0}
+.seal-facts>div{display:flex;justify-content:space-between;font-size:13.5px}
+.seal-facts span{color:var(--mute)}
+.seal-facts b{color:var(--text);font-weight:600}
+/* print: the certificate carries its own ink on white paper */
+.seal-print{max-width:520px;margin:0 auto;padding:28px}
+.seal-print .seal-cert{border-color:#c9a24b;background:none}
+.seal-print .seal-cert-top,.seal-print .seal-cert-title,.seal-print .seal-cert-foot{color:#8a6d2e}
+.seal-print .seal-cert-key b{color:#14213d}
+.seal-print .seal-cert-rule{background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
+@media (max-width:520px){
+  .seal-page{padding:18px 16px 0}
+  .seal-page .seal-h1{font-size:27px}
+  .seal-page .seal-h1.sm{font-size:23px}
+  .seal-sigil{width:76px;height:76px}
+  .seal-stage{padding-bottom:110px;gap:14px}
+  .seal-cert-key b{font-size:14px}
+  .seal-row{flex-direction:column}
+}
+/* ---------- v9 motion ----------
+   One moving idea per screen: the mark draws itself, lands, or comes apart.
+   Everything is transform/opacity on small elements; the Nile drifts behind.
+   Nothing here loads a library, and prefers-reduced-motion turns it all off. */
+.reveal .seal-split{animation:sealPress 1.15s cubic-bezier(.3,.7,.2,1) both}
+@keyframes sealPress{0%{clip-path:inset(100% 0 0 0);opacity:.4;transform:translateY(6px) scale(.97)}
+  70%{opacity:1}100%{clip-path:inset(0 0 0 0);opacity:1;transform:none}}
+.seal-split{position:relative;width:92px;height:92px;color:var(--gold)}
+.seal-split .ha,.seal-split .hb{position:absolute;inset:0;display:block;transition:transform .55s cubic-bezier(.5,0,.3,1),opacity .5s ease}
+.seal-split .ha{clip-path:inset(0 0 50.2% 0)}
+.seal-split .hb{clip-path:inset(49.8% 0 0 0)}
+.seal-unlocking .seal-split .ha{transform:translateY(-18px) rotate(-7deg);opacity:0}
+.seal-unlocking .seal-split .hb{transform:translateY(18px) rotate(7deg);opacity:0}
+.seal-diamond{display:block;width:8px;height:8px;margin:0 auto;transform:rotate(45deg) scale(0);
+  background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:1px;
+  animation:sealDiamond .5s cubic-bezier(.3,1.4,.5,1) .35s both}
+@keyframes sealDiamond{to{transform:rotate(45deg) scale(1)}}
+.seal-input::after{content:'';position:absolute;inset-inline:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);height:2px;bottom:-2px;
+  transform:scaleX(.2);opacity:0;transition:transform .45s ease,opacity .45s ease}
+.seal-input:focus-within::after{transform:scaleX(1);opacity:1}
+.seal-input:focus-within{box-shadow:0 7px 20px -15px var(--gold)}
+.seal-hero.stamp{position:relative;width:92px;height:92px;display:grid;place-items:center;margin-bottom:2px}
+.seal-hero.stamp .seal-sigil{position:relative;z-index:2;animation:sealStamp 1.35s cubic-bezier(.22,1.2,.36,1) both}
+@keyframes sealStamp{0%{transform:scale(2.15) rotate(-4deg);opacity:0}
+  55%{transform:scale(.97);opacity:1}72%{transform:scale(1.02)}100%{transform:scale(1)}}
+.seal-ripple{position:absolute;inset:0;border:1px solid var(--gold);border-radius:50%;opacity:0;
+  animation:sealRipple 1.1s ease-out .55s both}
+.seal-ripple.d2{animation-delay:.72s}
+@keyframes sealRipple{0%{transform:scale(.55);opacity:.55}100%{transform:scale(2.4);opacity:0}}
+.seal-glow{position:absolute;inset:-45%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,color-mix(in srgb,var(--gold) 30%,transparent),transparent 65%);
+  animation:sealGlow 1s ease-out .5s both}
+@keyframes sealGlow{0%{opacity:0;transform:scale(.5)}45%{opacity:.5}100%{opacity:0;transform:scale(1.25)}}
+.seal-h1.rise{animation:sealRise .55s ease .3s both}
+@keyframes sealRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.seal-cert-key i{font-style:normal;display:inline-block;animation:keyIn .2s ease both;animation-delay:calc(var(--i)*18ms)}
+@keyframes keyIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.seal-sweep{position:fixed;inset:0;z-index:130;pointer-events:none;transform:translateX(-100%);
+  background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--gold) 20%,transparent) 46%,
+    color-mix(in srgb,var(--gold2) 38%,transparent) 50%,color-mix(in srgb,var(--gold) 20%,transparent) 54%,transparent 70%);
+  animation:sealSweep .6s cubic-bezier(.4,0,.2,1) both}
+@keyframes sealSweep{to{transform:translateX(100%)}}
+.seal-waves .wv{animation:waveDrift 11s linear infinite}
+@keyframes waveDrift{to{transform:translateX(-1440px)}}
+@media (prefers-reduced-motion:reduce){
+  .reveal .seal-split,.seal-hero.stamp .seal-sigil,.seal-ripple,.seal-glow,.seal-diamond,.seal-h1.rise,
+  .seal-cert-key i,.seal-sweep,.seal-waves .wv,.seal-stage.shake{animation:none!important}
+  .seal-diamond{transform:rotate(45deg) scale(1)}
+  .seal-h1.rise{opacity:1}
+  .seal-cert-key i{opacity:1}
+  .seal-sweep{display:none}
+  .seal-split .ha,.seal-split .hb{transition:none}
+  .seal-unlocking .seal-split .ha,.seal-unlocking .seal-split .hb{opacity:1;transform:none}
+  .seal-input::after,.seal-input:focus-within{box-shadow:none}
+}
+
+/* ---------- Privacy screen ---------- */
+.pv-zero{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+.pv-zero b{font-size:40px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.pv-zero span{color:var(--muted)}
+.pv-verify{border-inline-start:2px solid color-mix(in srgb,var(--gold) 45%,transparent);padding-inline-start:14px;margin:14px 0}
+.pv-verify p{margin:6px 0 0}
+.pv-threats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line,rgba(255,255,255,.08));border-radius:10px;overflow:hidden}
+.pv-th{padding:11px 13px;background:var(--card,rgba(255,255,255,.02));font-size:14px;line-height:1.45}
+.pv-th-h{padding:10px 13px;background:color-mix(in srgb,var(--gold) 12%,transparent);font-weight:700;font-size:13px;letter-spacing:.02em}
+.pv-th.ok::before{content:"✓";color:#6fbf8b;margin-inline-end:8px}
+.pv-th.no::before{content:"✕";color:#c06a5a;margin-inline-end:8px}
+@media (max-width:520px){.pv-th{padding:9px 10px;font-size:12.5px;line-height:1.4}.pv-th-h{padding:8px 10px;font-size:12px}.pv-zero b{font-size:32px}}
+
+/* ---------- Panic veil ---------- */
+.veil-note{margin:0;padding:12px 18px;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--text);font-size:14px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+html.veiled .content{filter:blur(9px) saturate(.15);pointer-events:none;user-select:none}
+html.veiled .tabbar,html.veiled .side,html.veiled .drawer{filter:blur(4px) saturate(.2)}
+html.veiled #install-banner,html.veiled #toast,html.veiled .toast,html.veiled .banner{filter:blur(7px);pointer-events:none}
+html.veiled .panic-btn{color:var(--gold)}
+@media print{html.veiled .content{filter:none}}
+
+.side-panic{margin-inline-start:auto;color:var(--muted)}
+.side-panic:hover{color:var(--gold)}
+
+/* ---------- Client vault card ---------- */
+.sc-chip{display:inline-flex;align-items:center;gap:6px}
+.sc-card .sc-danger{margin-top:14px;padding-top:12px;border-top:1px solid var(--line,rgba(255,255,255,.08))}
+
+.dpa-tbl th{width:34%;text-align:start;vertical-align:top;font-weight:600;background:transparent;color:inherit;border-bottom:1px solid #e6e1d3}
+.dpa-tbl td{background:transparent;color:inherit}
+.dpa-csp{display:inline-block;font-size:10px;line-height:1.5;word-break:break-all;opacity:.8}
+.dpa-sign{display:inline-block;border-bottom:1px solid currentColor;min-width:180px;padding-bottom:2px}
+.p-lead{margin:0 0 14px;opacity:.85}
+
+/* ---------- Export watermark ---------- */
+.wm-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;opacity:.16;z-index:1}
+.wm-row{display:flex;gap:60px;transform:rotate(-24deg) translateX(-40px);white-space:nowrap}
+.wm-row span{font-size:22px;font-weight:700;letter-spacing:.06em;color:#0b1220}
+.paper{position:relative}
+.redact-prices .p-tbl .n b,.redact-prices .p-tot b,.redact-prices .p-totals b{visibility:hidden}
+
+/* ---------- Internal note on print ---------- */
+.p-internal{margin-top:10px;padding:8px 10px;border:1px dashed #b9b09a;border-radius:6px;font-size:9.5pt;color:#3a3327;background:#faf7ef}
+.p-internal small{display:block;font-size:8pt;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}

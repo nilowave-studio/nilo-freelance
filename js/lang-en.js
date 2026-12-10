@@ -37,7 +37,11 @@ NiloI18n.add('en', {
   syncNewer: 'The file is newer than this device. Load it and replace local data?',
   pm_bank: 'Bank transfer / IBAN', pm_other: 'Other', pmDetails: 'Details', addPayMethod: 'Add payment method', freeText: 'Free text',
   taxCountry: 'Country tax preset', noTax: 'No tax', taxPresetNote: 'Typical standard rates. Check your own rules.', template: 'Invoice design', tpl_modern: 'Modern', tpl_classic: 'Classic', tpl_minimal: 'Minimal', accent: 'Accent colour',
-  currencies: 'Currencies', exchangeRates: 'Exchange rates', ratesNote: 'Approximate defaults per 1 USD. Edit any rate, or update online (optional).', ratesUpdated: 'Rates updated', updateRates: 'Update rates online',
+  ratesPaste: 'Enter rates', ratesPasteTitle: 'Exchange rates',
+  ratesPasteLead: 'Paste rates from any source you trust. The app never asks an online service for them.',
+  ratesPasteLabel: 'One line per currency, or JSON', ratesPastePh: 'EGP 50\nSAR 3.75\n{"EUR":0.92}',
+  ratesPasteBad: 'No currency could be read from that text.', ratesPasteOk: 'Rates updated',
+  currencies: 'Currencies', exchangeRates: 'Exchange rates', ratesNote: 'Approximate defaults per 1 USD. Edit any rate, or paste fresh ones.', ratesUpdated: 'Rates updated', updateRates: 'Update rates online',
   ratesOk: 'Rates updated', ratesFail: 'Could not reach the rates service. Your rates are unchanged.',
   goalsTax: 'Goals and tax', goalMonthly: 'Monthly income goal', taxEstRate: 'Tax estimate %', digitsNote: 'Digit style for numbers on screen.',
   importClients: 'Import clients (CSV)', importTx: 'Import transactions (CSV)', imported: 'Imported', importNone: 'Nothing to import', recurringMade: 'Recurring invoices created'

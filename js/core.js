@@ -636,6 +636,33 @@
     return out;
   }
 
+  /* Exchange rates typed or pasted by the user: a JSON object, or one line per
+     currency ("EGP 50", "1 USD = 50 EGP"). Nothing here goes to the network. */
+  function parseRates(text) {
+    var out = {}, t = String(text || '').trim();
+    if (!t) return out;
+    if (t.charAt(0) === '{') {
+      try {
+        var j = JSON.parse(t);
+        Object.keys(j).forEach(function (k) {
+          var v = Number(j[k]);
+          if (/^[A-Za-z]{3}$/.test(k) && v > 0) out[k.toUpperCase()] = v;
+        });
+        return out;
+      } catch (e) { return out; }
+    }
+    t.split(/[\n,;]+/).forEach(function (line) {
+      var codes = line.match(/[A-Za-z]{3}/g) || [];
+      var num = line.match(/[0-9]+(?:[.,][0-9]+)?/);
+      if (!codes.length || !num) return;
+      var v = Number(String(num[0]).replace(',', '.'));
+      if (!(v > 0)) return;
+      var code = (codes.length > 1 ? codes[codes.length - 1] : codes[0]).toUpperCase();
+      out[code] = v;
+    });
+    return out;
+  }
+
   /* PIN lock + encrypted backup (WebCrypto, PBKDF2 + AES-GCM). Works in the browser and in Node >= 19. */
   function u8ToB64(u8) { if (typeof Buffer !== 'undefined') return Buffer.from(u8).toString('base64'); var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
   function b64ToU8(b) { if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(b, 'base64')); var s = atob(b), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
@@ -688,7 +715,9 @@
     if (mode !== 'arabic') return str;
     return String(str).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }).replace(/\./g, '٫').replace(/,/g, '٬');
   }
+  var VEIL = false;
   function formatMoney(amount, currency, lang, digits) {
+    if (VEIL) return '•••';
     var dec = D.DECIMALS && D.DECIMALS[currency] !== undefined ? D.DECIMALS[currency] : 2;
     var n = dec === 0 ? Math.round(Number(amount) || 0) : round2(amount);
     if (lang === 'ar' || lang === 'ur') {
@@ -716,10 +745,10 @@
     generateRecurring: generateRecurring, generateRecurringExpenses: generateRecurringExpenses, monthlyReport: monthlyReport, yearSeries: yearSeries, quarterSummary: quarterSummary, taxEstimate: taxEstimate,
     clientProfit: clientProfit, forecast: forecast, rateCalc: rateCalc, projectPrice: projectPrice, mileageAmount: mileageAmount, calendarEvents: calendarEvents,
     toCSV: toCSV, parseCSV: parseCSV, importClients: importClients, importTransactions: importTransactions, buildXlsx: buildXlsx, crc32: crc32,
-    fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, formatHours: formatHours, validateState: validateState,
+    fillTemplate: fillTemplate, localizeDigits: localizeDigits, formatMoney: formatMoney, setVeil: function (v) { VEIL = !!v; }, isVeil: function () { return VEIL; }, formatHours: formatHours, validateState: validateState,
     txFee: txFee, txNet: txNet, profitDetail: profitDetail, budgetStatus: budgetStatus, workStreak: workStreak, clientPunctuality: clientPunctuality,
     hoursReport: hoursReport, buildICS: buildICS, fxSnapshot: fxSnapshot, fxAt: fxAt, payQr: payQr, portalBuild: portalBuild, portalEncode: portalEncode, portalDecode: portalDecode,
-    importWithPreset: importWithPreset, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON,
+    importWithPreset: importWithPreset, parseRates: parseRates, makeLock: makeLock, checkPin: checkPin, encryptJSON: encryptJSON, decryptJSON: decryptJSON,
     profileOf: profileOf, retainerStatus: retainerStatus, proposalTotals: proposalTotals
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NiloCore = api;

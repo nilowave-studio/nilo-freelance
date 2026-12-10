@@ -20,6 +20,17 @@
   }
   function nd(str) { return C.localizeDigits(String(str), st().settings.digits); }
   function money(a, cur, lang) { return C.formatMoney(a, cur, lang || L(), st().settings.digits); }
+
+  /* ---------- Panic: blind the screen, or lock the vault ---------- */
+  var veiled = false;
+  function panic() {
+    var seal = window.NiloSeal;
+    if (seal && seal.isSealed && seal.isSealed() && !seal.isLocked()) { if (seal.lock) seal.lock(); return; }
+    veiled = !veiled;
+    C.setVeil(veiled);
+    document.documentElement.classList.toggle('veiled', veiled);
+    render();
+  }
   function fmtDate(iso, lang) {
     if (!iso) return '';
     var p = iso.split('-');
@@ -32,7 +43,8 @@
     var s = d.toLocaleDateString((DT.LOCALES[lang || L()] || 'en-US') + '-u-nu-latn', { month: 'long', year: 'numeric' });
     return dl(lang || L(), s);
   }
-  function clientName(id) { var c = S.find('clients', id); return c ? c.name : '—'; }
+  var REDACT_CLIENTS = false;
+  function clientName(id) { var c = S.find('clients', id); if (REDACT_CLIENTS) return c ? '•••' : '—'; return c ? c.name : '—'; }
   function projectName(id) { var p = S.find('projects', id); return p ? p.name : '—'; }
   function catLabel(k) { return I.S['cat_' + k] ? t('cat_' + k) : k; }
   function toast(msg) {
@@ -64,6 +76,8 @@
       calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
       globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
       share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-3.8M8.2 13l7.6 3.8"/>', stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+      lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+      eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
       sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/>'
     }[name] || '';
     return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
@@ -117,6 +131,7 @@ var LOGO = NILO_MARK(30);
     document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
     document.title = 'Nilo Freelance | تطبيق المستقلين: عملاء وفواتير وعروض أسعار';
+    if (NiloUI.refreshInstallBanner) NiloUI.refreshInstallBanner();
   }
 
   function niloFooterRows(ar) {
@@ -150,7 +165,7 @@ var LOGO = NILO_MARK(30);
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="tab' + (k === 'home' ? ' tab-home' : '') + (route === k ? ' active' : '') + '" href="#/' + k + '">' + icon(n[1]) + '<span>' + t(I.S[k + '_s'] ? k + '_s' : k) + '</span></a>';
     }).join('') + '<a class="tab' + (MOBILE_NAV.indexOf(route) < 0 ? ' active' : '') + '" href="#/more">' + icon('more') + '<span>' + t('more') + '</span></a>';
-    return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div></div><nav>' + side + '</nav>' +
+    return '<div class="layout"><aside class="side"><div class="brand">' + LOGO + '<div><b>Nilo Freelance</b><small>Nilowave</small></div><button type="button" class="iconbtn panic-btn side-panic" data-act="panic" aria-label="' + esc(t('panicLabel')) + '" title="' + esc(t('panicLabel')) + '">' + icon(veiled ? 'eye' : 'lock') + '</button></div><nav>' + side + '</nav>' +
       '<div class="side-foot"><div class="sf-label">' + esc(t('sfApps')) + '</div>' +
         '<a class="sf-link" href="https://nilowave.pages.dev/nilo-finishes/" target="_blank" rel="noopener">' + icon('calc') + '<span><b>Nilo Finishes</b><small>' + esc(t('sfFinishesSub')) + '</small></span></a>' +
         '<a class="sf-link" href="https://nilowave.pages.dev/nilo-courses/" target="_blank" rel="noopener">' + icon('play') + '<span><b>Nilo Courses</b><small>' + esc(t('sfCoursesSub')) + '</small></span></a>' +
@@ -160,8 +175,9 @@ var LOGO = NILO_MARK(30);
         '<div class="sf-brand">Nilowave Studio<span class="sf-tag">' + esc(t('tagline')) + '</span></div></div></aside>' +
       '<main class="main"><header class="top"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
       '<a class="iconbtn" href="#/search" aria-label="' + esc(t('search')) + '">' + icon('search') + '</a>' +
+      '<button type="button" class="iconbtn panic-btn" data-act="panic" aria-label="' + esc(t('panicLabel')) + '">' + icon(veiled ? 'eye' : 'lock') + '</button>' +
       '<button type="button" class="iconbtn" data-act="v5-menu" aria-label="' + esc(t('menu')) + '">' + icon('menu') + '</button></header>' +
-      '<div class="content">' + inner + footHtml() + '</div></main>' +
+      (veiled ? '<div class="veil-note">' + esc(t('panicVeiled')) + '</div>' : '') + '<div class="content">' + inner + footHtml() + '</div></main>' +
       '<nav class="tabbar">' + bottom + '</nav>' +
       '<div class="drawer-wrap" id="v5-drawer"><div class="drawer-bg" data-act="v5-menu-close"></div><aside class="drawer">' +
       '<div class="drawer-h"><div class="brand-m">' + LOGO + '<b>Nilo Freelance</b></div><span class="grow"></span>' +
@@ -702,7 +718,10 @@ var LOGO = NILO_MARK(30);
 
   /* More + Settings */
   views.more = function () {
-    var h = '<h1>' + t('more') + '</h1><div class="cards">' + NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
+    var h = '<h1>' + t('more') + '</h1><div class="cards">' +
+      '<a class="card click linkcard" href="#/seal"><img class="seal-ic" src="img/seal-icon.webp" width="24" height="24" alt="">' + '<h3>' + t('sealInMore') + '</h3></a>' +
+      '<a class="card click linkcard" href="#/privacy">' + icon('info') + '<h3>' + t('pvTitle') + '</h3></a>' +
+      NAV.map(function (n) { return n[0]; }).filter(function (k) { return MOBILE_NAV.indexOf(k) < 0; }).map(function (k) {
       var n = NAV.filter(function (x) { return x[0] === k; })[0];
       return '<a class="card click linkcard" href="#/' + k + '">' + icon(n[1]) + '<h3>' + t(k) + '</h3></a>';
     }).join('') + '</div>';
@@ -755,7 +774,7 @@ var LOGO = NILO_MARK(30);
       f(t('baseCurrency'), curSel('baseCurrency', base, true)) +
       '<details class="rates"><summary>' + t('exchangeRates') + '</summary><p class="muted">' + t('ratesNote') + (s.ratesDate ? ' ' + t('ratesUpdated') + ': ' + esc(s.ratesDate) : '') + '</p><div class="rate-grid">' + DT.CURRENCIES.filter(function (c) { return c !== 'USD'; }).map(function (c) {
         return '<label class="rate"><span><bdi dir="ltr">1 USD =</bdi> ' + c + '</span><input name="rate_' + c + '" type="number" min="0" step="any" inputmode="decimal" value="' + esc(s.rates[c] || '') + '"></label>';
-      }).join('') + '</div><button type="button" class="btn ghost small" data-act="rates-live">' + t('updateRates') + '</button></details>' +
+      }).join('') + '</div><button type="button" class="btn ghost small" data-act="rates-paste">' + t('ratesPaste') + '</button></details>' +
       '<div class="card-h"><h3>' + t('goalsTax') + '</h3></div>' +
       '<div class="three">' + f(t('goalMonthly') + ' (' + base + ')', inp('goalMonthly', s.goalMonthly || '', 'number', 'min="0" step="any" inputmode="decimal"')) + f(t('taxEstRate'), inp('taxEstRate', s.taxEstRate, 'number', 'min="0" max="90" step="any" inputmode="decimal"')) + f(t('mileageRate') + ' (' + base + '/km)', inp('mileageRate', s.mileageRate || '', 'number', 'min="0" step="any" inputmode="decimal"')) + '</div>' +
       '<div class="card-h"><h3>' + t('language') + '</h3></div>' +
@@ -769,8 +788,41 @@ var LOGO = NILO_MARK(30);
     return shell('settings', h);
   };
 
+  /* ---------- Privacy screen (#/privacy) ---------- */
+  views.privacy = function () {
+    var seal = window.NiloSeal || null;
+    var sealed = !!(seal && seal.isSealed && seal.isSealed());
+    var locked = !!(seal && seal.isLocked && seal.isLocked());
+    var net = (seal && seal.netAttempts) ? seal.netAttempts().count : 0;
+    var h = '<h1>' + t('pvTitle') + '</h1>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvStateTitle') + '</h3></div><div class="row wrap">' +
+      (sealed ? '<span class="pill">' + (locked ? t('sealLockedShort') : t('sealOpen')) + '</span><a class="btn ghost small" href="#/seal">' + t('sealLockNow') + '</a>'
+              : '<a class="btn ghost small" href="#/seal">' + t('sealInMore') + '</a>') +
+      '</div></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvNetTitle') + '</h3></div>' +
+      '<p class="pv-zero"><b id="pv-net">' + net + '</b> <span>' + esc(t('pvNetCount')) + '</span></p>' +
+      '<p class="muted">' + esc(t('pvNetNote')) + '</p><p class="muted">' + esc(t('pvNetTwo')) + '</p>' +
+      '<div class="pv-verify"><b>' + esc(t('pvVerifyTitle')) + '</b><p class="muted">' + esc(t('pvVerifySteps')) + '</p></div>' +
+      '<div class="row wrap"><button type="button" class="btn ghost small" data-act="pv-csp">' + esc(t('pvCopyCsp')) + '</button></div></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvDataTitle') + '</h3></div>' +
+      '<p class="muted">' + esc(t('pvDataNote')) + '</p>' +
+      '<p class="muted">' + esc(t('pvSize')) + ': <b id="pv-size">' + esc(t('pvDash')) + '</b></p>' +
+      '<div class="row wrap"><button type="button" class="btn ghost small" data-act="backup">' + esc(t('pvExportBackup')) + '</button></div></div>';
+    var pairs = [['pvT1', 'pvN1'], ['pvT2', 'pvN2'], ['pvT3', 'pvN3'], ['pvT4', 'pvN4'], ['pvT5', 'pvN5']];
+    h += '<div class="card"><div class="card-h"><h3>' + t('pvThreatsTitle') + '</h3></div><div class="pv-threats">' +
+      '<div class="pv-th-h">' + esc(t('pvProtects')) + '</div><div class="pv-th-h">' + esc(t('pvNoProtect')) + '</div>' +
+      pairs.map(function (r) { return '<div class="pv-th ok">' + esc(t(r[0])) + '</div><div class="pv-th no">' + esc(t(r[1])) + '</div>'; }).join('') +
+      '</div></div>';
+    h += '<div class="card"><div class="card-h"><h3>' + esc(t('pvDanger')) + '</h3></div><div class="row wrap">' +
+      '<button type="button" class="btn danger" data-act="wipe">' + esc(t('pvWipeAll')) + '</button></div></div>';
+    return shell('privacy', h);
+  };
+
   /* ---------- Router ---------- */
   function render() {
+    /* Sealed and locked: the lock screen owns the window, and the app content
+       is destroyed rather than hidden behind it. */
+    if (window.NiloSeal && window.NiloSeal.gate()) return;
     applyLang();
     var h = location.hash || '#/home';
     var parts = h.replace(/^#\//, '').split('/'), name = parts[0] || 'home', html;
@@ -786,6 +838,15 @@ var LOGO = NILO_MARK(30);
     }
     if (name !== 'doc' && name !== 'print') draftDoc = null;
     if (NiloUI.afterRender) NiloUI.afterRender(name, parts);
+    if (name === 'privacy') {
+      var sizeEl = document.getElementById('pv-size');
+      if (sizeEl && navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) {
+          var b = e.usage || 0;
+          sizeEl.textContent = b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+        }, function () {});
+      }
+    }
   }
 
   function refreshDocTotals() {
@@ -897,11 +958,32 @@ var LOGO = NILO_MARK(30);
     download('nilo-freelance-' + month + '.csv', C.toCSV(rows), 'text/csv;charset=utf-8');
   }
 
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === 'l') { e.preventDefault(); panic(); }
+  });
+  (function () {
+    var n = 0, t0 = 0;
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.brand, .brand-m')) return;
+      var now = Date.now();
+      n = now - t0 < 700 ? n + 1 : 1; t0 = now;
+      if (n >= 3) { n = 0; panic(); }
+    });
+  })();
+
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act]');
     if (!el) { var go = e.target.closest('[data-go]'); if (go) location.hash = go.dataset.go; return; }
     var act = el.dataset.act, id = el.dataset.id, s = st();
     switch (act) {
+      case 'panic': panic(); break;
+      case 'pv-csp': (function () {
+        var m = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+        var txt = m ? m.getAttribute('content') : '';
+        var done = function () { toast(t('pvCopied')); };
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, done);
+        else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); }
+      })(); break;
       case 'new-client': modal(t('newClient'), clientForm(), saveClient()); break;
       case 'edit-client': var c = S.find('clients', id); modal(t('editClient'), clientForm(c), saveClient(c), { onDelete: function () { S.remove('clients', id); render(); } }); break;
       case 'new-project': modal(t('newProject'), projectForm(), saveProject()); break;
@@ -968,13 +1050,19 @@ var LOGO = NILO_MARK(30);
       case 'sample': if ((!s.clients.length && !s.documents.length) || confirm(t('sampleConfirm'))) { var smp = NiloSample.build(L()); smp.settings.theme = s.settings.theme; S.replace(smp); render(); } break;
       case 'pm-add': var fm = document.getElementById('settings-form'); if (fm) collectSettings(fm); s.settings.payMethods.push({ type: 'bank', value: '' }); S.save(); render(); break;
       case 'pm-del': var fm2 = document.getElementById('settings-form'); if (fm2) collectSettings(fm2); s.settings.payMethods.splice(Number(el.dataset.i), 1); S.save(); render(); break;
-      case 'rates-live':
+      case 'rates-paste':
         var fm3 = document.getElementById('settings-form'); if (fm3) collectSettings(fm3);
-        fetch('https://open.er-api.com/v6/latest/USD').then(function (r) { return r.json(); }).then(function (j) {
-          if (!j || !j.rates) throw new Error('bad');
-          DT.CURRENCIES.forEach(function (c) { if (j.rates[c] > 0) s.settings.rates[c] = Number(j.rates[c].toPrecision(6)); });
-          s.settings.ratesDate = C.todayISO(); s.settings.usdRate = s.settings.rates.EGP; S.save(); render(); toast(t('ratesOk'));
-        }).catch(function () { toast(t('ratesFail')); }); break;
+        modal(t('ratesPasteTitle'), '<p class="muted">' + esc(t('ratesPasteLead')) + '</p>' +
+          '<div class="fld"><span>' + esc(t('ratesPasteLabel')) + '</span><textarea name="rates" rows="7" dir="ltr" spellcheck="false" placeholder="' + esc(t('ratesPastePh')) + '"></textarea></div>', function (v) {
+          var got = C.parseRates(v.rates), n = 0;
+          Object.keys(got).forEach(function (c) {
+            if (DT.CURRENCIES.indexOf(c) >= 0 && got[c] > 0) { s.settings.rates[c] = Number(got[c].toPrecision(6)); n++; }
+          });
+          if (!n) return t('ratesPasteBad');
+          s.settings.rates.USD = 1;
+          if (s.settings.rates.EGP) s.settings.usdRate = s.settings.rates.EGP;
+          s.settings.ratesDate = C.todayISO(); S.save(); render(); toast(t('ratesPasteOk') + ': ' + nd(n));
+        }); break;
       case 'add-milestone': draftDoc.schedule = draftDoc.schedule || []; draftDoc.schedule.push({ label: '', percent: draftDoc.schedule.length ? 0 : 30 }); render(); break;
       case 'del-milestone': draftDoc.schedule.splice(Number(el.dataset.i), 1); render(); break;
       case 'wipe': if (confirm(t('wipeConfirm'))) { var e0 = S.emptyState(); e0.settings.lang = s.settings.lang; S.replace(e0); render(); } break;
@@ -988,11 +1076,12 @@ var LOGO = NILO_MARK(30);
   window.NiloUI = NiloUI_ref();
   function NiloUI_ref() {
     return { views: views, acts: {}, shell: shell, modal: modal, f: f, inp: inp, sel: sel, esc: esc, bi: bi, t: t, L: L, isRtl: isRtl, dl: dl, money: money, nd: nd, fmtDate: fmtDate, monthName: monthName,
-      toast: toast, icon: icon, render: render, st: st, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell, dashHooks: dashHooks,
+      toast: toast, icon: icon, render: render, st: st, setRedactClients: function (v) { REDACT_CLIENTS = !!v; }, emptyBox: emptyBox, stat: stat, clientName: clientName, projectName: projectName, download: download, curOpts: curOpts, printShell: printShell, dashHooks: dashHooks,
       langOpts: langOpts, typeLabel: typeLabel, catLabel: catLabel, CATS: function () { return CATS; }, yearChart: yearChart, reportBody: reportBody, clientForm: clientForm, saveClient: saveClient, getDraft: function () { return draftDoc; }, setDraft: function (d) { draftDoc = d; } };
   }
   NiloUI.start = function () {
     S.load().then(function () {
+      if (S.locked && window.NiloSeal && window.NiloSeal.bootGate()) return;
       var q = /[?&]sample=(\w\w)/.exec(location.search);
       if (q) { var sm = NiloSample.build(q[1]); if (/theme=light/.test(location.search)) sm.settings.theme = 'light'; S.replace(sm); }
       var made = C.generateRecurring(S.state, C.todayISO());

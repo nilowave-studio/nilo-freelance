@@ -144,6 +144,18 @@
     return true;
   }
 
+  /* The banner is created when the browser offers an install prompt, which can
+     happen before the saved language is loaded. Redraw it when the app language
+     is applied. */
+  U.refreshInstallBanner = function () {
+    var b = document.getElementById('install-banner');
+    if (!b) return;
+    var txt = b.querySelector('.ib-text');
+    if (txt) txt.innerHTML = '<b>' + esc(t('installApp')) + '</b><small>' + esc(t('installFast')) + '</small>';
+    var now = b.querySelector('[data-act="install-now"]');
+    if (now) now.textContent = t('installNow');
+  };
+
   acts['install-dismiss'] = function () {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (e) {}
     hideBanner();

@@ -19,7 +19,13 @@ const manifest = JSON.parse(readFileSync('manifest.webmanifest', 'utf8'));
 for (const icon of manifest.icons || []) files.push(icon.src);
 for (const css of readdirSync('css').filter((f) => f.endsWith('.css'))) {
   const text = readFileSync(join('css', css), 'utf8');
-  for (const m of text.matchAll(/url\(["']?([^"')]+\.woff2)/g)) files.push(normalize(join('css', m[1])));
+  for (const m of text.matchAll(/url\(["']?([^"')]+\.(?:woff2|png|webp|svg|jpg))/g)) files.push(normalize(join('css', m[1])));
+}
+/* images the JS points at (the vault seal, for one) must be cached too, or the
+   mark is a broken box offline. */
+for (const js of readdirSync('js').filter((f) => f.endsWith('.js'))) {
+  const text = readFileSync(join('js', js), 'utf8');
+  for (const m of text.matchAll(/['"](img\/[^'"]+\.(?:webp|png|svg|jpg))['"]/g)) files.push(m[1]);
 }
 
 const seen = new Set();

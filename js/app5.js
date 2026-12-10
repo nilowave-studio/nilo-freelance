@@ -388,19 +388,13 @@
       });
     });
   }
+  /* Updates are manual on purpose: the app asks the browser for a new version
+     only when the button in Settings is pressed. Everything else the browser
+     does on its own when it loads the app. */
   function initUpdater() {
     if (!('serviceWorker' in navigator) || location.protocol.indexOf('http') !== 0) return;
-    navigator.serviceWorker.getRegistration().then(function (reg) {
-      watchReg(reg);
-      if (reg) reg.update().catch(function () {});
-    }).catch(function () {});
+    navigator.serviceWorker.getRegistration().then(function (reg) { watchReg(reg); }).catch(function () {});
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (refreshing) location.reload(); });
-    setInterval(function () {
-      navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
-    }, 30 * 60 * 1000);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) navigator.serviceWorker.getRegistration().then(function (reg) { if (reg) reg.update().catch(function () {}); }).catch(function () {});
-    });
   }
   var origStart = U.start;
   U.start = function () {

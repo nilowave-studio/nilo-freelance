@@ -1,16 +1,21 @@
 {
-  "name": "nilo-freelance",
-  "version": "9.9.18",
-  "description": "Offline-first freelancer app in Arabic and English. By Nilowave Studio.",
-  "license": "MIT",
-  "scripts": {
-    "test": "node test/core.test.js",
-    "test:e2e": "node test/e2e.js",
-    "serve": "python3 -m http.server 8080",
-    "build": "node tools/version.mjs index.html sw.js js/data.js js/bundle.min.js && node scripts/preflight.mjs",
-    "version": "node tools/version.mjs index.html sw.js js/data.js js/bundle.min.js"
-  },
-  "devDependencies": {
-    "puppeteer-core": "^24.0.0"
-  }
+ "name": "nilo-freelance",
+ "version": "9.9.18",
+ "description": "Offline-first freelancer app in Arabic and English. By Nilowave Studio.",
+ "license": "MIT",
+ "scripts": {
+  "test": "node test/core.test.js",
+  "test:e2e": "node test/e2e.js",
+  "serve": "python3 -m http.server 8080",
+  "build": "node scripts/build-bundle.mjs && node tools/version.mjs index.html sw.js js/data.js js/bundle.min.js && node scripts/preflight.mjs",
+  "build:bundle": "node scripts/build-bundle.mjs",
+  "version": "node tools/version.mjs index.html sw.js js/data.js js/bundle.min.js",
+  "test:smoke": "node test/smoke.mjs",
+  "test:vault": "node test/seal.test.js",
+  "test:vault:e2e": "node test/e2e-seal.mjs"
+ },
+ "devDependencies": {
+  "puppeteer-core": "^24.0.0",
+  "terser": "^5.31.0"
+ }
 }

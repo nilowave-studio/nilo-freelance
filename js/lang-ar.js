@@ -37,7 +37,11 @@ NiloI18n.add('ar', {
   syncNewer: 'الملف أحدث من هذا الجهاز. هل تريد تحميله واستبدال البيانات المحلية؟',
   pm_bank: 'تحويل بنكي / IBAN', pm_other: 'أخرى', pmDetails: 'التفاصيل', addPayMethod: 'إضافة وسيلة دفع', freeText: 'نص حر',
   taxCountry: 'ضريبة البلد الجاهزة', noTax: 'بدون ضريبة', taxPresetNote: 'نسب قياسية شائعة. راجع القواعد في بلدك.', template: 'تصميم الفاتورة', tpl_modern: 'عصري', tpl_classic: 'كلاسيكي', tpl_minimal: 'بسيط', accent: 'اللون المميز',
-  currencies: 'العملات', exchangeRates: 'أسعار الصرف', ratesNote: 'قيم تقريبية لكل 1 دولار. عدّل أي سعر، أو حدّثها من الإنترنت (اختياري).', ratesUpdated: 'تم تحديث الأسعار', updateRates: 'تحديث الأسعار من الإنترنت',
+  ratesPaste: 'إدخال الأسعار', ratesPasteTitle: 'أسعار الصرف',
+  ratesPasteLead: 'الصق الأسعار من أي مصدر تثق فيه. التطبيق مش بيسأل أي خدمة على الإنترنت.',
+  ratesPasteLabel: 'سطر لكل عملة، أو JSON', ratesPastePh: 'EGP 50\nSAR 3.75\n{"EUR":0.92}',
+  ratesPasteBad: 'مفيش عملة مفهومة في النص ده.', ratesPasteOk: 'تم تحديث الأسعار',
+  currencies: 'العملات', exchangeRates: 'أسعار الصرف', ratesNote: 'قيم تقريبية لكل 1 دولار. عدّل أي سعر، أو الصق أسعار محدثة.', ratesUpdated: 'تم تحديث الأسعار', updateRates: 'تحديث الأسعار من الإنترنت',
   ratesOk: 'تم تحديث الأسعار', ratesFail: 'تعذر الوصول إلى خدمة الأسعار. أسعارك لم تتغير.',
   goalsTax: 'الأهداف والضرائب', goalMonthly: 'هدف الدخل الشهري', taxEstRate: 'نسبة تقدير الضريبة %', digitsNote: 'شكل الأرقام على الشاشة.',
   importClients: 'استيراد العملاء (CSV)', importTx: 'استيراد المعاملات (CSV)', imported: 'تم الاستيراد', importNone: 'لا يوجد ما يُستورد', recurringMade: 'تم إنشاء فواتير متكررة'
