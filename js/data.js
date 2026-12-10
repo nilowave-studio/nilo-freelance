@@ -1,6 +1,6 @@
 /* Static data: currencies, default exchange rates, tax presets, languages. No network. */
 (function (root) {
-  var VERSION = '9.9.19+7cfc23c';
+  var VERSION = '9.9.20+4bda569';
   'use strict';
   var LANGS = [
     ['ar', 'العربية', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'],
