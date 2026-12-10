@@ -31,7 +31,7 @@ NiloI18n.add('ar', {
   portfolio: 'معرض الأعمال', profile: 'الملف التعريفي', bio: 'نبذة قصيرة', services: 'الخدمات', onePerLine: 'واحدة في كل سطر', profileNote: 'أنشئ موقعاً بسيطاً من صفحة واحدة بهذه المعلومات. لا يغادر جهازك حتى تنشره بنفسك.',
   workItems: 'نماذج الأعمال', noWork: 'لا توجد أعمال بعد.', testimonials: 'آراء العملاء', noTesti: 'لا توجد آراء بعد.', genSite: 'موقع المعرض', genSiteNote: 'ينشئ ملف HTML واحداً يمكنك استضافته مجاناً في أي مكان.',
   preview: 'معاينة', downloadHtml: 'تحميل HTML', link: 'الرابط', image: 'الصورة', clientName: 'اسم العميل', role: 'المنصب', testimonial: 'الرأي', rating: 'التقييم', contact: 'التواصل', website: 'الموقع',
-  syncTitle: 'مزامنة مع ملفك الخاص', syncNote: 'احتفظ بملف نسخة احتياطية داخل مجلد تزامنه بالفعل (Drive أو Dropbox أو iCloud أو Syncthing). بدون أي خادم.',
+  syncTitle: 'مزامنة مع ملفك الخاص', syncNote: 'احتفظ بملف نسخة احتياطية داخل مجلد تزامنه بالفعل (Drive أو Dropbox أو iCloud أو Syncthing). ومفيش أي حاجة بتسيب جهازك.',
   syncUnsupported: 'هذا المتصفح لا يدعم المزامنة مع ملف. استخدم Chrome أو Edge على الكمبيوتر، أو النسخ الاحتياطي اليدوي.', syncNone: 'غير مربوط', syncLinked: 'مربوط', syncError: 'مشكلة في المزامنة',
   syncCreate: 'إنشاء ملف المزامنة', syncOpen: 'فتح ملف موجود', syncAllow: 'السماح بالوصول', syncSave: 'حفظ الآن', syncLoad: 'تحميل من الملف', syncUnlink: 'فك الربط',
   syncNewer: 'الملف أحدث من هذا الجهاز. هل تريد تحميله واستبدال البيانات المحلية؟',

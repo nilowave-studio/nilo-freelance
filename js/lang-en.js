@@ -31,7 +31,7 @@ NiloI18n.add('en', {
   portfolio: 'Portfolio', profile: 'Profile', bio: 'Short bio', services: 'Services', onePerLine: 'One per line', profileNote: 'Build a simple one-page site from this information. It never leaves your device until you publish it yourself.',
   workItems: 'Work samples', noWork: 'No work samples yet.', testimonials: 'Testimonials', noTesti: 'No testimonials yet.', genSite: 'Portfolio website', genSiteNote: 'Generates one HTML file you can host anywhere for free.',
   preview: 'Preview', downloadHtml: 'Download HTML', link: 'Link', image: 'Image', clientName: 'Client name', role: 'Role', testimonial: 'Testimonial', rating: 'Rating', contact: 'Contact', website: 'Website',
-  syncTitle: 'Sync with your own file', syncNote: 'Keep a backup file in a folder you already sync (Drive, Dropbox, iCloud, Syncthing). No server involved.',
+  syncTitle: 'Sync with your own file', syncNote: 'Keep a backup file in a folder you already sync (Drive, Dropbox, iCloud, Syncthing). Nothing leaves the device.',
   syncUnsupported: 'This browser cannot sync to a file. Use Chrome or Edge on a computer, or use manual backup.', syncNone: 'Not linked', syncLinked: 'Linked', syncError: 'Sync problem',
   syncCreate: 'Create sync file', syncOpen: 'Open existing file', syncAllow: 'Allow access', syncSave: 'Save now', syncLoad: 'Load from file', syncUnlink: 'Unlink',
   syncNewer: 'The file is newer than this device. Load it and replace local data?',
