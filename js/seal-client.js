@@ -222,19 +222,21 @@
 /* ---------- Export sheet: recipient + watermark before any print ---------- */
 (function () {
   'use strict';
-  var U = NiloUI, S = NiloStore, I = NiloI18n;
+  var U = NiloUI, S = NiloStore, I = NiloI18n, DT = NiloData;
   var views = U.views, acts = U.acts, t = U.t, esc = U.esc;
   var KEY = 'nilo.export';
 
   I.add('ar', {
     exTitle: 'التصدير', exTo: 'إلى', exToPh: 'اسم المستلم',
-    exWm: 'علامة مائية باسم المستلم', exPrices: 'إخفاء أسعارك', exClients: 'إخفاء أسماء العملاء التانيين',
+    exWm: 'علامة مائية باسم المستلم', exPrices: 'إخفاء أسعارك', exClients: 'إخفاء أسماء العملاء التانيين', exInternal: 'إخفاء الملاحظات الداخلية',
+    inTitle: 'ملاحظة داخلية', inNote: 'بتتشال تلقائيًا من أي طباعة أو PDF بيطلع للعميل، إلا لو شلت علامة «إخفاء الملاحظات الداخلية» بنفسك.', inPh: 'مثال: العميل ده بيتأخر في الدفع.', inPrintLabel: 'داخلي — متطلعش للعميل',
     exGo: 'طباعة / PDF', exNote: 'العلامة المائية مقفولة على الفواتير والعروض، ومفتوحة على التقارير والكشوف.',
     exCard: 'تصدير مع علامة مائية'
   });
   I.add('en', {
     exTitle: 'Export', exTo: 'To', exToPh: 'Recipient name',
-    exWm: 'Watermark with the recipient name', exPrices: 'Hide your prices', exClients: 'Hide other clients names',
+    exWm: 'Watermark with the recipient name', exPrices: 'Hide your prices', exClients: 'Hide other clients names', exInternal: 'Hide internal notes',
+    inTitle: 'Internal note', inNote: 'Removed from any print or PDF that goes to the client, unless you untick Hide internal notes yourself.', inPh: 'For example: this client pays late.', inPrintLabel: 'Internal — not for the client',
     exGo: 'Print / PDF', exNote: 'The watermark is on by default for invoices and quotes, off for reports and statements.',
     exCard: 'Export with a watermark'
   });
@@ -261,6 +263,12 @@
       h = h.indexOf('</div></div>') >= 0 ? h.replace('</div></div>', wm + '</div></div>') : h + wm;
     }
     if (o.hidePrices) h = h.replace(/class="paper /, 'class="paper redact-prices ');
+    var d = NiloStore.find('documents', id);
+    if (d && d.internalNotes && o.hideInternal === false) {
+      var dlang = (d.lang && DT.LOCALES[d.lang]) ? d.lang : 'en';
+      var blk = '<div class="p-internal"><small>' + esc(I.t('inPrintLabel', dlang)) + '</small><div>' + esc(d.internalNotes).replace(/\n/g, '<br>') + '</div></div>';
+      h = h.replace('<div class="p-foot">', blk + '<div class="p-foot">');
+    }
     return h;
   };
 
@@ -270,7 +278,8 @@
     var wm = !!(document.getElementById('ex-wm') || {}).checked;
     var hp = !!(document.getElementById('ex-prices') || {}).checked;
     var hc = !!(document.getElementById('ex-clients') || {}).checked;
-    writeOpts({ to: to.trim(), wm: wm, hidePrices: hp, hideClients: hc });
+    var hi = !!(document.getElementById('ex-internal') || {}).checked;
+    writeOpts({ to: to.trim(), wm: wm, hidePrices: hp, hideClients: hc, hideInternal: hi });
     location.hash = '#/print/doc/' + id;
   };
 
@@ -288,7 +297,11 @@
       '<input id="ex-wm" type="checkbox"' + (isInv ? ' checked' : '') + '></label></div>' +
       '<div class="two"><label class="fld"><span>' + esc(t('exPrices')) + '</span><input id="ex-prices" type="checkbox"></label>' +
       '<label class="fld"><span>' + esc(t('exClients')) + '</span><input id="ex-clients" type="checkbox"></label></div>' +
+      '<label class="fld"><span>' + esc(t('exInternal')) + '</span><input id="ex-internal" type="checkbox" checked></label>' +
       '<p class="muted">' + esc(t('exNote')) + '</p>' +
+      '<label class="fld"><span>' + esc(t('inTitle')) + '</span>' +
+      '<textarea data-d="internalNotes" rows="2" placeholder="' + esc(t('inPh')) + '">' + esc(d.internalNotes || '') + '</textarea></label>' +
+      '<p class="muted">' + esc(t('inNote')) + '</p>' +
       '<div class="row wrap"><button type="button" class="btn primary" data-act="ex-go" data-id="' + esc(id) + '">' + esc(t('exGo')) + '</button>' +
       (d.clientId ? '<a class="btn ghost small" href="#/print/dpa/' + esc(d.clientId) + '">' + esc(t('dpaAttach')) + '</a>' : '') + '</div></div>';
     return h.indexOf('</div></main>') >= 0 ? h.replace('</div></main>', card + '</div></main>') : h + card;
