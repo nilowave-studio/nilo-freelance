@@ -107,3 +107,17 @@ NiloI18n.add('en', {
   howtoS4: 'Money shows what is due and what is paid, and everything stays on your device.',
   vidNoSupport: 'Your browser cannot play this video.'
 });
+
+/* Home page blocks added after the hero: facts strip, feature cards, privacy, install steps. */
+NiloI18n.add('en', {
+  factsLangs: 'Interface languages', factsCur: 'Currencies in invoices',
+  factsNoAcc: 'No account', factsNoAccL: 'Open and go',
+  factsOffline: 'Offline', factsOfflineL: 'Your data on your device',
+  featKicker: 'What it does',
+  feat1t: 'Quote to invoice', feat1d: 'A quote the client accepted becomes an invoice without retyping, and the numbering keeps itself in order.',
+  feat2t: 'Clients and projects', feat2d: 'Every client has a record, every project carries its time and its costs, and the money meets in one place.',
+  feat3t: 'Income reports', feat3d: 'Income, spending and what is left, month by month, ready to print whenever you need it.',
+  privT: 'Your data stays on your device',
+  privD: 'No account, and your work is saved in the browser on your device. The online rate update is optional and only runs when you ask for it.',
+  instKicker: 'Install in three steps'
+});

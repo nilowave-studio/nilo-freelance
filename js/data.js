@@ -1,6 +1,6 @@
 /* Static data: currencies, default exchange rates, tax presets, languages. No network. */
 (function (root) {
-  var VERSION = '9.9.21+fdc971a';
+  var VERSION = '9.9.21+99c67b1';
   'use strict';
   var LANGS = [
     ['ar', 'العربية', 'rtl'], ['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'],
@@ -17,7 +17,7 @@
   };
   var SYMBOLS = { USD: '$', EUR: '€', GBP: '£', JPY: '¥', CNY: 'CN¥', INR: '₹', KRW: '₩', TRY: '₺', ILS: '₪', NGN: '₦', PHP: '₱', VND: '₫', BRL: 'R$', CAD: 'CA$', AUD: 'A$', NZD: 'NZ$', MXN: 'MX$' };
   var AR_SYMBOLS = { EGP: 'ج.م', USD: '$', SAR: 'ر.س', AED: 'د.إ', QAR: 'ر.ق', KWD: 'د.ك', BHD: 'د.ب', OMR: 'ر.ع', JOD: 'د.أ', EUR: '€', GBP: '£', MAD: 'د.م', TND: 'د.ت', DZD: 'د.ج' };
-  var DECIMALS = { JPY: 0, KRW: 0, VND: 0, IDR: 0, CLP: 0 };
+  var DECIMALS = { JPY: 0, KRW: 0, VND: 0, IDR: 0 };
   /* Typical standard indirect-tax rates. Presets only: the user must check their own situation. */
   var TAX = [
     ['none', '', 0, ''], ['EG', 'VAT', 14, 'EG'], ['SA', 'VAT', 15, 'SA'], ['AE', 'VAT', 5, 'AE'], ['GB', 'VAT', 20, 'GB'],

@@ -741,3 +741,28 @@ input[type=checkbox]:disabled:checked{background:var(--gold);border-color:var(--
 /* labels that carry a box keep their text on the baseline */
 .chk input[type=checkbox],.chip-check input[type=checkbox],.fld.check input[type=checkbox]{margin:0}
 @media (prefers-reduced-motion:reduce){input[type=checkbox],input[type=checkbox]::before{transition:none}}
+
+/* Home blocks between the hero and the tool cards: facts strip, feature cards,
+   privacy block, install steps. Every row uses minmax(0,1fr) so a long word
+   cannot push a card past the screen edge. */
+.nh-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.nh-facts>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;min-width:0}
+.nh-facts b{display:block;color:var(--gold);font-size:21px;font-weight:800;line-height:1.25}
+.nh-facts span{display:block;color:var(--mute);font-size:12.5px;line-height:1.5;margin-top:2px}
+.nh-feat{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
+.nh-fc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.nh-fc .ic{width:22px;height:22px;color:var(--gold);margin-bottom:8px}
+.nh-fc b{display:block;font-size:15px;margin-bottom:4px}
+.nh-fc span{display:block;color:var(--mute);font-size:13px;line-height:1.7}
+.nh-priv{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:16px;background:linear-gradient(180deg,rgba(63,125,140,.12),rgba(11,18,32,0));margin-bottom:18px}
+.nh-priv .ic{flex:0 0 22px;width:22px;height:22px;color:#3F7D8C;margin-top:2px}
+.nh-priv b{display:block;margin-bottom:4px}
+.nh-priv p{margin:0;color:var(--mute);font-size:13px;line-height:1.7}
+.nh-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:18px}
+.nh-st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);min-width:0}
+.nh-st i{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.nh-st b{font-weight:600;font-size:13.5px;line-height:1.6}
+@media(min-width:700px){
+  .nh-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nh-feat,.nh-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

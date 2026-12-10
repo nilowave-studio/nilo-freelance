@@ -180,13 +180,30 @@ function niloEmblem(kind) {
       '<a class="nh-btn nh-ghost" href="#/dashboard">' + esc(t('dashboard')) + '</a></div>' +
       '<a class="dsearch nh-search" href="#/search">' + U.icon('search') + '<span>' + esc(t('homeSearch')) + '</span></a>' +
       '</section>';
-    h += '<div class="nh-stats"><div><b>' + U.nd(D.LANGS.length) + '</b><small>' + esc(t('homeStatLangs')) + '</small></div>' +
-      '<div><b>' + U.nd(D.CURRENCIES.length) + '</b><small>' + esc(t('homeStatCur')) + '</small></div>' +
-      '<div><b>' + U.nd(100) + '%</b><small>' + esc(t('homeStatOff')) + '</small></div></div>';
+    h += '<div class="nh-facts">' +
+      '<div><b>' + U.nd(D.LANGS.length) + '</b><span>' + esc(t('factsLangs')) + '</span></div>' +
+      '<div><b>' + U.nd(D.CURRENCIES.length) + '</b><span>' + esc(t('factsCur')) + '</span></div>' +
+      '<div><b>' + esc(t('factsNoAcc')) + '</b><span>' + esc(t('factsNoAccL')) + '</span></div>' +
+      '<div><b>' + esc(t('factsOffline')) + '</b><span>' + esc(t('factsOfflineL')) + '</span></div>' +
+      '</div>';
     h += '<p class="nh-kicker nh-k2">' + esc(t('homeDaily')) + '</p>' +
       '<div class="cards">' + TOOLS.map(function (c) {
         return '<a class="card click nh-card" href="' + c[0] + '"><div class="linkcard">' + U.icon(c[1]) + '<div><h3>' + esc(t(c[2])) + '</h3><small>' + esc(t(c[3])) + '</small></div></div></a>';
       }).join('') + '</div>';
+    h += '<p class="nh-kicker nh-k2">' + esc(t('featKicker')) + '</p>' +
+      '<div class="nh-feat">' +
+      '<div class="nh-fc">' + U.icon('doc') + '<b>' + esc(t('feat1t')) + '</b><span>' + esc(t('feat1d')) + '</span></div>' +
+      '<div class="nh-fc">' + U.icon('users') + '<b>' + esc(t('feat2t')) + '</b><span>' + esc(t('feat2d')) + '</span></div>' +
+      '<div class="nh-fc">' + U.icon('chart') + '<b>' + esc(t('feat3t')) + '</b><span>' + esc(t('feat3d')) + '</span></div>' +
+      '</div>';
+    h += '<div class="nh-priv">' + U.icon('lock') +
+      '<div><b>' + esc(t('privT')) + '</b><p>' + esc(t('privD')) + '</p></div></div>';
+    h += '<p class="nh-kicker nh-k2">' + esc(t('instKicker')) + '</p>' +
+      '<div class="nh-steps">' +
+      '<div class="nh-st"><i>' + U.nd(1) + '</i><b>' + esc(t('genStep1')) + '</b></div>' +
+      '<div class="nh-st"><i>' + U.nd(2) + '</i><b>' + esc(t('genStep2')) + '</b></div>' +
+      '<div class="nh-st"><i>' + U.nd(3) + '</i><b>' + esc(t('genStep3')) + '</b></div>' +
+      '</div>';
     h += '<footer class="nh-end"><div class="nh-end-brand">' + MARK + '<b>Nilowave Studio</b></div>' +
       '<p class="nh-end-tag">' + esc(t('homeKicker')) + '</p>' +
       '<p class="nh-end-txt">' + esc(t('homeEnd')) + '</p>' +
