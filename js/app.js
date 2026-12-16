@@ -23,13 +23,19 @@
 
   /* ---------- Panic: blind the screen, or lock the vault ---------- */
   var veiled = false;
+  var savedTitle = '';
   function panic() {
     var seal = window.NiloSeal;
     if (seal && seal.isSealed && seal.isSealed() && !seal.isLocked()) { if (seal.lock) seal.lock(); return; }
     veiled = !veiled;
+    /* The tab title names the section, and a tab bar or a screen share shows it even when the
+       screen itself is blind. Keep the exact string and put it back when the veil lifts. */
+    if (veiled) savedTitle = document.title;
     C.setVeil(veiled);
     document.documentElement.classList.toggle('veiled', veiled);
     render();
+    if (veiled) document.title = 'Nilo Freelance';
+    else if (savedTitle) { document.title = savedTitle; savedTitle = ''; }
   }
   function fmtDate(iso, lang) {
     if (!iso) return '';
@@ -130,7 +136,7 @@ var LOGO = NILO_MARK(30);
     document.documentElement.dir = isRtl(s.lang) ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-lang', s.lang);
     document.documentElement.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
-    document.title = t('pageTitle');
+    document.title = C.isVeil() ? 'Nilo Freelance' : t('pageTitle');
     if (NiloUI.refreshInstallBanner) NiloUI.refreshInstallBanner();
   }
 
