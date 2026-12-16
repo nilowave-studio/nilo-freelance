@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 /* One version, written everywhere.
+   ORDER MATTERS: commit the source change first, then run this, then commit the built files.
+   The stamp is the commit that carries the change, so a version number on screen always names
+   the commit a bug report should look at. Running it before the commit stamps the commit before
+   it, and the number then points at code that does not have the change.
    Source of truth: package.json version + the short commit hash of the build.
    Writes it into: every ?v= query string, the visible footer, the app's own
    VERSION constant, and the service-worker cache name. Run before publishing. */
