@@ -1078,7 +1078,12 @@ var LOGO = NILO_MARK(30);
       case 'csv': csvReport(); break;
       case 'print-report': location.hash = '#/print/report/' + (views._month || C.todayISO().slice(0, 7)); break;
       case 'rm-logo': s.settings.logo = ''; S.save(); render(); break;
-      case 'backup': download('nilo-freelance-backup-' + C.todayISO() + '.json', JSON.stringify(s, null, 2), 'application/json'); break;
+      case 'backup':
+        var sealedNow = !!(window.NiloSeal && window.NiloSeal.isSealed && window.NiloSeal.isSealed());
+        modal(t('backupWarnTitle'), '<p class="muted">' + esc(t('backupWarn') + (sealedNow ? ' ' + t('backupWarnSealed') : '')) + '</p>',
+          function () { download('nilo-freelance-backup-' + C.todayISO() + '.json', JSON.stringify(s, null, 2), 'application/json'); },
+          { submitLabel: t('backupDownload') });
+        break;
       case 'sample': if ((!s.clients.length && !s.documents.length) || confirm(t('sampleConfirm'))) { var smp = NiloSample.build(L()); smp.settings.theme = s.settings.theme; S.replace(smp); render(); } break;
       case 'pm-add': var fm = document.getElementById('settings-form'); if (fm) collectSettings(fm); s.settings.payMethods.push({ type: 'bank', value: '' }); S.save(); render(); break;
       case 'pm-del': var fm2 = document.getElementById('settings-form'); if (fm2) collectSettings(fm2); s.settings.payMethods.splice(Number(el.dataset.i), 1); S.save(); render(); break;

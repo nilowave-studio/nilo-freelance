@@ -20,7 +20,7 @@ NiloI18n.add('zh', {
   business: '业务资料', businessName: '业务名称 / 你的名字', logo: '标志', chooseLogo: '选择图片', removeLogo: '移除', language: '语言', appLanguage: '应用语言', digits: '数字样式', digitsLatin: '1 2 3',
   digitsArabic: '١ ٢ ٣', usdRate: '美元汇率', baseCurrency: '报表货币', defaults: '默认值', defaultTax: '默认税率 %', defaultDue: '付款期限(天)', invoicePrefix: '发票前缀', quotePrefix: '报价前缀',
   defaultNotes: '默认备注', theme: '主题', dark: '深色', light: '浅色', data: '你的数据', dataNote: '你的所有数据只保存在这台设备上。没有服务器,无需账号。请定期备份。',
-  backup: '备份(JSON)', restore: '恢复备份', restoreOk: '备份已恢复', restoreBad: '文件无效', restoreConfirm: '这将替换当前所有数据。继续吗?', sampleData: '加载示例数据',
+  backup: '备份(未加密文件)', backupWarnTitle: '下载备份之前', backupWarn: '这个备份是普通 JSON 文件，未加密。任何拿到文件的人都能读取。', backupWarnSealed: '保险库保护应用内的数据，不保护这个文件。', backupDownload: '下载文件', restore: '恢复备份', restoreOk: '备份已恢复', restoreBad: '文件无效', restoreConfirm: '这将替换当前所有数据。继续吗?', sampleData: '加载示例数据',
   sampleConfirm: '这将用示例数据替换你当前的数据。继续吗?', wipe: '清除所有数据', wipeConfirm: '这将永久清除所有内容。继续吗?', saved: '已保存', about: '关于',
   aboutText: '由 Nilowave Studio 为自由职业者打造的免费应用，依据 Nilowave Studio 许可证使用。离线可用，不向任何地方发送数据。', installHint: '通过浏览器菜单安装(添加到主屏幕)。', offlineReady: '已可离线使用',
   welcomeTitle: '欢迎使用 Nilo Freelance', welcomeText: '先在设置中填写你的业务信息,然后添加客户。或试试示例数据。', goSettings: '打开设置', duplicate: '复制', print: '打印', back: '返回',
