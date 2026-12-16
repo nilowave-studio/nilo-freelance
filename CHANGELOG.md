@@ -1,6 +1,6 @@
 # Changelog
 
-## 9.10.0 (unreleased, sealed branch)
+## 9.10.0 - 2026-12-16
 - **Sealed vault (first slice).** One passphrase wraps a random AES-256-GCM data key; the whole app state is encrypted on the device with that key, which lives in memory only. 600,000-iteration PBKDF2-SHA256 derivation, a 24-character recovery key shown once at setup (with a printable card), and an auto-lock on idle or after the tab has been hidden for 30 seconds. Turning it on removes the plaintext localStorage copy and keeps every later save encrypted.
 - Sealing is a setup screen (`#/seal`, linked from More); the lock is an overlay that destroys the app DOM instead of hiding it, and the lock screen speaks the language the vault was sealed in.
 - Audit log: an append-only SHA-256 hash chain (seal on/off, unlock, lock, exports, deletes) with a "verify the chain" check in the vault core.
