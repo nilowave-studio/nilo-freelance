@@ -5,14 +5,16 @@
  "license": "SEE LICENSE IN LICENSE",
  "scripts": {
   "test": "node test/core.test.js",
-  "test:e2e": "node test/e2e.js",
   "serve": "python3 -m http.server 8080",
   "build": "node scripts/build-bundle.mjs && node tools/version.mjs index.html sw.js js/data.js js/bundle.min.js && node scripts/preflight.mjs",
   "build:bundle": "node scripts/build-bundle.mjs",
   "version": "node tools/version.mjs index.html sw.js js/data.js js/bundle.min.js",
   "test:smoke": "node test/smoke.mjs",
   "test:vault": "node test/seal.test.js",
-  "test:vault:e2e": "node test/e2e-seal.mjs"
+  "test:vault:e2e": "node test/e2e-seal.mjs",
+  "test:client": "node test/client-package.mjs",
+  "test:deadends": "node test/e2e-deadends.js",
+  "test:all": "node test/core.test.js && node test/seal.test.js && node test/client-package.mjs && node test/smoke.mjs && node test/e2e-deadends.js && node test/e2e-seal.mjs"
  },
  "devDependencies": {
   "puppeteer-core": "^24.0.0",
