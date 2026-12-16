@@ -209,6 +209,8 @@
     encryptState: encryptState, decryptState: decryptState,
     auditAppend: auditAppend, auditVerify: auditVerify,
     netAttempts: function () { return { count: net.attempts.length, list: net.attempts.slice() }; },
+    purgeTemp: purgeTemp,
+    trackUrl: trackUrl,
     isSealed: function () { return V.sealed; },
     isLocked: function () { return V.sealed && !V.unlocked; },
     lock: function () { lockNow(); },
@@ -417,6 +419,29 @@
     setTimeout(done, 620);
   }
 
+  /* The page going away is the last moment the app can drop what it made. */
+  try { window.addEventListener('pagehide', function () { try { purgeTemp(); } catch (e) {} }); } catch (e) {}
+
+  /* ---------- temporary plaintext the app itself created ---------- */
+  var temp = { urls: [], secret: '' };
+  function trackUrl(u) { if (u) temp.urls.push(u); }
+  function clearClipboardIf(sec) {
+    if (!sec || !navigator.clipboard || !navigator.clipboard.readText) return;
+    navigator.clipboard.readText().then(function (cur) {
+      if (cur === sec) navigator.clipboard.writeText('').catch(function () {});
+    }).catch(function () {});
+  }
+  function purgeTemp() {
+    temp.urls.splice(0).forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} });
+    var sec = temp.secret; temp.secret = '';
+    clearClipboardIf(sec);
+    try {
+      Array.prototype.forEach.call(document.querySelectorAll('input, textarea'), function (el) {
+        if (el.type !== 'hidden') el.value = '';
+      });
+    } catch (e) {}
+  }
+
   function lockNow() {
     if (!V.sealed || !V.unlocked) return;
     try { S.flush(); } catch (e) {}
@@ -424,6 +449,7 @@
     V.key = null; V.unlocked = false;
     S.locked = true; S.seal = null;
     S.state = S.emptyState();
+    purgeTemp();
     clearTimeout(V.timer);
     paintLock();
   }
@@ -592,6 +618,7 @@
       btn.textContent = t('sealCopied');
       setTimeout(function () { btn.textContent = was; }, 1600);
     }
+    temp.secret = text;
     if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done).catch(done); return; }
     var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); } catch (e) {}
