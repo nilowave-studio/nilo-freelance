@@ -837,7 +837,7 @@ var LOGO = NILO_MARK(30);
       '<div class="pv-verify"><b>' + esc(t('pvVerifyTitle')) + '</b><p class="muted">' + esc(t('pvVerifySteps')) + '</p></div>' +
       '<div class="row wrap"><button type="button" class="btn ghost small" data-act="pv-csp">' + esc(t('pvCopyCsp')) + '</button></div></div>';
     h += '<div class="card"><div class="card-h"><h3>' + t('pvDataTitle') + '</h3></div>' +
-      '<p class="muted">' + esc(t('pvDataNote')) + '</p>' +
+      '<p class="muted">' + esc(t(sealed ? 'pvDataNoteSealed' : 'pvDataNote')) + '</p>' +
       '<p class="muted">' + esc(t('pvSize')) + ': <b id="pv-size">' + esc(t('pvDash')) + '</b></p>' +
       '<div class="row wrap"><button type="button" class="btn ghost small" data-act="backup">' + esc(t('pvExportBackup')) + '</button></div></div>';
     var pairs = [['pvT1', 'pvN1'], ['pvT2', 'pvN2'], ['pvT3', 'pvN3'], ['pvT4', 'pvN4'], ['pvT5', 'pvN5']];
