@@ -760,13 +760,15 @@ input[type=checkbox]:disabled:checked{background:var(--gold);border-color:var(--
 .nh-priv .ic{flex:0 0 22px;width:22px;height:22px;color:#3F7D8C;margin-top:2px}
 .nh-priv b{display:block;margin-bottom:4px}
 .nh-priv p{margin:0;color:var(--mute);font-size:13px;line-height:1.7}
-.nh-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:18px}
-.nh-st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);min-width:0}
+.nh-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:18px;position:relative}
+.nh-st{display:flex;gap:12px;align-items:flex-start;border:0;border-radius:0;padding:0;background:none;min-width:0;position:relative}
+.nh-st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:13px;top:28px;bottom:-14px;width:2px;border-radius:1px;background:linear-gradient(180deg,rgba(201,162,75,.55),rgba(201,162,75,.18))}
 .nh-st i{flex:0 0 26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
 .nh-st b{font-weight:600;font-size:13.5px;line-height:1.6}
 @media(min-width:700px){
   .nh-facts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .nh-feat,.nh-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .nh-st:not(:last-child)::after{inset-inline-start:28px;inset-inline-end:-14px;top:13px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,rgba(201,162,75,.55),rgba(201,162,75,.18))}
 }
 /* How-to section: silent demo with on-screen captions + chapters that seek.
    Drop-in block, same file for all four apps (class names are prefixed ht-). */
