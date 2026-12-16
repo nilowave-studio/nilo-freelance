@@ -1,5 +1,5 @@
 /* Italiano */
-NiloI18n.add('it', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('it', {
   appName: 'Nilo Freelance', tagline: 'Dalla terra del Nilo al mondo', dashboard: 'Pannello', clients: 'Clienti', projects: 'Progetti', documents: 'Preventivi e fatture', time: 'Tempo', money: 'Entrate e uscite', reports: 'Report', settings: 'Impostazioni',
   more: 'Altro', documents_s: 'Fatture', money_s: 'Soldi', add: 'Aggiungi', save: 'Salva', cancel: 'Annulla', delete: 'Elimina', edit: 'Modifica', close: 'Chiudi', search: 'Cerca', none: 'Nessuno', all: 'Tutti',
   confirmDelete: 'Eliminare? L\'azione non può essere annullata.', name: 'Nome', email: 'Email', phone: 'Telefono', address: 'Indirizzo', company: 'Azienda', notes: 'Note', taxId: 'Partita IVA', currency: 'Valuta',
@@ -106,7 +106,7 @@ NiloI18n.add('it', {
   homeEnd: 'Da Nilowave Studio. Strumenti pratici, fatti bene, che funzionano offline e senza registrazione.', homeVisit: 'Visita Nilowave', homeAbout: 'Lo studio'
 });
 
-NiloI18n.add('it', { source: "Canale di acquisizione", srcUnknown: "Non impostato", srcReferral: "Passaparola", srcSocial: "Social media", srcPlatform: "Piattaforma freelance", srcOutreach: "Contatto diretto", srcReturning: "Cliente abituale", srcOther: "Altro", byChannel: "Entrate per canale di acquisizione",   pvTitle: 'Privacy',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('it', { source: "Canale di acquisizione", srcUnknown: "Non impostato", srcReferral: "Passaparola", srcSocial: "Social media", srcPlatform: "Piattaforma freelance", srcOutreach: "Contatto diretto", srcReturning: "Cliente abituale", srcOther: "Altro", byChannel: "Entrate per canale di acquisizione",   pvTitle: 'Privacy',
   pvStateTitle: 'Stato',
   pvNetTitle: 'Rete',
   pvNetCount: 'Tentativi di rete in questa sessione',

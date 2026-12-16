@@ -1,5 +1,5 @@
 /* Español */
-NiloI18n.add('es', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('es', {
   appName: 'Nilo Freelance', tagline: 'De la tierra del Nilo al mundo', dashboard: 'Panel', clients: 'Clientes', projects: 'Proyectos', documents: 'Presupuestos y facturas', time: 'Tiempo', money: 'Ingresos y gastos', reports: 'Informes', settings: 'Ajustes',
   more: 'Más', documents_s: 'Facturas', money_s: 'Dinero', add: 'Añadir', save: 'Guardar', cancel: 'Cancelar', delete: 'Eliminar', edit: 'Editar', close: 'Cerrar', search: 'Buscar', none: 'Ninguno', all: 'Todo',
   confirmDelete: '¿Eliminar? No se puede deshacer.', name: 'Nombre', email: 'Correo', phone: 'Teléfono', address: 'Dirección', company: 'Empresa', notes: 'Notas', taxId: 'ID fiscal', currency: 'Moneda',
@@ -69,7 +69,7 @@ NiloI18n.add('es', {
 });
 
 /* v3 strings. */
-NiloI18n.add('es', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('es', {
   pinLock: 'Bloqueo con PIN', pinSetup: 'Configurar PIN', pinEnter: 'Introduce tu PIN', pinWrong: 'PIN incorrecto, inténtalo de nuevo', pinSet: 'Bloqueo activado', pinRemove: 'Quitar PIN',
   pinNote: 'Bloquea la app en este dispositivo y cifra las copias de seguridad con tu PIN. Si lo olvidas, los datos de este dispositivo no se pueden recuperar.',
   encryptedBackup: 'Copia cifrada', encBackupNote: 'Un archivo de copia que solo tu PIN puede abrir.', backupEncrypted: 'Descargar copia cifrada', restoreEncrypted: 'Restaurar copia cifrada',
@@ -115,7 +115,7 @@ NiloI18n.add('es', {
   noProject: 'Sin proyecto (general)', noClientOpt: 'Sin cliente'
 });
 
-NiloI18n.add('es', { source: "Canal de captación", srcUnknown: "Sin definir", srcReferral: "Referencia", srcSocial: "Redes sociales", srcPlatform: "Plataforma freelance", srcOutreach: "Contacto directo", srcReturning: "Cliente recurrente", srcOther: "Otro", byChannel: "Ingresos por canal de captación",   pvTitle: 'Privacidad',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('es', { source: "Canal de captación", srcUnknown: "Sin definir", srcReferral: "Referencia", srcSocial: "Redes sociales", srcPlatform: "Plataforma freelance", srcOutreach: "Contacto directo", srcReturning: "Cliente recurrente", srcOther: "Otro", byChannel: "Ingresos por canal de captación",   pvTitle: 'Privacidad',
   pvStateTitle: 'Estado',
   pvNetTitle: 'Red',
   pvNetCount: 'Intentos de red en esta sesión',

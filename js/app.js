@@ -132,6 +132,9 @@ var LOGO = NILO_MARK(30);
 
   function applyLang() {
     var s = st().settings;
+    /* Remembered outside IndexedDB so the next cold start can pick the language
+       before the app state exists (boot.js reads this key synchronously). */
+    try { localStorage.setItem('nilo-freelance-lang', s.lang || 'ar'); } catch (e) {}
     document.documentElement.lang = s.lang;
     document.documentElement.dir = isRtl(s.lang) ? 'rtl' : 'ltr';
     document.documentElement.setAttribute('data-lang', s.lang);
@@ -766,6 +769,7 @@ var LOGO = NILO_MARK(30);
     S_NUM.forEach(function (k) { if (fd.has(k)) s[k] = Number(fd.get(k)) || 0; });
     DT.CURRENCIES.forEach(function (c) { if (fd.has('rate_' + c)) { var v = Number(fd.get('rate_' + c)); if (v > 0) s.rates[c] = v; } });
     s.rates.USD = 1; s.usdRate = s.rates.EGP || s.usdRate;
+    try { localStorage.setItem('nilo-freelance-lang', s.lang || 'ar'); } catch (e) {}
     if (fd.has('pm_count')) { var pm = []; for (var i = 0; i < Number(fd.get('pm_count')); i++) if (fd.has('pm_type_' + i)) pm.push({ type: fd.get('pm_type_' + i), value: fd.get('pm_value_' + i) || '', link: fd.get('pm_link_' + i) || '' }); s.payMethods = pm; }
     S.save();
   }

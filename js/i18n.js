@@ -183,4 +183,7 @@
   function isRTL(lang) { return !!RTL[lang]; }
   var api = { S: S, X: X, add: add, t: t, has: has, allKeys: allKeys, isRTL: isRTL };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NiloI18n = api;
+  /* Dictionaries that ran before this file did (the chosen language is loaded
+     during parse so the first render is already in it) wait here. */
+  if (root.__niloPendingLangs) { root.__niloPendingLangs.forEach(function (p) { add(p[0], p[1]); }); root.__niloPendingLangs = null; }
 })(typeof self !== 'undefined' ? self : (typeof globalThis !== 'undefined' ? globalThis : this));

@@ -1,5 +1,5 @@
 /* 中文 */
-NiloI18n.add('zh', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('zh', {
   appName: 'Nilo Freelance', tagline: '从尼罗河畔走向世界', dashboard: '工作台', clients: '客户', projects: '项目', documents: '报价与发票', time: '时间', money: '收支', reports: '报表', settings: '设置',
   more: '更多', documents_s: '发票', money_s: '资金', add: '添加', save: '保存', cancel: '取消', delete: '删除', edit: '编辑', close: '关闭', search: '搜索', none: '无', all: '全部',
   confirmDelete: '确定删除吗?此操作无法撤销。', name: '姓名', email: '邮箱', phone: '电话', address: '地址', company: '公司', notes: '备注', taxId: '税号', currency: '货币',
@@ -106,7 +106,7 @@ NiloI18n.add('zh', {
   homeEnd: '来自 Nilowave Studio。用心打造的实用工具,离线可用,无需注册。', homeVisit: '访问 Nilowave', homeAbout: '关于工作室'
 });
 
-NiloI18n.add('zh', { source: "获客渠道", srcUnknown: "未设置", srcReferral: "推荐介绍", srcSocial: "社交媒体", srcPlatform: "自由职业平台", srcOutreach: "主动联系", srcReturning: "回头客", srcOther: "其他", byChannel: "按获客渠道划分的收入",   pvTitle: '隐私',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('zh', { source: "获客渠道", srcUnknown: "未设置", srcReferral: "推荐介绍", srcSocial: "社交媒体", srcPlatform: "自由职业平台", srcOutreach: "主动联系", srcReturning: "回头客", srcOther: "其他", byChannel: "按获客渠道划分的收入",   pvTitle: '隐私',
   pvStateTitle: '状态',
   pvNetTitle: '网络',
   pvNetCount: '本次会话的网络请求次数',

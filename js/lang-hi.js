@@ -1,5 +1,5 @@
 /* हिन्दी */
-NiloI18n.add('hi', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('hi', {
   appName: 'Nilo Freelance', tagline: 'नील की धरती से पूरी दुनिया तक', dashboard: 'डैशबोर्ड', clients: 'क्लाइंट', projects: 'प्रोजेक्ट', documents: 'कोटेशन और इनवॉइस', time: 'समय', money: 'आय और खर्च', reports: 'रिपोर्ट', settings: 'सेटिंग्स',
   more: 'और', documents_s: 'इनवॉइस', money_s: 'पैसा', add: 'जोड़ें', save: 'सहेजें', cancel: 'रद्द करें', delete: 'हटाएँ', edit: 'बदलें', close: 'बंद करें', search: 'खोजें', none: 'कोई नहीं', all: 'सभी',
   confirmDelete: 'क्या हटाना है? इसे वापस नहीं किया जा सकता।', name: 'नाम', email: 'ईमेल', phone: 'फ़ोन', address: 'पता', company: 'कंपनी', notes: 'नोट्स', taxId: 'टैक्स आईडी', currency: 'मुद्रा',
@@ -69,7 +69,7 @@ NiloI18n.add('hi', {
 });
 
 /* v3 strings. */
-NiloI18n.add('hi', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('hi', {
   pinLock: 'पिन लॉक', pinSetup: 'पिन सेट करें', pinEnter: 'अपना पिन दर्ज करें', pinWrong: 'गलत पिन, फिर कोशिश करें', pinSet: 'पिन लॉक चालू है', pinRemove: 'पिन हटाएं',
   pinNote: 'इस डिवाइस पर ऐप लॉक करता है और आपके पिन से बैकअप एन्क्रिप्ट करता है। भूल जाने पर इस डिवाइस का डेटा वापस नहीं मिल सकता।',
   encryptedBackup: 'एन्क्रिप्टेड बैकअप', encBackupNote: 'ऐसी बैकअप फाइल जिसे केवल आपका पिन खोल सकता है।', backupEncrypted: 'एन्क्रिप्टेड बैकअप डाउनलोड करें', restoreEncrypted: 'एन्क्रिप्टेड बैकअप पुनर्स्थापित करें',
@@ -115,7 +115,7 @@ NiloI18n.add('hi', {
   noProject: 'बिना प्रोजेक्ट (सामान्य)', noClientOpt: 'बिना ग्राहक'
 });
 
-NiloI18n.add('hi', { source: "ग्राहक प्राप्ति चैनल", srcUnknown: "तय नहीं", srcReferral: "रेफ़रल", srcSocial: "सोशल मीडिया", srcPlatform: "फ़्रीलांस प्लेटफ़ॉर्म", srcOutreach: "सीधा संपर्क", srcReturning: "लौटा हुआ ग्राहक", srcOther: "अन्य", byChannel: "प्राप्ति चैनल के अनुसार आय",   pvTitle: 'निजता',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('hi', { source: "ग्राहक प्राप्ति चैनल", srcUnknown: "तय नहीं", srcReferral: "रेफ़रल", srcSocial: "सोशल मीडिया", srcPlatform: "फ़्रीलांस प्लेटफ़ॉर्म", srcOutreach: "सीधा संपर्क", srcReturning: "लौटा हुआ ग्राहक", srcOther: "अन्य", byChannel: "प्राप्ति चैनल के अनुसार आय",   pvTitle: 'निजता',
   pvStateTitle: 'स्थिति',
   pvNetTitle: 'नेटवर्क',
   pvNetCount: 'इस सत्र में नेटवर्क प्रयास',

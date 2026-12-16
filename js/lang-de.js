@@ -1,5 +1,5 @@
 /* Deutsch */
-NiloI18n.add('de', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('de', {
   appName: 'Nilo Freelance', tagline: 'Aus dem Land des Nils in die Welt', dashboard: 'Übersicht', clients: 'Kunden', projects: 'Projekte', documents: 'Angebote und Rechnungen', time: 'Zeit', money: 'Einnahmen und Ausgaben', reports: 'Berichte', settings: 'Einstellungen',
   more: 'Mehr', documents_s: 'Rechnungen', money_s: 'Geld', add: 'Hinzufügen', save: 'Speichern', cancel: 'Abbrechen', delete: 'Löschen', edit: 'Bearbeiten', close: 'Schließen', search: 'Suchen', none: 'Keine', all: 'Alle',
   confirmDelete: 'Wirklich löschen? Das lässt sich nicht rückgängig machen.', name: 'Name', email: 'E-Mail', phone: 'Telefon', address: 'Adresse', company: 'Firma', notes: 'Notizen', taxId: 'Steuernummer', currency: 'Währung',
@@ -69,7 +69,7 @@ NiloI18n.add('de', {
 });
 
 /* v3 strings. */
-NiloI18n.add('de', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('de', {
   pinLock: 'PIN-Sperre', pinSetup: 'PIN festlegen', pinEnter: 'PIN eingeben', pinWrong: 'Falsche PIN, erneut versuchen', pinSet: 'PIN-Sperre aktiv', pinRemove: 'PIN entfernen',
   pinNote: 'Sperrt die App auf diesem Gerät und verschlüsselt Backups mit Ihrer PIN. Wenn Sie sie vergessen, können die Daten auf diesem Gerät nicht wiederhergestellt werden.',
   encryptedBackup: 'Verschlüsseltes Backup', encBackupNote: 'Eine Backup-Datei, die nur Ihre PIN öffnen kann.', backupEncrypted: 'Verschlüsseltes Backup laden', restoreEncrypted: 'Verschlüsseltes Backup wiederherstellen',
@@ -115,7 +115,7 @@ NiloI18n.add('de', {
   noProject: 'Kein Projekt (allgemein)', noClientOpt: 'Kein Kunde'
 });
 
-NiloI18n.add('de', { source: "Akquisekanal", srcUnknown: "Nicht angegeben", srcReferral: "Empfehlung", srcSocial: "Soziale Medien", srcPlatform: "Freelance-Plattform", srcOutreach: "Direktansprache", srcReturning: "Stammkunde", srcOther: "Sonstiges", byChannel: "Einnahmen nach Akquisekanal",   pvTitle: 'Privatsphäre',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('de', { source: "Akquisekanal", srcUnknown: "Nicht angegeben", srcReferral: "Empfehlung", srcSocial: "Soziale Medien", srcPlatform: "Freelance-Plattform", srcOutreach: "Direktansprache", srcReturning: "Stammkunde", srcOther: "Sonstiges", byChannel: "Einnahmen nach Akquisekanal",   pvTitle: 'Privatsphäre',
   pvStateTitle: 'Status',
   pvNetTitle: 'Netzwerk',
   pvNetCount: 'Netzwerkversuche in dieser Sitzung',

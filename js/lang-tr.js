@@ -1,5 +1,5 @@
 /* Türkçe */
-NiloI18n.add('tr', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('tr', {
   appName: 'Nilo Freelance', tagline: 'Nil diyarından dünyaya', dashboard: 'Panel', clients: 'Müşteriler', projects: 'Projeler', documents: 'Teklif ve faturalar', time: 'Zaman', money: 'Gelir ve giderler', reports: 'Raporlar', settings: 'Ayarlar',
   more: 'Daha fazla', documents_s: 'Faturalar', money_s: 'Para', add: 'Ekle', save: 'Kaydet', cancel: 'İptal', delete: 'Sil', edit: 'Düzenle', close: 'Kapat', search: 'Ara', none: 'Yok', all: 'Tümü',
   confirmDelete: 'Silinsin mi? Bu işlem geri alınamaz.', name: 'Ad', email: 'E-posta', phone: 'Telefon', address: 'Adres', company: 'Şirket', notes: 'Notlar', taxId: 'Vergi no', currency: 'Para birimi',
@@ -69,7 +69,7 @@ NiloI18n.add('tr', {
 });
 
 /* v3 strings. */
-NiloI18n.add('tr', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('tr', {
   pinLock: 'PIN kilidi', pinSetup: 'PIN belirle', pinEnter: 'PIN’inizi girin', pinWrong: 'Yanlış PIN, tekrar deneyin', pinSet: 'PIN kilidi açık', pinRemove: 'PIN’i kaldır',
   pinNote: 'Uygulamayı bu cihazda kilitler ve yedekleri PIN’inizle şifreler. Unutursanız bu cihazdaki veriler kurtarılamaz.',
   encryptedBackup: 'Şifreli yedek', encBackupNote: 'Yalnızca PIN’inizin açabildiği bir yedek dosyası.', backupEncrypted: 'Şifreli yedek indir', restoreEncrypted: 'Şifreli yedeği geri yükle',
@@ -115,7 +115,7 @@ NiloI18n.add('tr', {
   noProject: 'Proje yok (genel)', noClientOpt: 'Müşteri yok'
 });
 
-NiloI18n.add('tr', { source: "Müşteri kazanma kanalı", srcUnknown: "Belirtilmedi", srcReferral: "Tavsiye", srcSocial: "Sosyal medya", srcPlatform: "Freelance platformu", srcOutreach: "Doğrudan iletişim", srcReturning: "Geri dönen müşteri", srcOther: "Diğer", byChannel: "Kazanma kanalına göre gelir",   pvTitle: 'Gizlilik',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('tr', { source: "Müşteri kazanma kanalı", srcUnknown: "Belirtilmedi", srcReferral: "Tavsiye", srcSocial: "Sosyal medya", srcPlatform: "Freelance platformu", srcOutreach: "Doğrudan iletişim", srcReturning: "Geri dönen müşteri", srcOther: "Diğer", byChannel: "Kazanma kanalına göre gelir",   pvTitle: 'Gizlilik',
   pvStateTitle: 'Durum',
   pvNetTitle: 'Ağ',
   pvNetCount: 'Bu oturumdaki ağ denemeleri',

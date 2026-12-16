@@ -8,6 +8,13 @@
      navigator.language, so this still costs zero network requests, and a saved
      state never comes through here, so an existing user is never switched. */
   function firstRun() {
+    /* The language the user last used, readable before IndexedDB opens, so the
+       very first render is already in it rather than in the browser default. */
+    var saved = '';
+    try { saved = String((root.localStorage && root.localStorage.getItem('nilo-freelance-lang')) || ''); } catch (e) {}
+    if (saved && root.NiloData && root.NiloData.LOCALES && root.NiloData.LOCALES[saved]) {
+      return { lang: saved, baseCurrency: saved === 'ar' ? 'EGP' : 'USD' };
+    }
     var l = '';
     try { l = String((navigator && navigator.language) || ''); } catch (e) {}
     var ar = /^ar\b/i.test(l) || /^ar[-_]/i.test(l);

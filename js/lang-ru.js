@@ -1,5 +1,5 @@
 /* Русский */
-NiloI18n.add('ru', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('ru', {
   appName: 'Nilo Freelance', tagline: 'От земли Нила - к миру', dashboard: 'Панель', clients: 'Клиенты', projects: 'Проекты', documents: 'Расчёты и счета', time: 'Время', money: 'Доходы и расходы', reports: 'Отчёты', settings: 'Настройки',
   more: 'Ещё', documents_s: 'Счета', money_s: 'Деньги', add: 'Добавить', save: 'Сохранить', cancel: 'Отмена', delete: 'Удалить', edit: 'Изменить', close: 'Закрыть', search: 'Поиск', none: 'Нет', all: 'Все',
   confirmDelete: 'Удалить? Это действие нельзя отменить.', name: 'Имя', email: 'Эл. почта', phone: 'Телефон', address: 'Адрес', company: 'Компания', notes: 'Заметки', taxId: 'ИНН', currency: 'Валюта',
@@ -106,7 +106,7 @@ NiloI18n.add('ru', {
   homeEnd: 'От Nilowave Studio. Практичные инструменты, сделанные хорошо, работают офлайн и без регистрации.', homeVisit: 'Посетить Nilowave', homeAbout: 'О студии'
 });
 
-NiloI18n.add('ru', { source: "Канал привлечения", srcUnknown: "Не указано", srcReferral: "Рекомендация", srcSocial: "Соцсети", srcPlatform: "Фриланс-платформа", srcOutreach: "Прямое обращение", srcReturning: "Постоянный клиент", srcOther: "Другое", byChannel: "Доход по каналам привлечения",   pvTitle: 'Приватность',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('ru', { source: "Канал привлечения", srcUnknown: "Не указано", srcReferral: "Рекомендация", srcSocial: "Соцсети", srcPlatform: "Фриланс-платформа", srcOutreach: "Прямое обращение", srcReturning: "Постоянный клиент", srcOther: "Другое", byChannel: "Доход по каналам привлечения",   pvTitle: 'Приватность',
   pvStateTitle: 'Состояние',
   pvNetTitle: 'Сеть',
   pvNetCount: 'Сетевые попытки за сеанс',

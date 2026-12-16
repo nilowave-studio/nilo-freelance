@@ -5,12 +5,21 @@
   'use strict';
   var b = document.getElementById('nilo-boot'), t = document.getElementById('nb-tag');
   try {
-    var r = localStorage.getItem('nilo-freelance-state') || localStorage.getItem('nilo-freelance');
-    var s = JSON.parse(r || '{}');
-    var l = (s && s.settings && s.settings.lang) || (s && s.lang);
+    var l = localStorage.getItem('nilo-freelance-lang');
+    if (!l) {
+      var r = localStorage.getItem('nilo-freelance-state') || localStorage.getItem('nilo-freelance');
+      var s = JSON.parse(r || '{}');
+      l = (s && s.settings && s.settings.lang) || (s && s.lang);
+    }
+    if (l) { try { localStorage.setItem('nilo-freelance-lang', l); } catch (e) {} }
     if (!l) { try { l = /^ar([-_]|$)/i.test(String(navigator.language || '')) ? 'ar' : 'en'; } catch (e) { l = 'en'; } }
     document.documentElement.lang = l;
     document.documentElement.dir = (l === 'ar' || l === 'ur') ? 'rtl' : 'ltr';
+    /* The chosen language loads here, before the deferred app scripts run, so
+       the first render is already in it. The other nine load after paint. */
+    if ({ fr: 1, es: 1, de: 1, tr: 1, hi: 1, ur: 1, pt: 1, it: 1, ru: 1, zh: 1 }[l]) {
+      document.write('<script src="js/lang-' + l + '.js"><\/script>');
+    }
     if (l === 'en') { t.textContent = 'From the land of the Nile to the world'; t.dir = 'ltr'; }
   } catch (e) {}
   function normNum(el) {

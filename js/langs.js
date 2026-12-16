@@ -4,6 +4,8 @@
 (function () {
   'use strict';
   var q = ['lang-fr.js', 'lang-es.js', 'lang-de.js', 'lang-tr.js', 'lang-hi.js', 'lang-ur.js', 'lang-pt.js', 'lang-it.js', 'lang-ru.js', 'lang-zh.js'];
+  var booted = 'lang-' + (document.documentElement.lang || '') + '.js';
+  q = q.filter(function (f) { return f !== booted; });
   function next() {
     var f = q.shift(); if (!f) return;
     var e = document.createElement('script');

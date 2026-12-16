@@ -1,5 +1,5 @@
 /* اردو */
-NiloI18n.add('ur', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('ur', {
   appName: 'Nilo Freelance', tagline: 'نیل کی سرزمین سے پوری دنیا تک', dashboard: 'ڈیش بورڈ', clients: 'کلائنٹس', projects: 'پروجیکٹس', documents: 'کوٹیشن اور انوائس', time: 'وقت', money: 'آمدنی اور اخراجات', reports: 'رپورٹس', settings: 'سیٹنگز',
   more: 'مزید', documents_s: 'انوائس', money_s: 'رقم', add: 'شامل کریں', save: 'محفوظ کریں', cancel: 'منسوخ کریں', delete: 'حذف کریں', edit: 'ترمیم', close: 'بند کریں', search: 'تلاش', none: 'کوئی نہیں', all: 'سب',
   confirmDelete: 'کیا حذف کرنا ہے؟ اسے واپس نہیں کیا جا سکتا۔', name: 'نام', email: 'ای میل', phone: 'فون', address: 'پتہ', company: 'کمپنی', notes: 'نوٹس', taxId: 'ٹیکس آئی ڈی', currency: 'کرنسی',
@@ -69,7 +69,7 @@ NiloI18n.add('ur', {
 });
 
 /* v3 strings. */
-NiloI18n.add('ur', {
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('ur', {
   pinLock: 'پن لاک', pinSetup: 'پن سیٹ کریں', pinEnter: 'اپنا پن درج کریں', pinWrong: 'غلط پن، دوبارہ کوشش کریں', pinSet: 'پن لاک آن ہے', pinRemove: 'پن ہٹائیں',
   pinNote: 'اس ڈیوائس پر ایپ لاک کرتا ہے اور آپ کے پن سے بیک اپ انکرپٹ کرتا ہے۔ بھول جانے پر اس ڈیوائس کا ڈیٹا واپس نہیں مل سکتا۔',
   encryptedBackup: 'خفیہ شدہ بیک اپ', encBackupNote: 'ایسی بیک اپ فائل جسے صرف آپ کا پن کھول سکتا ہے۔', backupEncrypted: 'خفیہ شدہ بیک اپ ڈاؤن لوڈ کریں', restoreEncrypted: 'خفیہ شدہ بیک اپ بحال کریں',
@@ -115,7 +115,7 @@ NiloI18n.add('ur', {
   noProject: 'بغیر پراجیکٹ (عمومی)', noClientOpt: 'بغیر کلائنٹ'
 });
 
-NiloI18n.add('ur', { source: "حصولِ کلائنٹ کا ذریعہ", srcUnknown: "غیر متعین", srcReferral: "حوالہ", srcSocial: "سوشل میڈیا", srcPlatform: "فری لانس پلیٹ فارم", srcOutreach: "براہ راست رابطہ", srcReturning: "واپس آنے والا کلائنٹ", srcOther: "دیگر", byChannel: "ذریعہ حصول کے مطابق آمدنی",   pvTitle: 'نجی حیثیت',
+(window.NiloI18n ? NiloI18n.add : function (l, o) { (window.__niloPendingLangs = window.__niloPendingLangs || []).push([l, o]); })('ur', { source: "حصولِ کلائنٹ کا ذریعہ", srcUnknown: "غیر متعین", srcReferral: "حوالہ", srcSocial: "سوشل میڈیا", srcPlatform: "فری لانس پلیٹ فارم", srcOutreach: "براہ راست رابطہ", srcReturning: "واپس آنے والا کلائنٹ", srcOther: "دیگر", byChannel: "ذریعہ حصول کے مطابق آمدنی",   pvTitle: 'نجی حیثیت',
   pvStateTitle: 'حالت',
   pvNetTitle: 'نیٹ ورک',
   pvNetCount: 'اس سیشن میں نیٹ ورک کوششیں',
