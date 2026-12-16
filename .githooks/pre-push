@@ -1,6 +1,12 @@
 #!/bin/sh
-# Blocks a push that would publish a build the preflight rejects.
-node scripts/preflight.mjs || {
-  echo "push blocked: run npm run build and fix what it reports"
-  exit 1
-}
+# Runs before a push: the preflight, the core tests and the vault tests, so nothing that
+# fails a test leaves this machine. The smoke check runs when Chrome is installed, and says
+# so when it is not. Enable with: git config core.hooksPath .githooks
+node scripts/preflight.mjs || { echo "push blocked: run npm run build and fix what it reports"; exit 1; }
+node test/core.test.js || { echo "push blocked: core tests failed"; exit 1; }
+node test/seal.test.js || { echo "push blocked: vault tests failed"; exit 1; }
+if [ -x /usr/bin/google-chrome ]; then
+  node test/smoke.mjs || { echo "push blocked: smoke check failed"; exit 1; }
+else
+  echo "smoke skipped: no Chrome at /usr/bin/google-chrome"
+fi
