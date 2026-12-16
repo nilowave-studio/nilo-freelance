@@ -37,8 +37,11 @@
   }
   document.addEventListener('input', function (e) { normNum(e.target); }, true);
   document.addEventListener('paste', function (e) { setTimeout(function () { normNum(e.target); }, 0); }, true);
-  window.__niloBootDone = function () {
+  window.__niloBootDone = function (instant) {
     if (!b || b.classList.contains('is-gone')) return;
+    /* Called with true by the first app render: the splash leaves at once so
+       its mark never shows through the page it is fading over. */
+    if (instant) { try { b.style.transition = 'none'; } catch (e) {} b.classList.add('is-gone'); if (b.parentNode) b.parentNode.removeChild(b); return; }
     b.classList.add('is-gone');
     setTimeout(function () { b.parentNode && b.parentNode.removeChild(b); }, 420);
   };

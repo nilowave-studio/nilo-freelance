@@ -855,7 +855,9 @@ var LOGO = NILO_MARK(30);
   };
 
   /* ---------- Router ---------- */
+  var __booted = false;
   function render() {
+    if (!__booted) { __booted = true; try { if (window.__niloBootDone) window.__niloBootDone(true); } catch (e) {} }
     /* Sealed and locked: the lock screen owns the window, and the app content
        is destroyed rather than hidden behind it. */
     if (window.NiloSeal && window.NiloSeal.gate()) return;
