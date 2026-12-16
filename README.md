@@ -117,6 +117,13 @@ Licensed under the Nilowave Studio Licence 1.0: free to use, no modification or 
 
 The Cairo font is under the SIL Open Font License 1.1 (see `fonts/OFL-Cairo.txt`).
 
+## Working on this
+
+The checks that guard a push live in `.githooks/pre-push`: the preflight, the core tests and
+the vault tests, plus the smoke check when Chrome is installed. Enable them in your clone once:
+
+    git config core.hooksPath .githooks
+
 ---
 
 Made by [Nilowave Studio](https://nilowave.pages.dev/) · [Gumroad](https://nilowave.gumroad.com/) · [YouTube](https://www.youtube.com/@Nilowave)
