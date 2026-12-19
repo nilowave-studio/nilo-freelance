@@ -110,8 +110,20 @@
   var origPrintDoc = views.printdoc;
   views.printdoc = function (id) {
     var h = origPrintDoc(id);
-    var d = S.find('documents', id); if (!d || d.type !== 'invoice') return h;
-    var set = st().settings, lang = DT.LOCALES[d.lang] ? d.lang : 'en', extra = '';
+    var d = S.find('documents', id); if (!d) return h;
+    /* Real PDF for the Latin document languages. Arabic, Urdu, Hindi and Chinese
+       keep the print path: jsPDF cannot shape those scripts, and a broken
+       invoice is worse than a print dialog. */
+    var dl = DT.LOCALES[d.lang] ? d.lang : 'en';
+    if (window.NiloPDF && NiloPDF.latin(dl)) {
+      h = h.replace('<button class="btn primary" data-act="do-print">',
+        '<button class="btn ghost" data-act="pdf-doc" data-id="' + esc(d.id) + '">' + esc(NiloPDF.label(dl)) + '</button><button class="btn primary" data-act="do-print">');
+      /* The "choose Save as PDF in the print window" hint is wrong once a real
+         download button is sitting next to it. */
+      h = h.replace(/<div class="print-bar">([\s\S]*?)<span class="muted">[^<]*<\/span>/, '<div class="print-bar">$1');
+    }
+    if (d.type !== 'invoice') return h;
+    var set = st().settings, lang = dl, extra = '';
     var q = C.payQr(set);
     if (q && window.qrcode) {
       try {
@@ -144,6 +156,7 @@
     return U.printShell(html, '#/money');
   };
   acts['v3-tx-receipt'] = function (el) { location.hash = '#/print/receipt/' + el.dataset.id; };
+  acts['pdf-doc'] = function (el) { if (window.NiloPDF) NiloPDF.download(el.dataset.id); };
 
   /* ---------- ICS export ---------- */
   acts['v3-ics'] = function () {

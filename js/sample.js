@@ -17,7 +17,19 @@
     S.settings.phone = '+20 100 000 0000';
     S.settings.address = lang !== 'ar' ? 'Cairo, Egypt' : 'القاهرة، مصر';
     S.settings.paymentDetails = lang !== 'ar' ? 'Bank transfer: Example Bank, IBAN EG00 0000 0000 0000 0000 0000 000\nInstaPay: omar@instapay' : 'تحويل بنكي: بنك المثال، آيبان EG00 0000 0000 0000 0000 0000 000\nإنستاباي: omar@instapay';
-    S.settings.defaultNotes = lang !== 'ar' ? 'Payment is due within 14 days of the issue date.' : 'الدفع خلال 14 يوماً من تاريخ الإصدار.';
+    /* Sample content follows the app language, so a French demo does not
+       open on an English sentence. */
+    var NOTE = {
+      ar: 'الدفع خلال 14 يوماً من تاريخ الإصدار.',
+      en: 'Payment is due within 14 days of the issue date.',
+      fr: 'Paiement dû sous 14 jours à compter de la date d\'émission.',
+      es: 'Pago debido en 14 días desde la fecha de emisión.',
+      de: 'Zahlung innerhalb von 14 Tagen nach Rechnungsdatum fällig.',
+      pt: 'Pagamento devido em 14 dias a partir da data de emissão.',
+      it: 'Pagamento dovuto entro 14 giorni dalla data di emissione.',
+      tr: 'Ödeme, düzenlenme tarihinden itibaren 14 gün içinde yapılmalıdır.'
+    };
+    S.settings.defaultNotes = NOTE[lang] || NOTE.en;
     S.settings.docLang = (root.NiloData.LOCALES[lang] ? lang : 'en');
 
     var c1 = { id: 'c1', name: lang !== 'ar' ? 'Layla Mansour' : 'ليلى منصور', company: lang !== 'ar' ? 'Nour Studio' : 'استوديو نور', email: 'layla@example.com', phone: '+20 111 000 0001', address: lang !== 'ar' ? 'Alexandria, Egypt' : 'الإسكندرية، مصر', currency: 'EGP', notes: '' };
