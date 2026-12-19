@@ -196,6 +196,27 @@ function niloEmblem(kind) {
       '<div class="nh-fc">' + U.icon('users') + '<b>' + esc(t('feat2t')) + '</b><span>' + esc(t('feat2d')) + '</span></div>' +
       '<div class="nh-fc">' + U.icon('chart') + '<b>' + esc(t('feat3t')) + '</b><span>' + esc(t('feat3d')) + '</span></div>' +
       '</div>';
+    var isAr = document.documentElement.lang === 'ar';
+    var htxSteps = isAr ? [
+      'افتح «فاتورة جديدة» واكتب اسم العميل والبند والسعر. العرض والفاتورة من نفس الشاشة.',
+      'حوّل العرض اللي العميل وافق عليه لفاتورة بضغطة، والترقيم بيمشي لوحده.',
+      'سجّل وقتك ومصروفاتك على المشروع، والربح الحقيقي بيظهر في «المالية».',
+      'صدّر الفاتورة PDF أو اطبعها، وكل حاجة بتتخزن على جهازك بدون حساب.'
+    ] : [
+      'Open New invoice, then type the client, the item and the price. The quote and the invoice are the same screen.',
+      'Turn an accepted quote into an invoice in one click; the numbering runs itself.',
+      'Log your time and expenses against the project, and the real profit shows up in Money.',
+      'Export the invoice as a PDF or print it. Everything stays on your device, with no account.'
+    ];
+    h += '<section class="htx" dir="' + (isAr ? 'rtl' : 'ltr') + '">' +
+      '<h2>' + (isAr ? 'كيفية الاستخدام' : 'How to use it') + '</h2>' +
+      '<p class="htx-sub">' + (isAr ? 'فيديو قصير وأربع خطوات تغطي التطبيق كله.' : 'A short video plus the four steps that cover the whole app.') + '</p>' +
+      '<div class="htx-vid"><img class="htx-poster" src="media/howto-' + (isAr ? 'ar' : 'en') + '.jpg" alt="" width="540" height="1168">' +
+      '<video id="htx-v" muted playsinline preload="none" width="540" height="1168"><source src="media/howto-' + (isAr ? 'ar' : 'en') + '.mp4" type="video/mp4"></video>' +
+      '<button class="htx-play" type="button" aria-label="' + (isAr ? 'شغّل الفيديو' : 'Play the walkthrough') + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>' +
+      '<p class="htx-cap">' + (isAr ? 'فيديو قصير مسجّل من التطبيق نفسه، بلا صوت.' : 'A short video recorded from the app itself, no sound.') + '</p>' +
+      '<ol>' + htxSteps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+      '</section>';
     h += '<div class="nh-priv">' + U.icon('lock') +
       '<div><b>' + esc(t('privT')) + '</b><p>' + esc(t('privD')) + '</p></div></div>';
     h += '<p class="nh-kicker nh-k2">' + esc(t('instKicker')) + '</p>' +
@@ -223,6 +244,16 @@ function niloEmblem(kind) {
   var lastRoute = null, prevAfter = U.afterRender;
   U.afterRender = function (name, parts) {
     if (prevAfter) prevAfter(name, parts);
+    if (name === 'home') {
+      var hv = document.getElementById('htx-v'), hb = document.querySelector('.htx .htx-play');
+      if (hv && hb && !hb.dataset.bound) {
+        hb.dataset.bound = '1';
+        var hbox = hv.parentElement;
+        hb.addEventListener('click', function () { hv.play(); });
+        hv.addEventListener('play', function () { hbox.classList.add('is-playing'); hb.hidden = true; });
+        hv.addEventListener('ended', function () { hbox.classList.remove('is-playing'); hb.hidden = false; hv.currentTime = 0; });
+      }
+    }
     document.body.classList.toggle('route-home', name === 'home');
     syncBg(name === 'home');
     if (name !== lastRoute && !reducedMotion()) {

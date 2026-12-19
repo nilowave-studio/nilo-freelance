@@ -760,6 +760,23 @@ input[type=checkbox]:disabled:checked{background:var(--gold);border-color:var(--
 .nh-priv .ic{flex:0 0 22px;width:22px;height:22px;color:#3F7D8C;margin-top:2px}
 .nh-priv b{display:block;margin-bottom:4px}
 .nh-priv p{margin:0;color:var(--mute);font-size:13px;line-height:1.7}
+/* how-to section: the shared component used on the site's app pages */
+.htx{margin:2.4rem 0 0}
+.htx h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(22px,4.6vw,30px);color:#f4f1e8;margin:0 0 .5rem}
+.htx .htx-sub{color:#93a1b8;font-size:.95rem;line-height:1.7;margin:0 0 1.1rem;max-width:52ch}
+.htx-vid{position:relative;max-width:260px;margin:0 auto;border:1px solid rgba(201,162,75,.45);border-radius:16px;overflow:hidden;background:#0B1220;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.htx-vid img.htx-poster{display:block;width:100%;height:auto;background:#0B1220}
+.htx-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0B1220}
+.htx-vid:not(.is-playing) video{opacity:0;pointer-events:none}
+.htx-vid.is-playing .htx-poster{opacity:0}
+.htx-play{position:absolute;left:50%;top:21.5%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid rgba(201,162,75,.7);background:rgba(11,18,32,.72);color:#c9a24b;display:grid;place-items:center;cursor:pointer;transition:transform .18s,background .18s}
+.htx-play:hover{transform:translate(-50%,-50%) scale(1.05);background:rgba(11,18,32,.92)}
+.htx-play svg{width:26px;height:26px;fill:currentColor;margin-inline-start:3px}
+.htx-play[hidden]{display:none}
+.htx-cap{color:#93a1b8;font-size:.86rem;line-height:1.6;text-align:center;margin:.8rem 0 0}
+.htx ol{margin:1.2rem 0 0;padding-inline-start:1.3rem;display:grid;gap:.6rem;line-height:1.65;color:#dbe3ee}
+.htx ol li::marker{color:#c9a24b;font-weight:700}
+
 .nh-steps{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:18px;position:relative}
 .nh-st{display:flex;gap:12px;align-items:flex-start;border:0;border-radius:0;padding:0;background:none;min-width:0;position:relative}
 .nh-st:not(:last-child)::after{content:"";position:absolute;inset-inline-start:13px;top:28px;bottom:-14px;width:2px;border-radius:1px;background:linear-gradient(180deg,rgba(201,162,75,.55),rgba(201,162,75,.18))}
