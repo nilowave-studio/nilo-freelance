@@ -39,9 +39,20 @@
   }
   function fmtDate(iso, lang) {
     if (!iso) return '';
-    var p = iso.split('-');
-    var s = p[2] + '/' + p[1] + '/' + p[0];
-    return dl(lang || L(), s);
+    var p = String(iso).split('-');
+    if (p.length !== 3) return String(iso);
+    var lg = lang || L();
+    var s;
+    try {
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      /* English says 19 Dec 2026: no number order to misread across markets.
+         Every other language keeps its own numeric order. The PDF uses this
+         same function, so the screen and the document can never disagree. */
+      s = (lg === 'en')
+        ? d.toLocaleDateString('en-GB-u-nu-latn', { day: 'numeric', month: 'short', year: 'numeric' })
+        : d.toLocaleDateString((DT.LOCALES[lg] || 'en-US') + '-u-nu-latn', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    } catch (e) { s = p[2] + '/' + p[1] + '/' + p[0]; }
+    return dl(lg, s);
   }
   function monthName(key, lang) {
     var p = key.split('-');

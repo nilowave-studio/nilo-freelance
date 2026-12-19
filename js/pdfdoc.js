@@ -65,6 +65,8 @@
 
   function dateText(D, iso, lang) {
     if (!iso) return '';
+    /* One formatter for the screen and the document: NiloUI.fmtDate. */
+    if (root.NiloUI && root.NiloUI.fmtDate) { try { return root.NiloUI.fmtDate(iso, lang); } catch (e) {} }
     var p = String(iso).split('-');
     if (p.length !== 3) return String(iso);
     var loc = (D.LOCALES && D.LOCALES[lang]) || 'en-US';
