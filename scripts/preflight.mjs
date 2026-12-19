@@ -21,7 +21,9 @@ function walk(dir) {
     const path = join(dir, name);
     const stat = statSync(path);
     if (stat.isDirectory()) {
-      if (!SKIP_DIRS.has(name)) walk(path);
+      // dot-directories (.notes, .github) are never published: the host does not
+      // serve them, so a note that names the retired host is not a shipped file.
+      if (!SKIP_DIRS.has(name) && !name.startsWith('.')) walk(path);
       continue;
     }
     if (BINARY.has(extname(name).toLowerCase())) continue;
